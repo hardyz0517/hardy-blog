@@ -181,11 +181,13 @@ function HeroMetric({
         aria-hidden="true"
       />
       <span className="sr-only">{sign === 'up' ? '+' : '−'}</span>
-      {displayedDelta}%
+      <span className={styles.heroDeltaValue}>{displayedDelta}%</span>
     </span>
   ) : (
     <span className={clsx(styles.heroDelta, styles.heroDeltaFlat)}>
-      {displayedDelta == null ? '—' : `${displayedDelta}%`}
+      <span className={styles.heroDeltaValue}>
+        {displayedDelta == null ? '—' : `${displayedDelta}%`}
+      </span>
     </span>
   );
 

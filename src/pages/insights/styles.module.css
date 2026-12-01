@@ -72,6 +72,7 @@ html[data-theme='dark'] .heroDeltaDown {
 .heroGrid[data-trend-layout='inline'] > * {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: auto minmax(2rem, auto);
   row-gap: var(--lk-space-2);
   align-items: center;
 }
@@ -82,6 +83,12 @@ html[data-theme='dark'] .heroDeltaDown {
 
 .heroGrid[data-trend-layout='inline'] > * > :is(:nth-child(2), :last-child) {
   margin-top: 0;
+}
+
+/* Match the visible digits rather than the line boxes' different font leading. */
+.heroGrid[data-trend-layout='inline'] > * > :nth-child(2):not([aria-busy]),
+.heroGrid[data-trend-layout='inline'] .heroDeltaValue {
+  text-box: trim-both cap alphabetic;
 }
 
 .heroGrid[data-trend-layout='inline'] > * > :last-child {
