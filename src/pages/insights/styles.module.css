@@ -58,6 +58,37 @@ html[data-theme='dark'] .heroDeltaDown {
   }
 }
 
+.heroGrid > * {
+  min-width: 0;
+  column-gap: var(--lk-space-2);
+}
+
+/* Keep both widths measurable in either layout without changing the stacked alignment. */
+.heroGrid > * > :is(:nth-child(2), :last-child) {
+  width: max-content;
+  max-width: 100%;
+}
+
+.heroGrid[data-trend-layout='inline'] > * {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  row-gap: var(--lk-space-2);
+  align-items: center;
+}
+
+.heroGrid[data-trend-layout='inline'] > * > :first-child {
+  grid-column: 1 / -1;
+}
+
+.heroGrid[data-trend-layout='inline'] > * > :is(:nth-child(2), :last-child) {
+  margin-top: 0;
+}
+
+.heroGrid[data-trend-layout='inline'] > * > :last-child {
+  max-width: none;
+  padding-top: 0;
+}
+
 .rangeBar {
   display: flex;
   justify-content: flex-end;

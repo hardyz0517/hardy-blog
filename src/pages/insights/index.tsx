@@ -29,6 +29,7 @@ import { UMAMI_DASHBOARD_URL } from '@site/src/utils/umami';
 import { trackEvent } from '@site/src/utils/analytics';
 import { toPageviewsData } from './_components/seriesFormat';
 import MetricList from '@lailai0916/ui/MetricList';
+import HeroMetricGrid from './_components/HeroMetricGrid';
 import ReferrerIcon from './_components/ReferrerIcon';
 import UptimeSection from './_components/UptimeSection';
 import SysStatusCard from './_components/SysStatusCard';
@@ -264,7 +265,7 @@ function HeroGrid({ range }: { range: InsightsRange }) {
   return (
     <div>
       {isRefreshError && <RefreshNotice onRetry={retry} busy={isFetching} />}
-      <div className={styles.heroGrid}>
+      <HeroMetricGrid>
         {specs.map((spec) => {
           const current = deriveMetric(spec, data);
           const previous = deriveMetric(spec, data?.comparison ?? null);
@@ -278,7 +279,7 @@ function HeroGrid({ range }: { range: InsightsRange }) {
             />
           );
         })}
-      </div>
+      </HeroMetricGrid>
     </div>
   );
 }
