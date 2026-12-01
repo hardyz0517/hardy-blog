@@ -15,9 +15,9 @@ import {
   parseInstant,
   SHANGHAI_TIME_ZONE,
 } from '@site/src/utils/dateTime';
-import Badge from '@lailai0916/ui/Badge';
 import Card from '@lailai0916/ui/Card';
 import SpringAvatar from './_components/SpringAvatar';
+import ProfileTags from './_components/ProfileTags';
 import styles from './styles.module.css';
 
 function useTypewriter(words: string[]) {
@@ -372,13 +372,7 @@ export default function Home(): ReactNode {
                 </p>
               </div>
             </div>
-            <div className={styles.profileTags}>
-              {profileTags.map((tag) => (
-                <Badge key={tag.label} icon={tag.icon}>
-                  {tag.label}
-                </Badge>
-              ))}
-            </div>
+            <ProfileTags tags={profileTags} />
           </Card>
           {navItems.map((item, index) => (
             <Card

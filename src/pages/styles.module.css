@@ -203,14 +203,30 @@
 }
 
 .profileTags {
+  --profile-tag-gap: 0.55rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: var(--profile-tag-gap);
+}
+
+.profileTagGap {
+  position: absolute;
+  width: var(--profile-tag-gap);
+  height: 0;
+  visibility: hidden;
+}
+
+/* Each badge has a stable width regardless of which flex line it occupies. */
+.profileTags > [data-tag-index] {
+  flex: none;
+  width: max-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 @container home (width < calc(800px + 3rem)) {
   .profileTags {
-    gap: 0.4rem;
+    --profile-tag-gap: 0.4rem;
     --badge-font-size: 0.8rem;
     --badge-padding: 0.2rem 0.4rem;
   }
