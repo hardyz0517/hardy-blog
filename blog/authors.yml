@@ -1,12 +1,6 @@
-lailai:
-  name: lailai
-  title: Student & Developer
-  description: A high school student from Hangzhou, China
+author:
+  name: Author
+  title: Blog Author
+  description: Personal blog author
   image_url: /img/logo.png
-  email: lailai0x394@gmail.com
-  page: true
-  socials:
-    github: lailai0916
-    x: lailai0x394
-    linkedin: lailai0916
-    email: lailai0x394@gmail.com
+  page: false

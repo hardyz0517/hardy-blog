@@ -451,7 +451,6 @@ export const TRAVEL_LIST: TravelItem[] = [
       id: 'data.travel.trip202507.description',
       message: 'Hong Kong, Shenzhen, Guangzhou',
     }),
-    href: '/blog/travel/hk-gd',
   },
   {
     date: '2026-02',
@@ -463,7 +462,6 @@ export const TRAVEL_LIST: TravelItem[] = [
       id: 'data.travel.trip202602.description',
       message: 'Chiang Mai, Chiang Rai, Golden Triangle',
     }),
-    href: '/blog/travel/th-la',
   },
   {
     date: '2026-08',

@@ -1,12 +1,6 @@
-lailai:
-  name: lailai
-  title: 学生 & 开发者
-  description: 来自中国杭州的高中生
+author:
+  name: 作者
+  title: 博客作者
+  description: 个人博客作者
   image_url: /img/logo.png
-  email: lailai0x394@gmail.com
-  page: true
-  socials:
-    github: lailai0916
-    x: lailai0x394
-    linkedin: lailai0916
-    email: lailai0x394@gmail.com
+  page: false
