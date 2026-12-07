@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-Sitemap: https://lailai.one/sitemap.xml
-Sitemap: https://lailai.one/zh-Hans/sitemap.xml
