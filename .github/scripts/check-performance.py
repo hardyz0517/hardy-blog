@@ -40,11 +40,11 @@ def route_path(key):
 
 def measure(args):
     build = Path(args.build_dir).resolve()
-    prefix = "/zh-Hans/" if args.locale == "zh-Hans" else "/"
-    locale_build = build / "zh-Hans" if args.locale == "zh-Hans" and (build / "zh-Hans/index.html").exists() else build
+    prefix = "/hardy-blog/" if args.locale == "zh-Hans" else "/hardy-blog/en/"
+    locale_build = build
     generated = Path(args.generated_dir)
-    manifest = json.loads((generated / "client-manifest.json").read_text())
-    routes = json.loads((generated / "routesChunkNames.json").read_text())
+    manifest = json.loads((generated / "client-manifest.json").read_text(encoding="utf-8"))
+    routes = json.loads((generated / "routesChunkNames.json").read_text(encoding="utf-8"))
     if not isinstance(manifest.get("entrypoints"), list) or not manifest["entrypoints"]:
         raise ValueError("Docusaurus manifest entrypoints are missing")
     if not all(isinstance(manifest.get(key), dict) and manifest[key] for key in ["origins", "assets"]):
@@ -86,7 +86,7 @@ def measure(args):
         return files
 
     parser = EntryAssets()
-    parser.feed((locale_build / "index.html").read_text())
+    parser.feed((locale_build / "index.html").read_text(encoding="utf-8"))
     css = {target for url in parser.css if (target := local_path(url)) is not None}
     js = {target for url in parser.js if (target := local_path(url)) is not None}
     main = {target for target in js if target.name.startswith("main.")}
@@ -94,7 +94,7 @@ def measure(args):
     if not css or len(main) != 1 or len(runtime) != 1:
         raise ValueError("Expected CSS/main/runtime entry assets are missing")
     for target in css:
-        stylesheet = target.read_text()
+        stylesheet = target.read_text(encoding="utf-8")
         if "data:font/" in stylesheet:
             raise ValueError(f"Fonts must remain external: {target.name}")
         for url in re.findall(r"url\(([^)]+)\)", stylesheet):
@@ -112,7 +112,7 @@ def measure(args):
 
     metrics = {"entryCssGzip": zipped(css), "entryMainGzip": zipped(main), "entryRuntimeGzip": zipped(runtime)}
     details = {}
-    for route in ["/", "/docs/note/math/basic/logic", "/docs/project/ui/application"]:
+    for route in ["/", "/docs/note", "/docs/project"]:
         pathname = prefix + route.lstrip("/")
         selected = [value for key, value in routes.items() if route_path(key) == pathname]
         if len(selected) != 1:
@@ -143,7 +143,7 @@ def main():
     print(json.dumps(report, indent=2))
     if args.report_only:
         return
-    budgets = json.loads(Path(args.budgets).read_text())[args.locale]
+    budgets = json.loads(Path(args.budgets).read_text(encoding="utf-8"))[args.locale]
     if set(budgets) != set(report["metrics"]):
         raise ValueError("Budget metrics must exactly match the measured metrics")
     failures = [f"{key}: {actual} > {budgets[key]} gzip bytes" for key, actual in report["metrics"].items() if actual > budgets[key]]

@@ -1,11 +1,10 @@
 import { translate } from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { usePluralForm } from '@docusaurus/theme-common';
+import { formatCompact } from '@lailai0916/ui';
 import { useVisitorTimeZone } from '@site/src/hooks/useVisitorTimeZone';
 import { formatLocalDate } from '@site/src/utils/dateTime';
-import { formatCompact } from '@lailai0916/ui';
 import { type MetaBarItem } from '../BlogUI';
-import { useAnalytics } from '@site/src/hooks/useAnalytics';
 
 // Hoisted so the literal `translate({ id: 'blog.post.pinned' })` only appears
 // in one place across the codebase (i18n rule).
@@ -19,7 +18,6 @@ const originalMetaLabel = translate({
 });
 
 interface PostMetaInput {
-  permalink: string;
   date: string;
   readingTime?: number;
   pinned?: boolean;
@@ -31,14 +29,7 @@ interface PostMetaInput {
  * and the full post-view header (date, word count, reading time, pageviews,
  * optional pinned chip).
  */
-export function usePostMetaItems({
-  permalink,
-  date,
-  readingTime,
-  pinned,
-  lid,
-}: PostMetaInput): MetaBarItem[] {
-  const { analytics, status } = useAnalytics(permalink);
+export function usePostMetaItems({ date, readingTime, pinned, lid }: PostMetaInput): MetaBarItem[] {
   const {
     i18n: { currentLocale },
   } = useDocusaurusContext();
@@ -77,22 +68,6 @@ export function usePostMetaItems({
         ),
       }
     );
-  }
-  if (status === 'success') {
-    const pageviews = analytics.pageviews ?? 0;
-    items.push({
-      icon: 'lucide:eye',
-      label: selectMessage(
-        pageviews,
-        translate(
-          {
-            id: 'blog.postcard.viewCount',
-            message: '{viewCount} view|{viewCount} views',
-          },
-          { viewCount: analytics.pageviews ?? '–' }
-        )
-      ),
-    });
   }
   // Luogu link for solution posts: the original column article, from `lid`.
   // Leads the meta bar (before the date) when present.

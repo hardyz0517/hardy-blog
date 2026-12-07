@@ -1,0 +1,230 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lk-space-2);
+  width: auto;
+  min-width: 0;
+  height: var(--navbar-control-size);
+  padding-inline: var(--lk-space-3);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--lk-radius-sm);
+  background: var(--ifm-card-background-color);
+  box-shadow: var(--lk-shadow-sm);
+  color: var(--lk-font-color-secondary);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  transition:
+    border-color var(--lk-transition),
+    background-color var(--lk-transition),
+    color var(--lk-transition),
+    transform var(--lk-transition);
+}
+
+.trigger:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+}
+
+.trigger:active {
+  transform: scale(0.97);
+}
+
+.trigger:focus-visible,
+.closeButton:focus-visible {
+  outline: none;
+  box-shadow: var(--lk-focus-ring);
+}
+
+.triggerLabel {
+  font-size: 0.9rem;
+}
+
+.trigger kbd {
+  margin-inline-start: var(--lk-space-2);
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--lk-radius-sm);
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-700);
+  font-family: var(--lk-font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(82vh, 48rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--lk-radius-control);
+  background: var(--ifm-card-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, #101820 48%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+.dialogContent {
+  display: flex;
+  max-height: min(82vh, 48rem);
+  flex-direction: column;
+  padding: var(--lk-space-4);
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lk-space-3);
+  margin-bottom: var(--lk-space-3);
+}
+
+.dialogHeader h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.closeButton {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: var(--lk-radius-sm);
+  background: transparent;
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+}
+
+.input {
+  flex: none;
+}
+
+.pageSearch {
+  width: 100%;
+}
+
+.message {
+  margin: var(--lk-space-4) 0;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.results {
+  display: grid;
+  gap: var(--lk-space-2);
+  margin: var(--lk-space-3) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.result {
+  min-width: 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.result:last-child {
+  border-bottom: 0;
+}
+
+.resultLink {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.resultLink:hover .resultTitle {
+  color: var(--ifm-color-primary);
+}
+
+.resultLink:focus-visible {
+  outline: none;
+  border-radius: var(--lk-radius-sm);
+  box-shadow: var(--lk-focus-ring);
+}
+
+.resultTitle {
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.excerpt {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.excerpt :global(mark) {
+  border-radius: 2px;
+  background: var(--lk-color-primary-soft);
+  color: var(--ifm-font-color-base);
+}
+
+.dialogFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lk-space-3);
+  margin-top: var(--lk-space-3);
+  padding-top: var(--lk-space-3);
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.8rem;
+}
+
+.dialogFooter span {
+  color: var(--ifm-color-emphasis-600);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .triggerLabel,
+  .trigger kbd {
+    display: none;
+  }
+
+  .trigger {
+    width: var(--navbar-control-size);
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .trigger:hover {
+    border-color: transparent;
+    background: var(--ifm-color-emphasis-100);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
+}

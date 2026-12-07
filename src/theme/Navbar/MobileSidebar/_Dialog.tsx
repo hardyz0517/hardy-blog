@@ -122,7 +122,7 @@ export default function MobileSidebarDialog(): ReactNode {
           (event.key === '/' &&
             !target.closest('input, textarea, select, [contenteditable="true"]'));
         if (present && searchShortcut) {
-          // Release the native top layer before DocSearch opens its external portal.
+          // Release the navigation modal before the site search dialog opens.
           flushSync(() => {
             setPresent(false);
             close('search');

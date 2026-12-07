@@ -1,66 +1,42 @@
 {
   "title": {
-    "message": "lailai's Home",
+    "message": "Hardy",
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "lailai's Logo",
+    "message": "Hardy",
     "description": "The alt text of navbar logo"
   },
-  "item.label.Contest": {
-    "message": "竞赛",
-    "description": "Navbar item with label Contest"
-  },
-  "item.label.Note": {
-    "message": "笔记",
-    "description": "Navbar item with label Note"
-  },
-  "item.label.Project": {
-    "message": "项目",
-    "description": "Navbar item with label Project"
-  },
-  "item.label.Blog": {
+  "item.label.博客": {
     "message": "博客",
-    "description": "Navbar item with label Blog"
+    "description": "Navbar item with label 博客"
   },
-  "item.label.Pages": {
-    "message": "页面",
-    "description": "Navbar item with label Pages"
+  "item.label.笔记": {
+    "message": "笔记",
+    "description": "Navbar item with label 笔记"
   },
-  "item.label.Site": {
-    "message": "网站",
-    "description": "Navbar item with label Site"
+  "item.label.动态": {
+    "message": "动态",
+    "description": "Navbar item with label 动态"
   },
-  "item.label.About": {
+  "item.label.关于": {
     "message": "关于",
-    "description": "Navbar item with label About"
+    "description": "Navbar item with label 关于"
   },
-  "item.label.Travel": {
-    "message": "旅行",
-    "description": "Navbar item with label Travel"
-  },
-  "item.label.Friends": {
-    "message": "友链",
-    "description": "Navbar item with label Friends"
-  },
-  "item.label.Resources": {
-    "message": "资源",
-    "description": "Navbar item with label Resources"
-  },
-  "item.label.Settings": {
+  "item.label.设置": {
     "message": "设置",
-    "description": "Navbar item with label Settings"
+    "description": "Navbar item with label 设置"
   },
-  "item.label.Insights": {
-    "message": "洞察",
-    "description": "Navbar item with label Insights"
+  "item.label.竞赛": {
+    "message": "竞赛",
+    "description": "Navbar item with label 竞赛"
   },
-  "item.label.Changelog": {
-    "message": "更新日志",
-    "description": "Navbar item with label Changelog"
+  "item.label.算法笔记": {
+    "message": "算法笔记",
+    "description": "Navbar item with label 算法笔记"
   },
-  "item.label.Privacy Policy": {
-    "message": "隐私政策",
-    "description": "Navbar item with label Privacy Policy"
+  "item.label.项目文档": {
+    "message": "项目文档",
+    "description": "Navbar item with label 项目文档"
   }
 }

@@ -17,8 +17,7 @@ import styles from './styles.module.css';
 
 const FOOTER_DESCRIPTION = translate({
   id: 'components.footer.description',
-  message:
-    'A personal website for sharing technical notes, project experience, and learning insights.',
+  message: 'OI solutions, algorithm notes, project documentation, and everyday writing.',
 });
 
 const SITE_INFORMATION_LABEL = translate({
@@ -97,10 +96,7 @@ export default function Footer(): ReactNode {
   const columns = isMultiColumnFooterLinks(footer.links) ? footer.links : [];
 
   return (
-    <footer
-      className={clsx(ThemeClassNames.layout.footer.container, 'footer', styles.footer)}
-      data-analytics-surface="footer"
-    >
+    <footer className={clsx(ThemeClassNames.layout.footer.container, 'footer', styles.footer)}>
       <div className={styles.inner}>
         <div className={styles.top}>
           <section className={styles.brand} aria-label={SITE_INFORMATION_LABEL}>
@@ -114,7 +110,7 @@ export default function Footer(): ReactNode {
                 <li className={styles.feedItem}>
                   <Hint label={REPOSITORY_LABEL}>
                     <Link
-                      href="https://github.com/lailai0916/lailai0916.github.io"
+                      href="https://github.com/hardyz0517/hardy-blog"
                       aria-label={REPOSITORY_LABEL}
                       data-lk-icon-button="xs"
                     >
@@ -137,13 +133,7 @@ export default function Footer(): ReactNode {
                         ·
                       </span>
                       <Hint label={label}>
-                        <a
-                          className={styles.metaLink}
-                          href={feed.href}
-                          aria-label={label}
-                          data-analytics-event="feed_click"
-                          data-analytics-format={feed.format}
-                        >
+                        <a className={styles.metaLink} href={feed.href} aria-label={label}>
                           {feed.label}
                         </a>
                       </Hint>

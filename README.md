@@ -1,109 +1,71 @@
 <div align="center">
-  <h1>lailai's Home</h1>
+  <h1>Hardy's Blog</h1>
   <p><strong>English</strong> · <a href="README.zh-Hans.md">简体中文</a></p>
   <p>
-    <img src="https://img.shields.io/github/actions/workflow/status/lailai0916/lailai0916.github.io/deploy.yml?branch=main&style=flat-square" />
-    <img src="https://img.shields.io/github/last-commit/lailai0916/lailai0916.github.io?style=flat-square" />
-    <img src="https://img.shields.io/github/languages/top/lailai0916/lailai0916.github.io?style=flat-square" />
-    <img src="https://img.shields.io/github/repo-size/lailai0916/lailai0916.github.io?style=flat-square" />
-    <img src="https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square" />
-    <img src="https://img.shields.io/badge/linter-ESLint-4B32C3?style=flat-square" />
-    <img src="https://img.shields.io/github/license/lailai0916/lailai0916.github.io?style=flat-square" />
+    <a href="https://github.com/hardyz0517/hardy-blog/actions/workflows/deploy.yml"><img alt="GitHub Pages deployment" src="https://img.shields.io/github/actions/workflow/status/hardyz0517/hardy-blog/deploy.yml?branch=main&style=flat-square" /></a>
+    <img alt="Last commit" src="https://img.shields.io/github/last-commit/hardyz0517/hardy-blog?style=flat-square" />
+    <img alt="Top language" src="https://img.shields.io/github/languages/top/hardyz0517/hardy-blog?style=flat-square" />
+    <img alt="Repository size" src="https://img.shields.io/github/repo-size/hardyz0517/hardy-blog?style=flat-square" />
+    <img alt="Code style: Prettier" src="https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square" />
+    <img alt="MIT License" src="https://img.shields.io/github/license/hardyz0517/hardy-blog?style=flat-square" />
   </p>
-  <a href="https://lailai.one">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://cloud.lailai.one/f/Wr3he/preview-dark.png" />
-      <source media="(prefers-color-scheme: light)" srcset="https://cloud.lailai.one/f/BQPuA/preview-light.png" />
-      <img src="https://cloud.lailai.one/f/BQPuA/preview-light.png" />
-    </picture>
-  </a>
 </div>
 
 ## Website Introduction
 
-My personal website for sharing technical notes, project experience, and learning insights.
+Hardy's Blog is a Simplified-Chinese-first personal site for OI solutions, algorithm notes, project documentation, travel, and everyday writing. The published site is [Hardy's Blog on GitHub Pages](https://hardyz0517.github.io/hardy-blog/).
 
-Built with [Docusaurus](https://docusaurus.io), with source code hosted on [GitHub](https://github.com/lailai0916/lailai0916.github.io). The main site [lailai.one](https://lailai.one) runs on a cloud server, while the mirror [lailai0916.com](https://lailai0916.com) is deployed on [GitHub Pages](https://pages.github.com). A [Tor onion site](http://lailaislisqahvs2hhcibshrsnt4hfuoxcsmgasclnh73zy3efy4syqd.onion) runs on the same server.
+This project continues [lailai0916's Docusaurus site](https://github.com/lailai0916/lailai0916.github.io), with its MIT license and source history preserved.
 
 ## Website Features
 
-🎨 **Bespoke Home** — A custom bento-grid homepage with an animated Lorenz Attractor and a typewriter intro.
+📝 **File-Based Publishing** — Blog posts, knowledge notes, and Moments are written as Markdown or MDX files.
 
-📰 **Reimagined Blog** — A fully redesigned blog with a rich sidebar and enhanced article pages.
+🔎 **Local Search** — Pagefind builds a static search index for blog posts and documentation, with no search service account.
 
-📄 **Custom Pages** — Handcrafted pages beyond the blog and docs, such as About, Travel, and Resources.
+📚 **Knowledge Library** — Contest records, algorithm notes, and project documents use Docusaurus Docs.
 
-🧩 **Custom Components** — Domain-specific MDX components for problems, solutions, embeds, and more.
+🖼️ **Local Images** — Blog, Moments, and gallery assets live under `static/img/` and publish with the site.
 
-📐 **Math, Diagrams & Live Code** — Self-hosted [KaTeX](https://katex.org) with copy-tex, [Mermaid](https://mermaid.js.org) diagrams, and live [React](https://react.dev) code blocks.
+🌗 **Theme Settings** — The site retains its dark mode and appearance preferences.
 
-🔍 **Full-Text Search** — Fast site-wide search powered by [Algolia DocSearch](https://docsearch.algolia.com).
+💬 **Optional Comments** — Giscus support is present and disabled until a Discussions repository is configured.
 
-📱 **Responsive Design** — Layouts tuned for everything from phone to desktop.
+📦 **GitHub Pages** — GitHub Actions builds both locales with Node.js 24 and deploys the static output on pushes to `main`.
 
-⚙️ **User Settings** — Runtime controls for theme, accent color, font, and more.
-
-🌐 **Bilingual Interface** — The site interface is available in English and Simplified Chinese.
-
-🛡️ **Privacy & Comments** — A detailed privacy policy and comments powered by [Giscus](https://giscus.app).
-
-📡 **Subscribable Feeds** — Follow new posts via RSS, Atom, or JSON feeds.
-
-🛠️ **In-House Design System** — A handcrafted component library (`laikit`) for a consistent UI.
-
-📊 **Analytics & SEO** — Privacy-focused analytics through a public [Umami dashboard](https://analytics.lailai.one/share/DDd09iBEYOQw2k9L) and verification on major search engines.
-
-📦 **Local Font Hosting** — Core fonts are bundled with the site and served locally.
-
-🔧 **Type-Safe & Modern Stack** — Built with strict TypeScript and modern CSS.
-
-🚀 **Robust Deployment** — GitHub Actions ships every commit to the origin server and a [GitHub Pages](https://pages.github.com) mirror, with a Tor onion site alongside.
+🎨 **Reusable Interface** — The site retains the original Docusaurus layout and uses the published [@lailai0916/ui](https://github.com/lailai0916/ui) component library.
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/lailai0916/lailai0916.github.io.git
-cd lailai0916.github.io
-npm install
+git clone https://github.com/hardyz0517/hardy-blog.git
+cd hardy-blog
+npm ci
 npm start
 ```
+
+Use Node.js 24. The development server opens the Simplified Chinese site. Run npm run start:en for English or npm run build to build both locales.
+
+Write posts and notes as Markdown files. [CONTRIBUTING.md](CONTRIBUTING.md) covers file templates, local images, previews, and publishing.
 
 ## Project Structure
 
 ```bash
-lailai0916.github.io/
-├── blog/                           # Blog
-│   ├── authors.yml                 # Author config
-│   └── tags.yml                    # Tag config
-├── docs/                           # Documentation
-├── i18n/                           # Internationalization files
-├── src/                            # Source code
-│   ├── components/                 # Custom components
-│   ├── css/                        # Custom styles
-│   ├── data/                       # Data files
-│   ├── hooks/                      # Custom hooks
-│   ├── pages/                      # Custom pages
-│   ├── theme/                      # Custom theme
-│   └── utils/                      # Utility functions
-├── static/                         # Static assets
-│   ├── img/                        # Image files
-│   ├── json/                       # JSON files
-│   └── CNAME                       # Domain config
-├── docusaurus.config.ts            # Docusaurus config
-├── eslint.config.mjs               # ESLint config
-├── package-lock.json               # Dependency lock file
-├── package.json                    # Dependency config
-├── sidebars.ts                     # Documentation sidebar config
-└── tsconfig.json                   # TypeScript config
+hardy-blog/
+├── .github/                        # Build and deployment automation
+│   ├── scripts/                    # Build and content checks
+│   └── workflows/                  # GitHub Pages deployment
+├── blog/                           # Long-form posts
+├── docs/                           # Contest, note, and project documents
+├── moments/                        # One Markdown file per update
+├── src/                            # Docusaurus pages, components, and themes
+├── static/                         # Local images and static files
+├── templates/                      # Writing templates
+├── docusaurus.config.ts            # Site and locale configuration
+├── package-lock.json               # Reproducible npm dependencies
+├── package.json                    # Scripts and dependencies
+└── sidebars.ts                     # Docs navigation
 ```
-
-## Sponsor
-
-You can buy me a coffee, and I'll do better. Thanks!
-
-|                          PayPal                          |                          Alipay                          |                        WeChat Pay                        |
-| :------------------------------------------------------: | :------------------------------------------------------: | :------------------------------------------------------: |
-| ![](https://cloud.lailai.one/f/jzaFq/sponsor-paypal.svg) | ![](https://cloud.lailai.one/f/1YDhZ/sponsor-alipay.svg) | ![](https://cloud.lailai.one/f/mdrTZ/sponsor-wechat.svg) |
 
 ## License
 

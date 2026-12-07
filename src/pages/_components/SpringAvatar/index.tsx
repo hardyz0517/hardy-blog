@@ -1,7 +1,7 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { trackEvent } from '@site/src/utils/analytics';
+import { siteProfile } from '@site/src/data/profile';
 import styles from './styles.module.css';
 
 type Drag = {
@@ -26,7 +26,7 @@ const spring = Array.from({ length: 61 }, (_, index) => {
 });
 
 export default function SpringAvatar({ onToggleMascot }: SpringAvatarProps) {
-  const avatarSrc = useBaseUrl('/img/logo.svg');
+  const avatarSrc = useBaseUrl(siteProfile.avatar);
   const slotRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dragRef = useRef<Drag | null>(null);
@@ -114,9 +114,6 @@ export default function SpringAvatar({ onToggleMascot }: SpringAvatarProps) {
       Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < dragThreshold;
     endDrag(event.pointerId);
     clickAllowedRef.current = clicked;
-    if (!clicked) {
-      trackEvent('feature_use', { surface: 'home', feature: 'avatar', action: 'drag' });
-    }
   }
 
   useEffect(() => {
@@ -157,7 +154,7 @@ export default function SpringAvatar({ onToggleMascot }: SpringAvatarProps) {
         className={styles.avatar}
         aria-label={translate({
           id: 'pages.home.avatar.ariaLabel',
-          message: "Drag lailai's avatar and release to spring back, or press Enter to bounce",
+          message: 'Drag the avatar and release to spring back, or press Enter to bounce',
         })}
         aria-description={
           onToggleMascot
@@ -202,7 +199,7 @@ export default function SpringAvatar({ onToggleMascot }: SpringAvatarProps) {
           onToggleMascot?.();
         }}
       >
-        <img src={avatarSrc} alt="lailai" draggable={false} />
+        <img src={avatarSrc} alt={siteProfile.displayName} draggable={false} />
       </button>
     </div>
   );

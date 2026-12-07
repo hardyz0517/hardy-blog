@@ -22,7 +22,6 @@ export function PostHeader({ metadata, frontMatter }: PostHeaderProps) {
   const image = frontMatter.image as string | undefined;
 
   const metaItems = usePostMetaItems({
-    permalink: metadata.permalink,
     date: metadata.date,
     readingTime: metadata.readingTime,
     pinned: frontMatter.pinned === true,
@@ -31,9 +30,9 @@ export function PostHeader({ metadata, frontMatter }: PostHeaderProps) {
 
   // Hide the author block when this post is by the site owner alone.
   // Frontmatter `authors:` is still preserved (for RSS / JSON-LD / future
-  // guest posts). Multi-author or non-`lailai` posts will surface naturally.
+  // guest posts). Multi-author or non-owner posts will surface naturally.
   const allAuthors = metadata.authors.filter((a) => !!a.name);
-  const isSoloOwner = allAuthors.length === 1 && allAuthors[0].key === 'lailai';
+  const isSoloOwner = allAuthors.length === 1 && allAuthors[0].key === 'author';
   const authors = isSoloOwner ? [] : allAuthors;
 
   return (

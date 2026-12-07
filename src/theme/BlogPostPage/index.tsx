@@ -11,6 +11,7 @@ import { BlogPostProvider } from '@docusaurus/plugin-content-blog/client';
 import BlogPostPageMetadata from '@theme/BlogPostPage/Metadata';
 import BlogPostPageStructuredData from '@theme/BlogPostPage/StructuredData';
 import MDXContent from '@theme/MDXContent';
+import GiscusComments from '@site/src/components/GiscusComments';
 import styles from './styles.module.css';
 
 import type { Props } from '@theme/BlogPostPage';
@@ -44,6 +45,7 @@ export default function BlogPostPage(props: Props): ReactElement {
               </MDXContent>
             </article>
             <PostFooter metadata={metadata} />
+            <GiscusComments />
           </Card>
           <PostPaginator prevItem={metadata.prevItem} nextItem={metadata.nextItem} />
         </BlogScaffold>

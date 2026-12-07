@@ -6,19 +6,18 @@ import Link from '@docusaurus/Link';
 import { translate } from '@docusaurus/Translate';
 import clsx from 'clsx';
 import Icon from '@lailai0916/ui/Icon';
-import { getTimes } from 'suncalc';
-import { COMMUNITY_LIST } from '@site/src/data/community';
-import { trackEvent } from '@site/src/utils/analytics';
-import {
-  formatLocalTime,
-  getDateKey,
-  parseInstant,
-  SHANGHAI_TIME_ZONE,
-} from '@site/src/utils/dateTime';
 import Card from '@lailai0916/ui/Card';
+import { siteProfile } from '@site/src/data/profile';
 import SpringAvatar from './_components/SpringAvatar';
 import ProfileTags from './_components/ProfileTags';
 import styles from './styles.module.css';
+
+const topics = [
+  translate({ id: 'pages.home.topic.oi', message: 'OI Solutions' }),
+  translate({ id: 'pages.home.topic.algorithms', message: 'Algorithms' }),
+  translate({ id: 'pages.home.topic.projects', message: 'Projects' }),
+  translate({ id: 'pages.home.topic.everyday', message: 'Travel and everyday life' }),
+];
 
 function useTypewriter(words: string[]) {
   const [index, setIndex] = useState(0);
@@ -27,101 +26,29 @@ function useTypewriter(words: string[]) {
   const currentWord = words[index % words.length];
 
   useEffect(() => {
-    // Reduced-motion users get the role fully typed, no cycling animation.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (text !== currentWord) setText(currentWord);
       return;
     }
 
     let timer: ReturnType<typeof setTimeout>;
-
     if (!deleting && text.length < currentWord.length) {
-      timer = setTimeout(() => {
-        setText(currentWord.slice(0, text.length + 1));
-      }, 140);
-    } else if (!deleting && text.length === currentWord.length) {
-      timer = setTimeout(() => {
-        setDeleting(true);
-      }, 1200);
-    } else if (deleting && text.length > 0) {
-      timer = setTimeout(() => {
-        setText(currentWord.slice(0, text.length - 1));
-      }, 80);
+      timer = setTimeout(() => setText(currentWord.slice(0, text.length + 1)), 140);
+    } else if (!deleting) {
+      timer = setTimeout(() => setDeleting(true), 1200);
+    } else if (text.length > 0) {
+      timer = setTimeout(() => setText(currentWord.slice(0, text.length - 1)), 80);
     } else {
       timer = setTimeout(() => {
         setDeleting(false);
-        setIndex((prev) => (prev + 1) % words.length);
+        setIndex((previous) => (previous + 1) % words.length);
       }, 300);
     }
 
     return () => clearTimeout(timer);
   }, [deleting, text, words, currentWord]);
 
-  return { text, currentWord };
-}
-
-// Resolve on the client so build-time clock values cannot cause a hydration mismatch.
-function useLocalTime() {
-  const [state, setState] = useState({ time: '--:--', icon: 'lucide:clock' });
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    let solarDay: {
-      dateKey: string;
-      transitions: { time: number; icon: string }[];
-    };
-
-    const update = () => {
-      clearTimeout(timer);
-      if (document.hidden) return;
-
-      const now = new Date();
-      const timestamp = now.getTime();
-      const dateKey = getDateKey(now, SHANGHAI_TIME_ZONE);
-      if (solarDay?.dateKey !== dateKey) {
-        // Hangzhou noon anchors the calculation to the correct day, including before sunrise.
-        const { dawn, sunrise, sunset, dusk } = getTimes(
-          parseInstant(`${dateKey}T12:00:00+08:00`),
-          30.2741,
-          120.1551
-        );
-        solarDay = {
-          dateKey,
-          transitions: [
-            { time: dawn, icon: 'lucide:sunrise' },
-            { time: sunrise, icon: 'lucide:sun' },
-            { time: sunset, icon: 'lucide:sunset' },
-            { time: dusk, icon: 'lucide:moon' },
-          ].flatMap(({ time, icon }) => (time ? [{ time: time.getTime(), icon }] : [])),
-        };
-      }
-
-      let icon = 'lucide:moon';
-      let nextUpdate = timestamp + (60000 - (timestamp % 60000));
-      for (const transition of solarDay.transitions) {
-        if (transition.time > timestamp) {
-          nextUpdate = Math.min(nextUpdate, transition.time);
-          break;
-        }
-        icon = transition.icon;
-      }
-
-      const time = formatLocalTime(now, 'en-GB', SHANGHAI_TIME_ZONE);
-      setState((previous) =>
-        previous.time === time && previous.icon === icon ? previous : { time, icon }
-      );
-      timer = setTimeout(update, Math.max(1, nextUpdate - Date.now()));
-    };
-
-    update();
-    document.addEventListener('visibilitychange', update);
-    window.addEventListener('pageshow', update);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener('visibilitychange', update);
-      window.removeEventListener('pageshow', update);
-    };
-  }, []);
-  return state;
+  return { text };
 }
 
 function useMascotMotion(visible: boolean) {
@@ -154,7 +81,6 @@ function useMascotMotion(visible: boolean) {
       const offset = position - target;
       const momentum = velocity + frequency * offset;
       const decay = Math.exp(-frequency * dt);
-      // The exact spring step preserves velocity when a click reverses its target.
       position = target + (offset + momentum * dt) * decay;
       velocity = (velocity - frequency * momentum * dt) * decay;
     };
@@ -202,22 +128,16 @@ function useMascotMotion(visible: boolean) {
 
 export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
-  const mascotSrc = useBaseUrl('/img/mascot.png');
+  const avatarUrl = useBaseUrl(siteProfile.avatar);
   const [mascotVisible, setMascotVisible] = useState(false);
   const mascotButtonRef = useMascotMotion(mascotVisible);
   const mascotTriggerRef = useRef<HTMLElement | null>(null);
   const mascotGreetingId = useId();
+  const { text: topic } = useTypewriter(topics);
 
   function toggleMascot() {
     mascotTriggerRef.current = document.activeElement as HTMLElement | null;
-    const visible = !mascotVisible;
-    setMascotVisible(visible);
-    trackEvent('feature_use', {
-      surface: 'home',
-      feature: 'mascot',
-      action: visible ? 'show' : 'hide',
-      item_id: 'avatar',
-    });
+    setMascotVisible((visible) => !visible);
   }
 
   useEffect(() => {
@@ -230,124 +150,52 @@ export default function Home(): ReactNode {
 
   const navItems = [
     {
-      title: translate({
-        id: 'pages.home.nav.contest',
-        message: 'Contest',
-      }),
-      href: '/docs/contest',
-      icon: 'lucide:trophy',
+      title: translate({ id: 'pages.home.nav.blog', message: 'Blog' }),
+      href: '/blog',
+      icon: 'lucide:pen-line',
     },
     {
-      title: translate({
-        id: 'pages.home.nav.note',
-        message: 'Note',
-      }),
+      title: translate({ id: 'pages.home.nav.note', message: 'Notes' }),
       href: '/docs/note',
       icon: 'lucide:book-open',
     },
     {
-      title: translate({
-        id: 'pages.home.nav.project',
-        message: 'Project',
-      }),
-      href: '/docs/project',
-      icon: 'lucide:folder-code',
+      title: translate({ id: 'pages.home.nav.moments', message: 'Moments' }),
+      href: '/blog/moments',
+      icon: 'lucide:messages-square',
     },
     {
-      title: translate({
-        id: 'pages.home.nav.blog',
-        message: 'Blog',
-      }),
-      href: '/blog',
-      icon: 'lucide:pen-line',
-    },
-  ];
-  const profileTags = [
-    {
-      label: translate({
-        id: 'pages.home.tag.china',
-        message: 'China',
-      }),
-      icon: 'lucide:flag',
-    },
-    {
-      label: translate({
-        id: 'pages.home.tag.school',
-        message: 'Hangzhou No.2 High School',
-      }),
-      icon: 'lucide:graduation-cap',
-    },
-    {
-      label: translate({
-        id: 'pages.home.tag.languages',
-        message: 'Chinese & English',
-      }),
-      icon: 'lucide:languages',
-    },
-    {
-      label: translate({
-        id: 'pages.home.tag.pronouns',
-        message: 'He/Him',
-      }),
+      title: translate({ id: 'pages.home.nav.about', message: 'About' }),
+      href: '/about',
       icon: 'lucide:user-round',
     },
-    {
-      label: translate({
-        id: 'pages.home.tag.mbti',
-        message: 'INTJ',
-      }),
-      icon: 'lucide:cpu',
-    },
   ];
-  const identities = [
-    translate({
-      id: 'pages.home.identity.student',
-      message: 'Student',
-    }),
-    translate({
-      id: 'pages.home.identity.developer',
-      message: 'Developer',
-    }),
-    translate({
-      id: 'pages.home.identity.researcher',
-      message: 'Researcher',
-    }),
-    translate({
-      id: 'pages.home.identity.designer',
-      message: 'Designer',
-    }),
-    translate({
-      id: 'pages.home.identity.oier',
-      message: 'OIer',
-    }),
-  ];
-  const { text: identity, currentWord } = useTypewriter(identities);
-  const roleArticle = /^[aeiou]/i.test(currentWord) ? 'an' : 'a';
-  const rolePrefix = translate(
+
+  const profileTags = [
+    { label: translate({ id: 'pages.home.tag.oi', message: 'OI' }), icon: 'lucide:trophy' },
     {
-      id: 'pages.home.rolePrefix',
-      message: "I'm {article} ",
+      label: translate({ id: 'pages.home.tag.algorithms', message: 'Algorithms' }),
+      icon: 'lucide:binary',
     },
-    { article: roleArticle }
-  );
-  const { time: localTime, icon: timeIcon } = useLocalTime();
+    {
+      label: translate({ id: 'pages.home.tag.notes', message: 'Notes' }),
+      icon: 'lucide:notebook-pen',
+    },
+    { label: translate({ id: 'pages.home.tag.travel', message: 'Travel' }), icon: 'lucide:map' },
+    { label: translate({ id: 'pages.home.tag.life', message: 'Life' }), icon: 'lucide:coffee' },
+  ];
+
   const infoItems = [
     {
-      key: 'time',
-      value: `${localTime} (UTC+08:00)`,
-      icon: timeIcon,
+      key: 'formats',
+      value: 'Markdown · MDX',
+      icon: 'lucide:file-text',
     },
     {
-      key: 'orcid',
-      value: '0009-0008-9790-9881',
-      icon: 'simple-icons:orcid',
-      href: 'https://orcid.org/0009-0008-9790-9881',
-    },
-    {
-      key: 'fingerprint',
-      value: '91A7 EF5A 1391 223E',
-      icon: 'lucide:key-round',
-      href: 'https://github.com/lailai0916.gpg',
+      key: 'hosting',
+      value: 'GitHub Pages',
+      icon: 'simple-icons:githubpages',
+      href: 'https://pages.github.com',
     },
   ];
 
@@ -364,16 +212,17 @@ export default function Home(): ReactNode {
             <div className={styles.cardMainInner}>
               <SpringAvatar onToggleMascot={toggleMascot} />
               <div className={styles.intro}>
-                <h1 className={styles.name}>lailai</h1>
+                <h1 className={styles.name}>{siteProfile.displayName}</h1>
                 <p className={styles.role}>
-                  {rolePrefix}
-                  <span className={styles.roleTyping}>{identity}</span>
+                  {translate({ id: 'pages.home.topicPrefix', message: 'Writing about ' })}
+                  <span className={styles.roleTyping}>{topic}</span>
                   <span className={styles.roleCursor} aria-hidden="true" />
                 </p>
               </div>
             </div>
             <ProfileTags tags={profileTags} />
           </Card>
+
           {navItems.map((item, index) => (
             <Card
               key={item.href}
@@ -386,6 +235,7 @@ export default function Home(): ReactNode {
               <Icon icon="lucide:arrow-up-right" className={styles.cardNavArrow} />
             </Card>
           ))}
+
           <div className={styles.details}>
             <Card>
               <ul className={styles.infoList}>
@@ -403,31 +253,26 @@ export default function Home(): ReactNode {
                 ))}
               </ul>
             </Card>
+
             <Card className={styles.cardSocial}>
               <span className={styles.cardSocialLabel}>
-                {translate({
-                  id: 'pages.home.connect',
-                  message: 'Connect',
-                })}
+                {translate({ id: 'pages.home.connect', message: 'Connect' })}
               </span>
               <div className={styles.socialLinks}>
-                {COMMUNITY_LIST.map((social) => (
-                  <Link
-                    key={social.id}
-                    href={social.href}
-                    data-analytics-surface="home"
-                    data-analytics-id={social.id}
-                    data-analytics-event={social.contact ? 'contact_click' : undefined}
-                    className={styles.socialLink}
-                    aria-label={social.title}
-                  >
-                    <Icon icon={social.icon} width={20} height={20} />
-                  </Link>
-                ))}
+                <Link
+                  href={siteProfile.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.socialLink}
+                  aria-label="GitHub"
+                >
+                  <Icon icon="simple-icons:github" width={20} height={20} />
+                </Link>
               </div>
             </Card>
           </div>
         </div>
+
         <div
           className={styles.mascot}
           data-visible={mascotVisible || undefined}
@@ -439,32 +284,20 @@ export default function Home(): ReactNode {
               type="button"
               className={styles.mascotButton}
               disabled={!mascotVisible}
-              aria-label={translate({
-                id: 'pages.home.mascot.hide',
-                message: 'Hide mascot',
-              })}
+              aria-label={translate({ id: 'pages.home.mascot.hide', message: 'Hide avatar' })}
               aria-describedby={mascotVisible ? mascotGreetingId : undefined}
               onClick={(event) => {
                 setMascotVisible(false);
-                trackEvent('feature_use', {
-                  surface: 'home',
-                  feature: 'mascot',
-                  action: 'hide',
-                  item_id: 'mascot',
-                });
                 if (event.detail === 0 && mascotTriggerRef.current?.isConnected) {
                   mascotTriggerRef.current.focus({ preventScroll: true });
                 }
               }}
             >
-              <img src={mascotSrc} width={336} height={336} alt="" draggable={false} />
+              <img src={avatarUrl} width={128} height={128} alt="" draggable={false} />
             </button>
           </div>
           <div id={mascotGreetingId} className={styles.mascotGreeting}>
-            {translate({
-              id: 'pages.home.mascot.greeting',
-              message: 'Hi there, welcome!',
-            })}
+            {translate({ id: 'pages.home.mascot.greeting', message: 'Hello.' })}
           </div>
         </div>
       </section>

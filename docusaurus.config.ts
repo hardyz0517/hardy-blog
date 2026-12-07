@@ -8,11 +8,12 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkProblem from './src/remark/remarkProblem';
 import { toShanghaiDateTimeString } from './src/utils/dateTime';
+import { siteProfile } from './src/data/profile';
 
-const defaultLocale = 'en';
-const siteUrl = 'https://lailai.one';
-const storageNamespace = simpleHash(`${siteUrl}/`, 3);
-const legacyChineseStorageNamespace = simpleHash(`${siteUrl}/zh-Hans/`, 3);
+const defaultLocale = 'zh-Hans';
+const siteUrl = 'https://hardyz0517.github.io';
+const baseUrl = '/hardy-blog/';
+const storageNamespace = simpleHash(`${siteUrl}/hardy-blog/`, 3);
 
 function safeGit(cmd: string, fallback = ''): string {
   try {
@@ -30,40 +31,15 @@ const GIT_COUNT = safeGit('git rev-list --count HEAD', '0');
 const DEBUG_ID = `${GIT_SHA}-${GIT_COUNT}`;
 
 const config: Config = {
-  title: "lailai's Home",
-  tagline:
-    "lailai's personal website for sharing technical notes, project experience, and learning insights.",
-  favicon: 'img/favicon.ico',
+  title: "Hardy's Blog",
+  tagline: '发布 OI 题解、算法文章、项目文档与生活随笔。',
+  favicon: 'img/logo.svg',
   headTags: [
-    {
-      tagName: 'script',
-      attributes: {},
-      // Migrate before Docusaurus restores the theme, avoiding a light-mode flash.
-      innerHTML: `(function () {
-  try {
-    for (const key of ['theme', 'ifm-theme-colors']) {
-      const legacyKey = key + '-${legacyChineseStorageNamespace}';
-      const sharedKey = key + '-${storageNamespace}';
-      const value = localStorage.getItem(legacyKey);
-      if (value !== null && localStorage.getItem(sharedKey) === null &&
-          (key !== 'theme' || value === 'light' || value === 'dark')) {
-        localStorage.setItem(sharedKey, value);
-      }
-      localStorage.removeItem(legacyKey);
-    }
-    const themeKey = 'theme-${storageNamespace}';
-    const theme = localStorage.getItem(themeKey);
-    if (theme !== null && theme !== 'light' && theme !== 'dark') {
-      localStorage.removeItem(themeKey);
-    }
-  } catch {}
-})();`,
-    },
     {
       tagName: 'link',
       attributes: {
         rel: 'apple-touch-icon',
-        href: '/img/logo.png',
+        href: `${baseUrl}img/logo.svg`,
       },
     },
   ],
@@ -74,13 +50,12 @@ const config: Config = {
   },
 
   url: siteUrl,
-  baseUrl: process.env.BUILD_LOCALE === 'zh-Hans' ? '/zh-Hans/' : '/',
+  baseUrl,
 
-  // Keep the root site's existing namespace when switching languages.
   storage: { namespace: storageNamespace },
 
-  organizationName: 'lailai0916',
-  projectName: 'lailai0916.github.io',
+  organizationName: 'hardyz0517',
+  projectName: 'hardy-blog',
 
   trailingSlash: false,
   onBrokenLinks: 'throw',
@@ -92,11 +67,10 @@ const config: Config = {
 
   i18n: {
     defaultLocale,
-    locales: [defaultLocale, 'zh-Hans'],
-    // Single-locale CI builds must preserve both languages' deployment paths.
+    locales: [defaultLocale, 'en'],
     localeConfigs: {
-      en: { baseUrl: '/' },
-      'zh-Hans': { baseUrl: '/zh-Hans/' },
+      'zh-Hans': { baseUrl: '/hardy-blog/' },
+      en: { baseUrl: '/hardy-blog/en/' },
     },
   },
 
@@ -109,7 +83,7 @@ const config: Config = {
 
           // showLastUpdateAuthor: true,
           showLastUpdateTime: true,
-          editUrl: 'https://github.com/lailai0916/lailai0916.github.io/tree/main/',
+          editUrl: 'https://github.com/hardyz0517/hardy-blog/edit/main/',
 
           remarkPlugins: [
             remarkMath,
@@ -122,7 +96,7 @@ const config: Config = {
         blog: {
           showReadingTime: true,
           blogTitle: 'Blog',
-          blogDescription: "lailai's Blog",
+          blogDescription: "Hardy's Blog",
           postsPerPage: 'ALL',
           blogSidebarCount: 0,
           // Logical pinning: frontmatter `pinned: true` floats the post to the
@@ -139,7 +113,7 @@ const config: Config = {
 
           // showLastUpdateAuthor: true,
           showLastUpdateTime: true,
-          editUrl: 'https://github.com/lailai0916/lailai0916.github.io/tree/main/',
+          editUrl: 'https://github.com/hardyz0517/hardy-blog/edit/main/',
 
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -170,98 +144,53 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/social-card.png',
-    algolia: {
-      appId: '5RCTMT18J0',
-      apiKey: '14ba8b9ca7ed34dbbc3852d690b15473',
-      indexName: 'lailai',
-      replaceSearchResultPathname: {
-        from: `/${defaultLocale}/`,
-        to: '/',
-      },
-      askAi: '58ORw662EwUH',
-    },
+    image: 'img/social-card.svg',
     navbar: {
       hideOnScroll: true,
-      title: "lailai's Home",
+      title: siteProfile.displayName,
       logo: {
-        alt: "lailai's Logo",
+        alt: siteProfile.displayName,
         src: 'img/logo.svg',
       },
       items: [
+        { label: '博客', to: '/blog', position: 'left' },
         {
-          type: 'docSidebar',
-          sidebarId: 'contestSidebar',
+          label: '笔记',
           position: 'left',
-          label: 'Contest',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'noteSidebar',
-          position: 'left',
-          label: 'Note',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'projectSidebar',
-          position: 'left',
-          label: 'Project',
-        },
-        { label: 'Blog', to: '/blog', position: 'left' },
-        {
-          label: 'Pages',
-          position: 'right',
           items: [
-            { label: 'About', to: '/about' },
-            { label: 'Travel', to: '/travel' },
-            { label: 'Friends', to: '/friends' },
-            { label: 'Resources', to: '/resources' },
+            { label: '竞赛', to: '/docs/contest' },
+            { label: '算法笔记', to: '/docs/note' },
+            { label: '项目文档', to: '/docs/project' },
           ],
         },
-        {
-          label: 'Site',
-          position: 'right',
-          items: [
-            { label: 'Settings', to: '/settings' },
-            { label: 'Insights', to: '/insights' },
-            { label: 'Changelog', to: '/changelog' },
-            { label: 'Privacy Policy', to: '/privacy' },
-          ],
-        },
+        { label: '动态', to: '/blog/moments', position: 'left' },
+        { label: '关于', to: '/about', position: 'left' },
+        { label: '设置', to: '/settings', position: 'right' },
         { type: 'localeDropdown', position: 'right' },
       ],
     },
     footer: {
       links: [
         {
-          title: 'Content',
+          title: '内容',
           items: [
-            { label: 'Contest', to: '/docs/contest' },
-            { label: 'Note', to: '/docs/note' },
-            { label: 'Project', to: '/docs/project' },
-            { label: 'Blog', to: '/blog' },
+            { label: '竞赛', to: '/docs/contest' },
+            { label: '算法笔记', to: '/docs/note' },
+            { label: '项目文档', to: '/docs/project' },
+            { label: '博客', to: '/blog' },
+            { label: '动态', to: '/blog/moments' },
           ],
         },
         {
-          title: 'Pages',
+          title: '页面',
           items: [
-            { label: 'About', to: '/about' },
-            { label: 'Travel', to: '/travel' },
-            { label: 'Friends', to: '/friends' },
-            { label: 'Resources', to: '/resources' },
-          ],
-        },
-        {
-          title: 'Site',
-          items: [
-            { label: 'Settings', to: '/settings' },
-            { label: 'Insights', to: '/insights' },
-            { label: 'Changelog', to: '/changelog' },
-            { label: 'Privacy Policy', to: '/privacy' },
+            { label: '关于', to: '/about' },
+            { label: '设置', to: '/settings' },
+            { label: '隐私说明', to: '/privacy' },
           ],
         },
       ],
-      copyright: `Copyright © 2021 – ${new Date().getFullYear()} <a href="https://lailai.one">lailai</a>. Built with&nbsp;<a href="https://docusaurus.io/" target="_blank">Docusaurus</a>.`,
+      copyright: `Copyright © ${new Date().getFullYear()} <a href="${siteProfile.repositoryUrl}">${siteProfile.displayName}</a>. Built with&nbsp;<a href="https://docusaurus.io/" target="_blank">Docusaurus</a>.`,
     },
     prism: {
       theme: prismThemes.vsLight,
@@ -284,7 +213,6 @@ const config: Config = {
       minHeadingLevel: 2,
       maxHeadingLevel: 4,
     },
-    metadata: [{ name: 'baidu-site-verification', content: 'codeva-eeKBeIm6xX' }],
   } satisfies Preset.ThemeConfig,
 
   markdown: {
@@ -295,25 +223,21 @@ const config: Config = {
   },
 
   clientModules: [
-    // First: consoleSignature reads the live --ifm-color-primary, so the stored
-    // accent color has to be on :root before it runs.
     require.resolve('./src/clientModules/applyPreferences.ts'),
     require.resolve('./src/clientModules/katexCopyTex.ts'),
     require.resolve('./src/clientModules/consoleSignature.ts'),
     require.resolve('./src/clientModules/konami.ts'),
-    require.resolve('./src/clientModules/analytics.ts'),
-    require.resolve('./src/clientModules/umamiRecorder.ts'),
   ],
 
   themes: ['@docusaurus/theme-mermaid', '@docusaurus/theme-live-codeblock'],
 
   plugins: [
-    require.resolve('./src/plugins/analytics/index.ts'),
+    require.resolve('./src/plugins/pagefind/index.ts'),
     require.resolve('./src/plugins/privacyLastUpdate/index.ts'),
     require.resolve('./src/plugins/externalFonts/index.ts'),
     require.resolve('./src/plugins/problemChunks/index.ts'),
+    require.resolve('./src/plugins/mermaidChunks/index.ts'),
     require.resolve('./src/plugins/blogCatalog/index.ts'),
-    require.resolve('./src/plugins/friendFeedManifest/index.ts'),
   ],
 };
 

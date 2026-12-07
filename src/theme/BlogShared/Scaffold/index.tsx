@@ -9,7 +9,7 @@ import Segmented from '@lailai0916/ui/Segmented';
 import TableOfContents from '@site/src/components/Article/TableOfContents';
 import styles from './styles.module.css';
 
-type BlogNavKey = 'blog' | 'moments' | 'archive' | 'overview';
+type BlogNavKey = 'blog' | 'moments' | 'archive';
 
 function useActiveBlogNav(): BlogNavKey {
   const { pathname } = useLocation();
@@ -17,13 +17,11 @@ function useActiveBlogNav(): BlogNavKey {
   const archiveBase = useBaseUrl('/blog/archive');
   const tagsBase = useBaseUrl('/blog/tags');
   const authorsBase = useBaseUrl('/blog/authors');
-  const overviewBase = useBaseUrl('/blog/overview');
 
   const startsWith = (base: string) =>
     pathname === base || pathname === `${base}/` || pathname.startsWith(`${base}/`);
 
   if (startsWith(momentsBase)) return 'moments';
-  if (startsWith(overviewBase)) return 'overview';
   if (startsWith(archiveBase) || startsWith(tagsBase) || startsWith(authorsBase)) return 'archive';
   return 'blog';
 }
@@ -33,7 +31,6 @@ function BlogSectionNav() {
   const blogHref = useBaseUrl('/blog');
   const momentsHref = useBaseUrl('/blog/moments');
   const archiveHref = useBaseUrl('/blog/archive');
-  const overviewHref = useBaseUrl('/blog/overview');
 
   return (
     <nav
@@ -62,11 +59,6 @@ function BlogSectionNav() {
             value: 'archive',
             label: translate({ id: 'blog.menu.archive', message: 'Archive' }),
             href: archiveHref,
-          },
-          {
-            value: 'overview',
-            label: translate({ id: 'blog.menu.overview', message: 'Overview' }),
-            href: overviewHref,
           },
         ]}
       />

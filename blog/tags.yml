@@ -1,20 +1,17 @@
 oi:
-  label: OI
+  label: 信息学竞赛
 
 solution:
-  label: Solution
+  label: 题解
 
 algorithm:
-  label: Algorithm
-
-technology:
-  label: Technology
+  label: 算法
 
 travel:
-  label: Travel
+  label: 旅行
 
 life:
-  label: Life
+  label: 生活
 
 essay:
-  label: Essay
+  label: 随笔

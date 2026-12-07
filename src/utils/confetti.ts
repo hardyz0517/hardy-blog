@@ -1,6 +1,6 @@
 import confetti from 'canvas-confetti';
 
-/** The site's one celebration burst — settings quick action and the birthday countdown share it. */
+/** Plays a celebration burst from the settings action. */
 export function fireConfetti(): void {
   const count = 200;
   const defaults = { origin: { y: 0.7 }, disableForReducedMotion: true };

@@ -1,110 +1,72 @@
 <div align="center">
-  <h1>lailai's Home</h1>
+  <h1>Hardy's Blog</h1>
   <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
   <p>
-    <img src="https://img.shields.io/github/actions/workflow/status/lailai0916/lailai0916.github.io/deploy.yml?branch=main&style=flat-square" />
-    <img src="https://img.shields.io/github/last-commit/lailai0916/lailai0916.github.io?style=flat-square" />
-    <img src="https://img.shields.io/github/languages/top/lailai0916/lailai0916.github.io?style=flat-square" />
-    <img src="https://img.shields.io/github/repo-size/lailai0916/lailai0916.github.io?style=flat-square" />
-    <img src="https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square" />
-    <img src="https://img.shields.io/badge/linter-ESLint-4B32C3?style=flat-square" />
-    <img src="https://img.shields.io/github/license/lailai0916/lailai0916.github.io?style=flat-square" />
+    <a href="https://github.com/hardyz0517/hardy-blog/actions/workflows/deploy.yml"><img alt="GitHub Pages 部署" src="https://img.shields.io/github/actions/workflow/status/hardyz0517/hardy-blog/deploy.yml?branch=main&style=flat-square" /></a>
+    <img alt="最近提交" src="https://img.shields.io/github/last-commit/hardyz0517/hardy-blog?style=flat-square" />
+    <img alt="主要语言" src="https://img.shields.io/github/languages/top/hardyz0517/hardy-blog?style=flat-square" />
+    <img alt="仓库大小" src="https://img.shields.io/github/repo-size/hardyz0517/hardy-blog?style=flat-square" />
+    <img alt="代码格式：Prettier" src="https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square" />
+    <img alt="MIT 许可协议" src="https://img.shields.io/github/license/hardyz0517/hardy-blog?style=flat-square" />
   </p>
-  <a href="https://lailai.one/zh-Hans/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://cloud.lailai.one/f/DJetK/preview-dark.zh-Hans.png" />
-      <source media="(prefers-color-scheme: light)" srcset="https://cloud.lailai.one/f/MrdIy/preview-light.zh-Hans.png" />
-      <img src="https://cloud.lailai.one/f/MrdIy/preview-light.zh-Hans.png" />
-    </picture>
-  </a>
 </div>
 
 ## 网站简介
 
-我的个人网站，分享技术笔记、项目经验与学习心得。
+Hardy's Blog 是一个以简体中文为默认语言的个人网站，用于发布 OI 题解、算法笔记、项目文档、旅行记录和日常随笔。网站地址为 [Hardy's Blog on GitHub Pages](https://hardyz0517.github.io/hardy-blog/)。
 
-使用 [Docusaurus](https://docusaurus.io) 构建，源代码托管于 [GitHub](https://github.com/lailai0916/lailai0916.github.io)。主站 [lailai.one](https://lailai.one) 部署在云服务器上，镜像站 [lailai0916.com](https://lailai0916.com) 部署在 [GitHub Pages](https://pages.github.com)。另有一个 [Tor onion 站点](http://lailaislisqahvs2hhcibshrsnt4hfuoxcsmgasclnh73zy3efy4syqd.onion)，运行在同一台服务器上。
+本站基于 [lailai0916 的 Docusaurus 网站](https://github.com/lailai0916/lailai0916.github.io) 继续开发，保留了其 MIT 许可协议和源代码历史。
 
 ## 网站特性
 
-🎨 **定制首页** — 基于便当格布局的自定义首页，配有动态 Lorenz Attractor 与打字机式的身份介绍。
+📝 **文件写作** — 博客文章、知识笔记和动态均以 Markdown 或 MDX 文件管理。
 
-📰 **重塑博客** — 全面重新设计的博客，配有丰富的侧边栏与增强的文章页。
+🔎 **本地搜索** — Pagefind 在构建时为博客和文档生成静态索引，无需搜索服务账号。
 
-📄 **自定义页面** — 博客与文档之外的精心定制页面，如 About、Travel、Resources 等。
+📚 **知识库** — 比赛记录、算法笔记和项目文档使用 Docusaurus Docs 管理。
 
-🧩 **自定义组件** — 面向题目、题解、嵌入等场景的领域 MDX 组件。
+🖼️ **本地图片** — 博客、动态和相册图片存放在 `static/img/`，随网站一起发布。
 
-📐 **数学、图表与实时代码** — 自托管 [KaTeX](https://katex.org) 并支持公式复制，集成 [Mermaid](https://mermaid.js.org) 图表与可实时运行的 [React](https://react.dev) 代码块。
+🌗 **主题设置** — 保留深色模式和外观偏好设置。
 
-🔍 **全文搜索** — 由 [Algolia DocSearch](https://docsearch.algolia.com) 提供的全站快速检索。
+💬 **可选评论** — 保留 Giscus 接入能力，配置 GitHub Discussions 前默认关闭。
 
-📱 **响应式设计** — 从手机到桌面的各类屏幕均经过适配。
+📦 **GitHub Pages** — GitHub Actions 使用 Node.js 24 构建两种语言，并在推送到 `main` 后部署静态网站。
 
-⚙️ **用户设置** — 运行时切换主题、强调色、字体等。
-
-🌐 **双语界面** — 网站界面支持英文与简体中文。
-
-🛡️ **隐私与评论** — 提供详细的隐私政策，并集成 [Giscus](https://giscus.app) 评论系统。
-
-📡 **订阅源** — 通过 RSS、Atom 或 JSON 订阅最新文章。
-
-🛠️ **自建设计系统** — 手工打造的组件库（`laikit`），统一全站 UI 风格。
-
-📊 **分析与 SEO** — 通过公开的 [Umami 看板](https://analytics.lailai.one/share/DDd09iBEYOQw2k9L) 提供隐私友好的网站统计，并已在主流搜索引擎验证。
-
-📦 **字体自托管** — 核心字体随网站打包并由本站提供。
-
-🔧 **现代技术栈** — 基于严格 TypeScript 与现代 CSS 构建。
-
-🚀 **稳健部署** — GitHub Actions 每次提交都同步发布到源站服务器与 [GitHub Pages](https://pages.github.com) 镜像，另有 Tor onion 站点。
+🎨 **复用原有界面** — 保留 Docusaurus 页面布局，并使用已发布的 [@lailai0916/ui](https://github.com/lailai0916/ui) 组件库。
 
 ## 快速开始
 
 ```bash
-git clone https://github.com/lailai0916/lailai0916.github.io.git
-cd lailai0916.github.io
-npm install
+git clone https://github.com/hardyz0517/hardy-blog.git
+cd hardy-blog
+npm ci
 npm start
 ```
+
+使用 Node.js 24。开发服务器默认打开简体中文页面。运行 npm run start:en 可预览英文，运行 npm run build 可构建两种语言。
+
+文章和笔记都以 Markdown 文件编写。[CONTRIBUTING.md](CONTRIBUTING.md) 介绍模板、本地图片、预览和发布方法。
 
 ## 项目结构
 
 ```bash
-lailai0916.github.io/
-├── blog/                           # 博客
-│   ├── authors.yml                 # 作者配置
-│   └── tags.yml                    # 标签配置
-├── docs/                           # 文档
-├── i18n/                           # 国际化文件
-├── src/                            # 源代码
-│   ├── components/                 # 自定义组件
-│   ├── css/                        # 自定义样式
-│   ├── data/                       # 数据文件
-│   ├── hooks/                      # 自定义钩子
-│   ├── pages/                      # 自定义页面
-│   ├── theme/                      # 自定义主题
-│   └── utils/                      # 工具函数
-├── static/                         # 静态资源
-│   ├── img/                        # 图片文件
-│   ├── json/                       # JSON 文件
-│   └── CNAME                       # 域名配置
-├── docusaurus.config.ts            # Docusaurus 配置
-├── eslint.config.mjs               # ESLint 配置
-├── package-lock.json               # 依赖锁定文件
-├── package.json                    # 依赖配置
-├── sidebars.ts                     # 文档侧边栏配置
-└── tsconfig.json                   # TypeScript 配置
+hardy-blog/
+├── .github/                        # 构建与部署自动化
+│   ├── scripts/                    # 构建和内容检查
+│   └── workflows/                  # GitHub Pages 部署
+├── blog/                           # 长文章
+├── docs/                           # 比赛、笔记和项目文档
+├── moments/                        # 每条动态使用一个文件
+├── src/                            # Docusaurus 页面、组件和主题
+├── static/                         # 本地图片和静态文件
+├── templates/                      # 写作模板
+├── docusaurus.config.ts            # 网站和语言配置
+├── package-lock.json               # npm 依赖锁定文件
+├── package.json                    # 命令和依赖
+└── sidebars.ts                     # 文档导航
 ```
-
-## 赞助支持
-
-你可以请我喝杯咖啡，我会做得更好。谢谢！
-
-|                           贝宝                           |                          支付宝                          |                         微信支付                         |
-| :------------------------------------------------------: | :------------------------------------------------------: | :------------------------------------------------------: |
-| ![](https://cloud.lailai.one/f/jzaFq/sponsor-paypal.svg) | ![](https://cloud.lailai.one/f/1YDhZ/sponsor-alipay.svg) | ![](https://cloud.lailai.one/f/mdrTZ/sponsor-wechat.svg) |
 
 ## 许可协议
 
-本项目代码采用 [MIT 许可协议](LICENSE)，本网站内容采用 [知识共享 署名 4.0 国际许可协议](LICENSE-docs)。
+本项目代码采用 [MIT 许可协议](LICENSE)，网站内容采用 [CC BY 4.0 许可协议](LICENSE-docs)。

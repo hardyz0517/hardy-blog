@@ -7,9 +7,6 @@ solution:
 algorithm:
   label: 算法
 
-technology:
-  label: 技术
-
 travel:
   label: 游记
 

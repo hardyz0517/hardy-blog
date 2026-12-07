@@ -1,0 +1,46 @@
+{
+  "link.title.内容": {
+    "message": "Content",
+    "description": "The title of the footer links column with title=内容 in the footer"
+  },
+  "link.title.页面": {
+    "message": "Pages",
+    "description": "The title of the footer links column with title=页面 in the footer"
+  },
+  "link.item.label.竞赛": {
+    "message": "Contest",
+    "description": "The label of footer link with label=竞赛 linking to /docs/contest"
+  },
+  "link.item.label.算法笔记": {
+    "message": "Algorithm Notes",
+    "description": "The label of footer link with label=算法笔记 linking to /docs/note"
+  },
+  "link.item.label.项目文档": {
+    "message": "Project Docs",
+    "description": "The label of footer link with label=项目文档 linking to /docs/project"
+  },
+  "link.item.label.博客": {
+    "message": "Blog",
+    "description": "The label of footer link with label=博客 linking to /blog"
+  },
+  "link.item.label.动态": {
+    "message": "Moments",
+    "description": "The label of footer link with label=动态 linking to /blog/moments"
+  },
+  "link.item.label.关于": {
+    "message": "About",
+    "description": "The label of footer link with label=关于 linking to /about"
+  },
+  "link.item.label.设置": {
+    "message": "Settings",
+    "description": "The label of footer link with label=设置 linking to /settings"
+  },
+  "link.item.label.隐私说明": {
+    "message": "Privacy Notice",
+    "description": "The label of footer link with label=隐私说明 linking to /privacy"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 <a href=\"https://github.com/hardyz0517/hardy-blog\">Hardy</a>. Built with&nbsp;<a href=\"https://docusaurus.io/\" target=\"_blank\">Docusaurus</a>.",
+    "description": "The footer copyright"
+  }
+}

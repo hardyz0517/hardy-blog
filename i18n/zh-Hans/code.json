@@ -1,1707 +1,45 @@
 {
-  "data.changelog.entry20261030FriendsPosts": {
-    "message": "朋友动态"
+  "pages.home.topic.oi": {
+    "message": "OI 题解"
   },
-  "data.changelog.entry20261030MomentsLayout": {
-    "message": "博客 Moments 页面布局"
+  "pages.home.topic.algorithms": {
+    "message": "算法"
   },
-  "data.changelog.entry20261001Print": {
-    "message": "优化打印版式"
-  },
-  "data.changelog.entry20260929BlogLayout": {
-    "message": "博客侧边栏"
-  },
-  "data.changelog.entry20260915SharedUi": {
-    "message": "网站组件迁移至 <code>@lailai0916/ui</code>"
-  },
-  "data.changelog.entry20260908ResourcesRedesign": {
-    "message": "调整资源页面分类导航与搜索布局"
-  },
-  "data.changelog.entry20260822GoogleAnalytics": {
-    "message": "Google Analytics 分析"
-  },
-  "data.changelog.entry20260822Footer": {
-    "message": "调整网站页脚布局"
-  },
-  "data.changelog.entry20260822CookieBanner": {
-    "message": "Cookie 提示弹窗"
-  },
-  "data.changelog.entry20260716TorMirror": {
-    "message": "Tor onion 镜像站"
-  },
-  "data.changelog.entry20260716PublicIpAccess": {
-    "message": "公网 IP 端口直连访问"
-  },
-  "data.changelog.entry20260713Eslint": {
-    "message": "ESLint 代码检查"
-  },
-  "data.changelog.entry20260711Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.10.2\">Docusaurus v3.10.2</a>"
-  },
-  "data.changelog.entry20260708AiSummary": {
-    "message": "文档 AI 概述"
-  },
-  "data.changelog.entry20260618BlogOverview": {
-    "message": "博客概览页面"
-  },
-  "data.changelog.entry20260614Solution": {
-    "message": "<code>&lt;Solution /&gt;</code> 题解标题组件"
-  },
-  "data.changelog.entry20260609ImageZoom": {
-    "message": "<code>docusaurus-plugin-image-zoom</code> 图片缩放"
-  },
-  "data.changelog.entry20260524CodeBlockTheme": {
-    "message": "代码块主题更改为 <code>vsLight</code> 和 <code>vsDark</code>"
-  },
-  "data.changelog.entry20260524Katex": {
-    "message": "KaTeX 从 CDN 迁移至 npm，升级至 <code>0.16.47</code>"
-  },
-  "data.changelog.entry20260523PinnedPosts": {
-    "message": "博客文章置顶机制"
-  },
-  "data.changelog.entry20260510PublicIpAccess": {
-    "message": "公网 IP 端口直连访问"
-  },
-  "data.changelog.entry20260501Sitemap": {
-    "message": "网站地图页面"
-  },
-  "data.changelog.entry20260501Insights": {
-    "message": "洞察页面"
-  },
-  "data.changelog.entry20260501Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.10.1\">Docusaurus v3.10.1</a>"
-  },
-  "data.changelog.entry20260428LorenzAttractor": {
-    "message": "主页 <code>&lt;LorenzAttractor /&gt;</code> 组件"
-  },
-  "data.changelog.entry20260426Community": {
-    "message": "关于页面 <code>&lt;Community /&gt;</code> 组件"
-  },
-  "data.changelog.entry20260426Devices": {
-    "message": "关于页面 <code>&lt;Devices /&gt;</code> 组件"
-  },
-  "data.changelog.entry20260426CookieBanner": {
-    "message": "Cookie 提示弹窗"
-  },
-  "data.changelog.entry20260425GrayMode": {
-    "message": "网站灰色模式"
-  },
-  "data.changelog.entry20260425CloudDeployment": {
-    "message": "主站部署至云服务器"
-  },
-  "data.changelog.entry20260425Mirror": {
-    "message": "镜像站 <code>lailai0916.com</code>"
-  },
-  "data.changelog.entry20260419Tailwind": {
-    "message": "Tailwind CSS 依赖"
-  },
-  "data.changelog.entry20260419HomeLayout": {
-    "message": "主页旧版布局"
-  },
-  "data.changelog.entry20260412Mdx": {
-    "message": "文档扩展名更改为 <code>.mdx</code>"
-  },
-  "data.changelog.entry20260412TravelMap": {
-    "message": "旅行页面 <code>&lt;TravelMap /&gt;</code> 组件"
-  },
-  "data.changelog.entry20260411Inter": {
-    "message": "非 Apple 设备的默认字体更改为 Inter"
-  },
-  "data.changelog.entry20260410Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.10.0\">Docusaurus v3.10.0</a>"
-  },
-  "data.changelog.entry20260402HomeLayout": {
-    "message": "更新主页布局"
-  },
-  "data.changelog.entry20260129HomeLayout": {
-    "message": "主页新版布局（实验性）"
-  },
-  "data.changelog.entry20260128ReadingProgress": {
-    "message": "博客文章阅读进度显示"
-  },
-  "data.changelog.entry20260125InspiringThoughts": {
-    "message": "主页 <code>&lt;Quotes /&gt;</code> 组件"
-  },
-  "data.changelog.entry20260125FourierTransform": {
-    "message": "主页 <code>&lt;FourierTransform /&gt;</code> 组件"
-  },
-  "data.changelog.entry20260121Moments": {
-    "message": "博客动态页面"
-  },
-  "data.changelog.entry20260118Problem": {
-    "message": "优化 <code>&lt;Problem /&gt;</code> 组件标题信息"
-  },
-  "data.changelog.entry20251226KatexWidth": {
-    "message": "KaTeX 公式宽度问题"
-  },
-  "data.changelog.entry20251205Assets": {
-    "message": "<code>&lt;Assets /&gt;</code> 资源管理组件"
-  },
-  "data.changelog.entry20251202Cloud": {
-    "message": "网站资源迁移至 <a href=\"https://cloud.lailai.one\">lailai's Cloud</a>"
-  },
-  "data.changelog.entry20251023Assets": {
-    "message": "<code>&lt;Assets /&gt;</code> 资源管理组件"
-  },
-  "data.changelog.entry20251019Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.9.2\">Docusaurus v3.9.2</a>"
-  },
-  "data.changelog.entry20251015BlogLayout": {
-    "message": "更新博客布局"
-  },
-  "data.changelog.entry20251001Solution": {
-    "message": "<code>&lt;Solution /&gt;</code> 题解标题组件"
-  },
-  "data.changelog.entry20250930Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.9.1\">Docusaurus v3.9.1</a>"
-  },
-  "data.changelog.entry20250926DocSearch": {
-    "message": "搜索更新至 <a href=\"https://docsearch.algolia.com/docs/what-is-docsearch\">DocSearch v4</a>"
-  },
-  "data.changelog.entry20250926Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.9.0\">Docusaurus v3.9.0</a>"
-  },
-  "data.changelog.entry20250905SearchPlatforms": {
-    "message": "网站接入 <a href=\"https://search.google.com/search-console/welcome\">Google Search Console</a>、<a href=\"https://www.bing.com/webmasters\">Bing Webmaster Tools</a>、<a href=\"https://ziyuan.baidu.com/linksubmit/url\">百度搜索资源平台</a>"
-  },
-  "data.changelog.entry20250901BlogLayout": {
-    "message": "博客新版布局（实验性）"
-  },
-  "data.changelog.entry20250831Example": {
-    "message": "<code>:::example</code> 示例告示框"
-  },
-  "data.changelog.entry20250825Umami": {
-    "message": "Umami 分析 <a href=\"https://analytics.lailai.one/share/DDd09iBEYOQw2k9L\">lailai's Analytics</a>"
-  },
-  "data.changelog.entry20250814DebugMode": {
-    "message": "网站调试模式"
-  },
-  "data.changelog.entry20250813CopyTex": {
-    "message": "<code>copy-tex</code> 公式复制优化"
-  },
-  "data.changelog.entry20250722GitHub": {
-    "message": "<code>&lt;GitHub /&gt;</code> 项目展示组件"
-  },
-  "data.changelog.entry20250623DefaultLanguage": {
-    "message": "默认语言更改为 English"
-  },
-  "data.changelog.entry20250623English": {
-    "message": "国际化支持 English"
-  },
-  "data.changelog.entry20250607Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.8.1\">Docusaurus v3.8.1</a>"
-  },
-  "data.changelog.entry20250531Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.8.0\">Docusaurus v3.8.0</a>"
-  },
-  "data.changelog.entry20250108Mermaid": {
-    "message": "Mermaid 图表"
-  },
-  "data.changelog.entry20250108GoogleAnalytics": {
-    "message": "Google Analytics 分析"
-  },
-  "data.changelog.entry20250103Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.7.0\">Docusaurus v3.7.0</a>"
-  },
-  "data.changelog.entry20241122Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.6.3\">Docusaurus v3.6.3</a>"
-  },
-  "data.changelog.entry20241119Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.6.2\">Docusaurus v3.6.2</a>"
-  },
-  "data.changelog.entry20241108Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.6.1\">Docusaurus v3.6.1</a>"
-  },
-  "data.changelog.entry20241104Docusaurus": {
-    "message": "网站更新至 <a href=\"https://docusaurus.io/changelog/3.6.0\">Docusaurus v3.6.0</a>"
-  },
-  "data.changelog.entry20241029Giscus": {
-    "message": "Giscus 评论"
-  },
-  "data.changelog.entry20241029Iconify": {
-    "message": "Iconify 图标"
-  },
-  "data.changelog.entry20241029Tailwind": {
-    "message": "Tailwind CSS 依赖"
-  },
-  "data.changelog.entry20241019LocalSearch": {
-    "message": "<code>docusaurus-search-local</code> 本地搜索"
-  },
-  "data.changelog.entry20241018Katex": {
-    "message": "KaTeX 数学公式"
-  },
-  "data.changelog.entry20241017Website": {
-    "message": "建立个人网站 <a href=\"https://lailai.one\">lailai's Home</a>，使用 <a href=\"https://docusaurus.io/changelog/3.5.2\">Docusaurus v3.5.2</a> 构建，部署在 <a href=\"https://pages.github.com\">GitHub Pages</a>"
-  },
-  "data.changelog.entry20241016Domain": {
-    "message": "注册域名 <code>lailai.one</code>"
-  },
-  "data.changelog.added": {
-    "message": "【新增】"
-  },
-  "data.changelog.changed": {
-    "message": "【变更】"
-  },
-  "data.changelog.deprecated": {
-    "message": "【弃用】"
-  },
-  "data.changelog.removed": {
-    "message": "【移除】"
-  },
-  "data.changelog.fixed": {
-    "message": "【修复】"
-  },
-  "data.changelog.security": {
-    "message": "【安全】"
-  },
-  "data.community.phone": {
-    "message": "电话"
-  },
-  "data.community.email": {
-    "message": "邮箱"
-  },
-  "data.community.x": {
-    "message": "X (Twitter)"
-  },
-  "data.community.telegram": {
-    "message": "Telegram"
-  },
-  "data.community.linkedin": {
-    "message": "领英"
-  },
-  "data.community.github": {
-    "message": "GitHub"
-  },
-  "data.community.qq": {
-    "message": "QQ"
-  },
-  "data.community.wechat": {
-    "message": "微信"
-  },
-  "data.community.bilibili": {
-    "message": "哔哩哔哩"
-  },
-  "data.community.luogu": {
-    "message": "洛谷"
-  },
-  "data.devices.macbookPro": {
-    "message": "16 英寸 / 银色 / 14 CPU / 30 GPU / 36GB / 1TB"
-  },
-  "data.devices.ipadPro": {
-    "message": "11 英寸 / 深空灰色 / 256GB"
-  },
-  "data.devices.iphone": {
-    "message": "星光色 / A15 / 256GB"
-  },
-  "data.devices.appleWatch": {
-    "message": "钛金属 / 石板色 / 46mm / S10"
-  },
-  "data.devices.airpodsPro": {
-    "message": "USB-C / H2 / U1"
-  },
-  "data.devices.airpodsMax": {
-    "message": "USB-C / 午夜色 / H1"
-  },
-  "data.friends.sintle.title": {
-    "message": "Sintle"
-  },
-  "data.friends.sintle.description": {
-    "message": "Code, Learn, Share"
-  },
-  "data.friends.yunLuo.title": {
-    "message": "YunLuo"
-  },
-  "data.friends.yunLuo.description": {
-    "message": "这是个人"
-  },
-  "data.friends.mirekintoc.title": {
-    "message": "Mirekintoc"
-  },
-  "data.friends.mirekintoc.description": {
-    "message": "Zate feíam sucur ilém"
-  },
-  "data.friends.dreamMaker.title": {
-    "message": "Dream__maker"
-  },
-  "data.friends.dreamMaker.description": {
-    "message": "一息尚存，方能涅槃而生"
-  },
-  "data.friends.jasonshan10.title": {
-    "message": "Jasonshan10"
-  },
-  "data.friends.sjz2010.title": {
-    "message": "SJZ2010"
-  },
-  "data.friends.sjz2010.description": {
-    "message": "初心不改，求索依然。"
-  },
-  "data.friends.castamere.title": {
-    "message": "Castamere"
-  },
-  "data.friends.castamere.description": {
-    "message": "代码美学"
-  },
-  "data.friends.cszj.title": {
-    "message": "吕舒君的博客"
-  },
-  "data.friends.cszj.description": {
-    "message": "分享计算机学习过程中的相关知识、干活，不定期更新，欢迎常来看看哦！"
-  },
-  "data.friends.kuizuo.title": {
-    "message": "愧怍"
-  },
-  "data.friends.kuizuo.description": {
-    "message": "道阻且长，行则将至"
-  },
-  "data.friends.skywt.title": {
-    "message": "SkyWT"
-  },
-  "data.friends.skywt.description": {
-    "message": "Passionate software designer & engineer."
-  },
-  "data.friends.baoshuo.title": {
-    "message": "宝硕"
-  },
-  "data.friends.baoshuo.description": {
-    "message": "即使是沉重的过去，也要接受它再继续向前迈进。"
-  },
-  "data.friends.cyanHaze.title": {
-    "message": "CyanHaze's Homepage"
-  },
-  "data.friends.cyanHaze.description": {
-    "message": "Undergraduate @ ZJU"
-  },
-  "data.friends.studyingFather.title": {
-    "message": "Studying Father's blog"
-  },
-  "data.friends.studyingFather.description": {
-    "message": "Focus on interest!"
-  },
-  "data.friends.federico2903.title": {
-    "message": "Federico2903"
-  },
-  "data.friends.federico2903.description": {
-    "message": "Pisa tino, magi gali humo lonrodop."
-  },
-  "data.friends.xiaoten.title": {
-    "message": "小十的个人博客"
-  },
-  "data.friends.xiaoten.description": {
-    "message": "调配电流、像素和代码的ISFP型导体。"
-  },
-  "data.friends.debert.title": {
-    "message": "Debert"
-  },
-  "data.friends.debert.description": {
-    "message": "Great oaks from little acorns grow."
-  },
-  "data.friends.ariasaka.title": {
-    "message": "Ariasakaの小窝"
-  },
-  "data.friends.ariasaka.description": {
-    "message": "人有悲欢离合 月有阴晴圆缺"
-  },
-  "data.friends.rabithua.title": {
-    "message": "Rabithua"
-  },
-  "data.friends.rabithua.description": {
-    "message": "前端开发、UI 与交互设计、摄影及独立创作。"
-  },
-  "data.friends.arthals.title": {
-    "message": "Arthals' ink"
-  },
-  "data.friends.arthals.description": {
-    "message": "所见高山远木，阔云流风；所幸岁月盈余，了无拘束"
-  },
-  "data.friends.ethan.title": {
-    "message": "Ethan"
-  },
-  "data.friends.ethan.description": {
-    "message": "Don't stay awake for too long."
-  },
-  "data.friends.mofei.title": {
-    "message": "Mofei"
-  },
-  "data.friends.mofei.description": {
-    "message": "在芬兰的程序员超级奶爸，写写博客，聊聊移居生活和带娃日常。有时也会唠两句技术"
-  },
-  "data.friends.yixuanWang.title": {
-    "message": "Pak"
-  },
-  "data.friends.yixuanWang.description": {
-    "message": "|_| todo!()"
-  },
-  "data.resources.site.google.title": {
-    "message": "谷歌"
-  },
-  "data.resources.site.google.description": {
-    "message": "通用网页搜索引擎"
-  },
-  "data.resources.site.bing.title": {
-    "message": "微软必应"
-  },
-  "data.resources.site.bing.description": {
-    "message": "微软的网页搜索与内容发现引擎"
-  },
-  "data.resources.site.baidu.title": {
-    "message": "百度"
-  },
-  "data.resources.site.baidu.description": {
-    "message": "中文搜索与互联网服务平台"
-  },
-  "data.resources.site.wikipedia.title": {
-    "message": "维基百科"
-  },
-  "data.resources.site.wikipedia.description": {
-    "message": "协作式多语言在线百科全书"
-  },
-  "data.resources.site.chatgpt.title": {
-    "message": "ChatGPT"
-  },
-  "data.resources.site.chatgpt.description": {
-    "message": "OpenAI 推出的对话、研究与创作助手"
-  },
-  "data.resources.site.gemini.title": {
-    "message": "Gemini"
-  },
-  "data.resources.site.gemini.description": {
-    "message": "Google 推出的多模态 AI 助手"
-  },
-  "data.resources.site.claude.title": {
-    "message": "Claude"
-  },
-  "data.resources.site.claude.description": {
-    "message": "Anthropic 推出的分析与创作 AI 助手"
-  },
-  "data.resources.site.grok.title": {
-    "message": "Grok"
-  },
-  "data.resources.site.grok.description": {
-    "message": "支持实时网页与 X 信息访问的 AI 助手"
-  },
-  "data.resources.site.deepseek.title": {
-    "message": "深度求索"
-  },
-  "data.resources.site.deepseek.description": {
-    "message": "深度求索推出的 AI 助手与模型平台"
-  },
-  "data.resources.site.kimi.title": {
-    "message": "Kimi"
-  },
-  "data.resources.site.kimi.description": {
-    "message": "月之暗面推出的编程与知识工作 AI 助手"
-  },
-  "data.resources.site.googleDeepmind.title": {
-    "message": "Google DeepMind"
-  },
-  "data.resources.site.googleDeepmind.description": {
-    "message": "Google 的 AI 研究机构与模型平台"
-  },
-  "data.resources.site.metaAi.title": {
-    "message": "Meta AI"
-  },
-  "data.resources.site.metaAi.description": {
-    "message": "Meta 的 AI 产品、模型与研究平台"
-  },
-  "data.resources.site.microsoftAi.title": {
-    "message": "微软 AI"
-  },
-  "data.resources.site.microsoftAi.description": {
-    "message": "微软的 AI 产品、研究与企业解决方案"
-  },
-  "data.resources.site.huggingFace.title": {
-    "message": "Hugging Face"
-  },
-  "data.resources.site.huggingFace.description": {
-    "message": "汇集模型、数据集与 AI 应用的开源社区"
-  },
-  "data.resources.site.arena.title": {
-    "message": "Arena"
-  },
-  "data.resources.site.arena.description": {
-    "message": "基于社区评测的 AI 模型对比与排行榜"
-  },
-  "data.resources.site.realApiPricing.title": {
-    "message": "真实 API 定价"
-  },
-  "data.resources.site.realApiPricing.description": {
-    "message": "对比 AI 订阅与 API 的实际成本、Token 额度和模型表现"
-  },
-  "data.resources.site.googleAiStudio.title": {
-    "message": "Google AI Studio"
-  },
-  "data.resources.site.googleAiStudio.description": {
-    "message": "用于构建 Gemini 应用的浏览器工作区"
-  },
-  "data.resources.site.pytorch.title": {
-    "message": "PyTorch"
-  },
-  "data.resources.site.pytorch.description": {
-    "message": "面向机器学习与深度学习的开源框架"
-  },
-  "data.resources.site.keras.title": {
-    "message": "Keras"
-  },
-  "data.resources.site.keras.description": {
-    "message": "支持多种后端的高级深度学习 API"
-  },
-  "data.resources.site.gptzero.title": {
-    "message": "GPTZero"
-  },
-  "data.resources.site.gptzero.description": {
-    "message": "AI 生成文本检测与作者分析工具"
-  },
-  "data.resources.site.notByAi.title": {
-    "message": "Not By AI"
-  },
-  "data.resources.site.notByAi.description": {
-    "message": "用于标识人工创作内容的徽章项目"
-  },
-  "data.resources.site.cloudflare.title": {
-    "message": "Cloudflare"
-  },
-  "data.resources.site.cloudflare.description": {
-    "message": "网络连接、安全与边缘应用平台"
-  },
-  "data.resources.site.aws.title": {
-    "message": "亚马逊云科技"
-  },
-  "data.resources.site.aws.description": {
-    "message": "亚马逊提供的云计算平台"
-  },
-  "data.resources.site.azure.title": {
-    "message": "Microsoft Azure"
-  },
-  "data.resources.site.azure.description": {
-    "message": "微软提供的云计算平台"
-  },
-  "data.resources.site.godaddy.title": {
-    "message": "GoDaddy"
-  },
-  "data.resources.site.godaddy.description": {
-    "message": "域名注册、主机托管与网站服务平台"
-  },
-  "data.resources.site.namecheap.title": {
-    "message": "Namecheap"
-  },
-  "data.resources.site.namecheap.description": {
-    "message": "域名注册、主机托管与网站安全服务"
-  },
-  "data.resources.site.namesilo.title": {
-    "message": "NameSilo"
-  },
-  "data.resources.site.namesilo.description": {
-    "message": "域名注册与域名组合管理服务"
-  },
-  "data.resources.site.expressvpn.title": {
-    "message": "ExpressVPN"
-  },
-  "data.resources.site.expressvpn.description": {
-    "message": "提供加密网络访问的商业 VPN 服务"
-  },
-  "data.resources.site.nordvpn.title": {
-    "message": "NordVPN"
-  },
-  "data.resources.site.nordvpn.description": {
-    "message": "面向隐私与安全访问的商业 VPN 服务"
-  },
-  "data.resources.site.astrill.title": {
-    "message": "Astrill VPN"
-  },
-  "data.resources.site.astrill.description": {
-    "message": "提供多协议客户端的商业 VPN 服务"
-  },
-  "data.resources.site.rainyun.title": {
-    "message": "雨云"
-  },
-  "data.resources.site.rainyun.description": {
-    "message": "提供云主机与基础设施服务的国内云平台"
-  },
-  "data.resources.site.nexitally.title": {
-    "message": "Nexitally"
-  },
-  "data.resources.site.nexitally.description": {
-    "message": "提供多地区网络代理线路的订阅服务"
-  },
-  "data.resources.site.taishanNet.title": {
-    "message": "TaiShan Net"
-  },
-  "data.resources.site.taishanNet.description": {
-    "message": "面向跨区域连接的网络代理服务"
-  },
-  "data.resources.site.github.title": {
-    "message": "GitHub"
-  },
-  "data.resources.site.github.description": {
-    "message": "Git 仓库托管与协作开发平台"
-  },
-  "data.resources.site.githubCodespaces.title": {
-    "message": "GitHub Codespaces"
-  },
-  "data.resources.site.githubCodespaces.description": {
-    "message": "与 GitHub 集成的云端开发环境"
-  },
-  "data.resources.site.stackblitz.title": {
-    "message": "StackBlitz"
-  },
-  "data.resources.site.stackblitz.description": {
-    "message": "浏览器 IDE 与即时 Web 开发环境"
-  },
-  "data.resources.site.vscodeWeb.title": {
-    "message": "Visual Studio Code for the Web"
-  },
-  "data.resources.site.vscodeWeb.description": {
-    "message": "Visual Studio Code 的浏览器版本"
-  },
-  "data.resources.site.sandpack.title": {
-    "message": "Sandpack"
-  },
-  "data.resources.site.sandpack.description": {
-    "message": "用于嵌入实时代码编辑器的 React 工具包"
-  },
-  "data.resources.site.compilerExplorer.title": {
-    "message": "Compiler Explorer"
-  },
-  "data.resources.site.compilerExplorer.description": {
-    "message": "可查看汇编输出的交互式编译器探索工具"
-  },
-  "data.resources.site.onlinegdb.title": {
-    "message": "OnlineGDB"
-  },
-  "data.resources.site.onlinegdb.description": {
-    "message": "浏览器内运行的 Python 编辑器与编译器"
-  },
-  "data.resources.site.pycharm.title": {
-    "message": "PyCharm"
-  },
-  "data.resources.site.pycharm.description": {
-    "message": "JetBrains 推出的 Python 集成开发环境"
-  },
-  "data.resources.site.jupyter.title": {
-    "message": "Project Jupyter"
-  },
-  "data.resources.site.jupyter.description": {
-    "message": "交互式笔记本与计算环境"
-  },
-  "data.resources.site.cppreference.title": {
-    "message": "cppreference"
-  },
-  "data.resources.site.cppreference.description": {
-    "message": "C、C++ 及其标准库参考资料"
-  },
-  "data.resources.site.shields.title": {
-    "message": "Shields.io"
-  },
-  "data.resources.site.shields.description": {
-    "message": "生成简洁统一项目徽章的服务"
-  },
-  "data.resources.site.tsinghuaMirror.title": {
-    "message": "清华大学开源软件镜像站"
-  },
-  "data.resources.site.tsinghuaMirror.description": {
-    "message": "开源软件与 Linux 发行版镜像服务"
-  },
-  "data.resources.site.gitstarRanking.title": {
-    "message": "Gitstar Ranking"
-  },
-  "data.resources.site.gitstarRanking.description": {
-    "message": "GitHub 用户、组织与仓库星标排行榜"
-  },
-  "data.resources.site.committersTop.title": {
-    "message": "committers.top"
-  },
-  "data.resources.site.committersTop.description": {
-    "message": "按地区统计的活跃 GitHub 贡献者排行榜"
-  },
-  "data.resources.site.react.title": {
-    "message": "React"
-  },
-  "data.resources.site.react.description": {
-    "message": "用于 Web 与原生用户界面的开发库"
-  },
-  "data.resources.site.wordpress.title": {
-    "message": "WordPress"
-  },
-  "data.resources.site.wordpress.description": {
-    "message": "开源内容发布平台与内容管理系统"
-  },
-  "data.resources.site.docusaurus.title": {
-    "message": "Docusaurus"
-  },
-  "data.resources.site.docusaurus.description": {
-    "message": "面向文档网站的 React 静态站点生成器"
-  },
-  "data.resources.site.vitepress.title": {
-    "message": "VitePress"
-  },
-  "data.resources.site.vitepress.description": {
-    "message": "由 Vite 与 Vue 驱动的静态站点生成器"
-  },
-  "data.resources.site.vuepress.title": {
-    "message": "VuePress"
-  },
-  "data.resources.site.vuepress.description": {
-    "message": "由 Vue 驱动的静态站点生成器"
-  },
-  "data.resources.site.materialMkdocs.title": {
-    "message": "Material for MkDocs"
-  },
-  "data.resources.site.materialMkdocs.description": {
-    "message": "采用 Material Design 的 MkDocs 文档主题"
-  },
-  "data.resources.site.hexo.title": {
-    "message": "Hexo"
-  },
-  "data.resources.site.hexo.description": {
-    "message": "用于快速生成静态博客的 Node.js 框架"
-  },
-  "data.resources.site.arxiv.title": {
-    "message": "arXiv"
-  },
-  "data.resources.site.arxiv.description": {
-    "message": "开放获取的学术预印本存储库"
-  },
-  "data.resources.site.googleScholar.title": {
-    "message": "Google 学术搜索"
-  },
-  "data.resources.site.googleScholar.description": {
-    "message": "学术文献搜索引擎"
-  },
-  "data.resources.site.nature.title": {
-    "message": "Nature"
-  },
-  "data.resources.site.nature.description": {
-    "message": "多学科同行评审科学期刊"
-  },
-  "data.resources.site.science.title": {
-    "message": "Science"
-  },
-  "data.resources.site.science.description": {
-    "message": "美国科学促进会出版的多学科同行评审期刊"
-  },
-  "data.resources.site.overleaf.title": {
-    "message": "Overleaf"
-  },
-  "data.resources.site.overleaf.description": {
-    "message": "支持实时协作的在线 LaTeX 写作环境"
-  },
-  "data.resources.site.mitOcw.title": {
-    "message": "MIT OpenCourseWare"
-  },
-  "data.resources.site.mitOcw.description": {
-    "message": "麻省理工学院公开发布的免费课程资料"
-  },
-  "data.resources.site.coursera.title": {
-    "message": "Coursera"
-  },
-  "data.resources.site.coursera.description": {
-    "message": "由高校与企业提供在线课程、证书及学位的平台"
-  },
-  "data.resources.site.edx.title": {
-    "message": "edX"
-  },
-  "data.resources.site.edx.description": {
-    "message": "由高校与机构提供在线课程及认证的平台"
-  },
-  "data.resources.site.deeplearningAi.title": {
-    "message": "DeepLearning.AI"
-  },
-  "data.resources.site.deeplearningAi.description": {
-    "message": "面向人工智能的课程与教育项目平台"
-  },
-  "data.resources.site.classCentral.title": {
-    "message": "Class Central"
-  },
-  "data.resources.site.classCentral.description": {
-    "message": "在线课程搜索、聚合与评价平台"
-  },
-  "data.resources.site.codeforces.title": {
-    "message": "Codeforces"
-  },
-  "data.resources.site.codeforces.description": {
-    "message": "提供编程竞赛、题库与评级的在线平台"
-  },
-  "data.resources.site.atcoder.title": {
-    "message": "AtCoder"
-  },
-  "data.resources.site.atcoder.description": {
-    "message": "面向不同水平选手的在线编程竞赛平台"
-  },
-  "data.resources.site.virtualJudge.title": {
-    "message": "Virtual Judge"
-  },
-  "data.resources.site.virtualJudge.description": {
-    "message": "聚合多个平台题目的虚拟评测系统"
-  },
-  "data.resources.site.codeGolf.title": {
-    "message": "Code Golf"
-  },
-  "data.resources.site.codeGolf.description": {
-    "message": "以最短代码为目标的编程挑战平台"
-  },
-  "data.resources.site.bigOCheatSheet.title": {
-    "message": "Big-O Algorithm Complexity Cheat Sheet"
-  },
-  "data.resources.site.bigOCheatSheet.description": {
-    "message": "常见数据结构与算法复杂度参考表"
-  },
-  "data.resources.site.luogu.title": {
-    "message": "洛谷"
-  },
-  "data.resources.site.luogu.description": {
-    "message": "国内算法竞赛平台与在线题库"
-  },
-  "data.resources.site.oiWiki.title": {
-    "message": "OI Wiki"
-  },
-  "data.resources.site.oiWiki.description": {
-    "message": "面向算法竞赛的开放知识库"
-  },
-  "data.resources.site.oierdb.title": {
-    "message": "OIerDb NG"
-  },
-  "data.resources.site.oierdb.description": {
-    "message": "中国信息学竞赛选手与获奖记录数据库"
-  },
-  "data.resources.site.originalProblemChecker.title": {
-    "message": "原题机"
-  },
-  "data.resources.site.originalProblemChecker.description": {
-    "message": "用于检索竞赛题目是否为原创的工具"
-  },
-  "data.resources.site.luoguSaver.title": {
-    "message": "洛谷保存站"
-  },
-  "data.resources.site.luoguSaver.description": {
-    "message": "用于保存洛谷题目与题解的归档站点"
-  },
-  "data.resources.site.algorithmDuels.title": {
-    "message": "Algorithm Duels Online"
-  },
-  "data.resources.site.algorithmDuels.description": {
-    "message": "使用 Codeforces 题目的组队对战竞赛平台"
-  },
-  "data.resources.site.solutionFormatter.title": {
-    "message": "Solution Formatter"
-  },
-  "data.resources.site.solutionFormatter.description": {
-    "message": "用于规范洛谷题解文章与源代码的格式化工具"
-  },
-  "data.resources.site.csacademyDiff.title": {
-    "message": "CS Academy Diff Tool"
-  },
-  "data.resources.site.csacademyDiff.description": {
-    "message": "用于比较文本输出差异的浏览器工具"
-  },
-  "data.resources.site.csacademyGraph.title": {
-    "message": "CS Academy Graph Editor"
-  },
-  "data.resources.site.csacademyGraph.description": {
-    "message": "用于创建与导出图结构的交互式编辑器"
-  },
-  "data.resources.site.wolframAlpha.title": {
-    "message": "Wolfram|Alpha"
-  },
-  "data.resources.site.wolframAlpha.description": {
-    "message": "面向数学与科学的计算知识引擎"
-  },
-  "data.resources.site.desmos.title": {
-    "message": "Desmos"
-  },
-  "data.resources.site.desmos.description": {
-    "message": "交互式绘图、几何与科学计算工具"
-  },
-  "data.resources.site.geogebra.title": {
-    "message": "GeoGebra"
-  },
-  "data.resources.site.geogebra.description": {
-    "message": "面向几何、代数与微积分的交互式工具"
-  },
-  "data.resources.site.numpy.title": {
-    "message": "NumPy"
-  },
-  "data.resources.site.numpy.description": {
-    "message": "Python 数值数组计算的基础库"
-  },
-  "data.resources.site.oeis.title": {
-    "message": "OEIS"
-  },
-  "data.resources.site.oeis.description": {
-    "message": "可检索的整数数列百科全书"
-  },
-  "data.resources.site.latexLive.title": {
-    "message": "LaTeXLive"
-  },
-  "data.resources.site.latexLive.description": {
-    "message": "支持识别与多格式导出的在线 LaTeX 公式编辑器"
-  },
-  "data.resources.site.recraft.title": {
-    "message": "Recraft"
-  },
-  "data.resources.site.recraft.description": {
-    "message": "面向位图与矢量图生成的 AI 设计平台"
-  },
-  "data.resources.site.quiverAi.title": {
-    "message": "QuiverAI"
-  },
-  "data.resources.site.quiverAi.description": {
-    "message": "用于创建与动画化可编辑 SVG 的 AI 工作区"
-  },
-  "data.resources.site.openCut.title": {
-    "message": "OpenCut"
-  },
-  "data.resources.site.openCut.description": {
-    "message": "开源的浏览器视频编辑器"
-  },
-  "data.resources.site.multDev.title": {
-    "message": "Mult.dev"
-  },
-  "data.resources.site.multDev.description": {
-    "message": "用于制作旅行地图与路线动画视频的工具"
-  },
-  "data.resources.site.codeSnap.title": {
-    "message": "CodeSnap"
-  },
-  "data.resources.site.codeSnap.description": {
-    "message": "用于制作可分享代码图片的编辑器"
-  },
-  "data.resources.site.colorable.title": {
-    "message": "Colorable"
-  },
-  "data.resources.site.colorable.description": {
-    "message": "用于检查与调整颜色对比度的工具"
-  },
-  "data.resources.site.skillIcons.title": {
-    "message": "Skill Icons"
-  },
-  "data.resources.site.skillIcons.description": {
-    "message": "可嵌入的编程语言与开发工具图标集"
-  },
-  "data.resources.site.brandColors.title": {
-    "message": "BrandColors"
-  },
-  "data.resources.site.brandColors.description": {
-    "message": "收录官方品牌色值的参考资料库"
-  },
-  "data.resources.site.pixelMap.title": {
-    "message": "Pixel Map Generator"
-  },
-  "data.resources.site.pixelMap.description": {
-    "message": "支持多种格式导出的像素风格地图生成器"
-  },
-  "data.resources.site.bentoGrids.title": {
-    "message": "BentoGrids"
-  },
-  "data.resources.site.bentoGrids.description": {
-    "message": "便当盒式界面设计的精选灵感图库"
-  },
-  "data.resources.site.detailDesign.title": {
-    "message": "Detail"
-  },
-  "data.resources.site.detailDesign.description": {
-    "message": "精选界面设计、交互、动效与无障碍细节案例"
-  },
-  "data.resources.site.makerworld.title": {
-    "message": "MakerWorld"
-  },
-  "data.resources.site.makerworld.description": {
-    "message": "面向 3D 打印模型的社区平台"
-  },
-  "data.resources.site.speedtest.title": {
-    "message": "Speedtest by Ookla"
-  },
-  "data.resources.site.speedtest.description": {
-    "message": "Ookla 提供的互联网连接速度测试"
-  },
-  "data.resources.site.ustcSpeedTest.title": {
-    "message": "中国科学技术大学测速网站"
-  },
-  "data.resources.site.ustcSpeedTest.description": {
-    "message": "中国科学技术大学提供的 IPv4/IPv6 网络测速服务"
-  },
-  "data.resources.site.netCoffee.title": {
-    "message": "Net.Coffee"
-  },
-  "data.resources.site.netCoffee.description": {
-    "message": "IP 地址、分流规则与网络连通性诊断工具"
-  },
-  "data.resources.site.passwordMonster.title": {
-    "message": "Password Monster"
-  },
-  "data.resources.site.passwordMonster.description": {
-    "message": "在浏览器中估算密码强度的工具"
-  },
-  "data.resources.site.volumeshader.title": {
-    "message": "volumeshader_bm"
-  },
-  "data.resources.site.volumeshader.description": {
-    "message": "WebGL 体积着色器性能基准测试"
-  },
-  "data.resources.site.fishBowl.title": {
-    "message": "HTML5 Fish Bowl"
-  },
-  "data.resources.site.fishBowl.description": {
-    "message": "使用动态鱼群测试 HTML5 图形性能的基准"
-  },
-  "data.resources.site.webglAquarium.title": {
-    "message": "WebGL Aquarium"
-  },
-  "data.resources.site.webglAquarium.description": {
-    "message": "使用动态水族箱测试 WebGL 渲染性能的基准"
-  },
-  "data.resources.site.aRealMe.title": {
-    "message": "A Real Me"
-  },
-  "data.resources.site.aRealMe.description": {
-    "message": "汇集性格、能力与知识测验的平台"
-  },
-  "data.resources.site.politicalOrientation.title": {
-    "message": "政治倾向测试"
-  },
-  "data.resources.site.politicalOrientation.description": {
-    "message": "用于了解个人政治倾向的问卷测试"
-  },
-  "data.resources.site.youtube.title": {
-    "message": "YouTube"
-  },
-  "data.resources.site.youtube.description": {
-    "message": "视频托管、播放与创作平台"
-  },
-  "data.resources.site.x.title": {
-    "message": "X"
-  },
-  "data.resources.site.x.description": {
-    "message": "面向公开讨论的实时社交网络"
-  },
-  "data.resources.site.facebook.title": {
-    "message": "Facebook"
-  },
-  "data.resources.site.facebook.description": {
-    "message": "连接个人、群组与组织的社交网络"
-  },
-  "data.resources.site.telegramWeb.title": {
-    "message": "Telegram Web"
-  },
-  "data.resources.site.telegramWeb.description": {
-    "message": "Telegram 即时通信服务的浏览器客户端"
-  },
-  "data.resources.site.polymarket.title": {
-    "message": "Polymarket"
-  },
-  "data.resources.site.polymarket.description": {
-    "message": "基于可交易事件合约的预测市场"
-  },
-  "data.resources.site.bilibili.title": {
-    "message": "哔哩哔哩"
-  },
-  "data.resources.site.bilibili.description": {
-    "message": "国内视频平台与兴趣社区"
-  },
-  "data.resources.site.crazygames.title": {
-    "message": "CrazyGames"
-  },
-  "data.resources.site.crazygames.description": {
-    "message": "免费网页游戏聚合平台"
-  },
-  "data.resources.site.poki.title": {
-    "message": "Poki"
-  },
-  "data.resources.site.poki.description": {
-    "message": "无需下载即可游玩的免费网页游戏"
-  },
-  "data.resources.site.freeFocusGames.title": {
-    "message": "FreeFocusGames"
-  },
-  "data.resources.site.freeFocusGames.description": {
-    "message": "用于注意力与记忆力练习的网页游戏"
-  },
-  "data.resources.site.ioGames.title": {
-    "message": ".io Games"
-  },
-  "data.resources.site.ioGames.description": {
-    "message": "多人 .io 网页游戏聚合平台"
-  },
-  "data.resources.site.nealFun.title": {
-    "message": "Neal.fun"
-  },
-  "data.resources.site.nealFun.description": {
-    "message": "互动网页游戏与可视化实验合集"
-  },
-  "data.resources.site.raricy.title": {
-    "message": "聪明山"
-  },
-  "data.resources.site.raricy.description": {
-    "message": "原创小说、互动故事、网页游戏与实用工具"
-  },
-  "data.resources.site.lichess.title": {
-    "message": "Lichess"
-  },
-  "data.resources.site.lichess.description": {
-    "message": "免费开源的在线国际象棋平台"
-  },
-  "data.resources.site.generalsIo.title": {
-    "message": "generals.io"
-  },
-  "data.resources.site.generalsIo.description": {
-    "message": "多人领土争夺策略游戏"
-  },
-  "data.resources.site.florrIo.title": {
-    "message": "florr.io"
-  },
-  "data.resources.site.florrIo.description": {
-    "message": "围绕花朵与花瓣展开的多人生存游戏"
-  },
-  "data.resources.site.digdigIo.title": {
-    "message": "digdig.io"
-  },
-  "data.resources.site.digdigIo.description": {
-    "message": "通过挖掘资源成长的多人生存游戏"
-  },
-  "data.resources.site.tilemanIo.title": {
-    "message": "TileMan.io"
-  },
-  "data.resources.site.tilemanIo.description": {
-    "message": "多人领地占领游戏"
-  },
-  "data.resources.site.yorgIo.title": {
-    "message": "YORG.io"
-  },
-  "data.resources.site.yorgIo.description": {
-    "message": "结合供应链建设与僵尸防御的塔防游戏"
-  },
-  "data.resources.site.bloxdIo.title": {
-    "message": "Bloxd.io"
-  },
-  "data.resources.site.bloxdIo.description": {
-    "message": "多人方块建造与小游戏平台"
-  },
-  "data.resources.site.wplace.title": {
-    "message": "Wplace"
-  },
-  "data.resources.site.wplace.description": {
-    "message": "基于世界地图的实时协作像素画布"
-  },
-  "data.resources.site.sandspiel.title": {
-    "message": "sandspiel"
-  },
-  "data.resources.site.sandspiel.description": {
-    "message": "落沙模拟与元素创作沙盒"
-  },
-  "data.resources.site.kiomet.title": {
-    "message": "Kiomet"
-  },
-  "data.resources.site.kiomet.description": {
-    "message": "多人实时领土策略游戏"
-  },
-  "data.resources.site.linkr.title": {
-    "message": "LINKR"
-  },
-  "data.resources.site.linkr.description": {
-    "message": "连接所有点位的每日益智游戏"
-  },
-  "data.resources.site.diepIo.title": {
-    "message": "diep.io"
-  },
-  "data.resources.site.diepIo.description": {
-    "message": "多人坦克竞技游戏"
-  },
-  "data.resources.site.gridspech.title": {
-    "message": "Gridspech"
-  },
-  "data.resources.site.gridspech.description": {
-    "message": "通过网格与符号发现规则的益智游戏"
-  },
-  "data.resources.site.evolutionOfTrust.title": {
-    "message": "信任的进化"
-  },
-  "data.resources.site.evolutionOfTrust.description": {
-    "message": "以互动方式讲解信任博弈的科普游戏"
-  },
-  "data.resources.site.tuxun.title": {
-    "message": "图寻"
-  },
-  "data.resources.site.tuxun.description": {
-    "message": "根据街景与图片推测地点的地理游戏"
-  },
-  "data.resources.site.guessSalt.title": {
-    "message": "猜盐"
-  },
-  "data.resources.site.guessSalt.description": {
-    "message": "包含每日挑战、测验与多人模式的竞猜游戏合集"
-  },
-  "data.resources.site.nameArena.title": {
-    "message": "名字竞技场"
-  },
-  "data.resources.site.nameArena.description": {
-    "message": "根据名字生成确定性结果的文字对战游戏"
-  },
-  "data.resources.site.boardGameCollection.title": {
-    "message": "桌游合集"
-  },
-  "data.resources.site.boardGameCollection.description": {
-    "message": "支持多人联机的数字桌游合集"
-  },
-  "data.resources.site.apple.title": {
-    "message": "Apple"
-  },
-  "data.resources.site.apple.description": {
-    "message": "消费电子产品、数字服务与技术支持"
-  },
-  "data.resources.site.appleSpecs.title": {
-    "message": "Apple 苹果产品参数中心"
-  },
-  "data.resources.site.appleSpecs.description": {
-    "message": "Apple 设备与芯片规格查询平台"
-  },
-  "data.resources.site.socpk.title": {
-    "message": "SOCPK"
-  },
-  "data.resources.site.socpk.description": {
-    "message": "移动端系统级芯片性能排行与对比平台"
-  },
-  "data.resources.site.digitalLychee.title": {
-    "message": "数码荔枝"
-  },
-  "data.resources.site.digitalLychee.description": {
-    "message": "面向桌面端与移动端的正版软件商店"
-  },
-  "data.resources.site.classWidgets.title": {
-    "message": "Class Widgets 2"
-  },
-  "data.resources.site.classWidgets.description": {
-    "message": "新一代开源桌面电子课表应用"
-  },
-  "data.resources.site.eClassroomTerminator.title": {
-    "message": "电子教室终结者"
-  },
-  "data.resources.site.eClassroomTerminator.description": {
-    "message": "用于检测并解除机房电脑常见限制的 Windows 工具"
-  },
-  "data.resources.site.googleTranslate.title": {
-    "message": "Google 翻译"
-  },
-  "data.resources.site.googleTranslate.description": {
-    "message": "支持文本、文档、图片与网页的翻译服务"
-  },
-  "data.resources.site.ilovepdf.title": {
-    "message": "iLovePDF"
-  },
-  "data.resources.site.ilovepdf.description": {
-    "message": "用于编辑与转换 PDF 文件的在线工具集"
-  },
-  "data.resources.site.qrCodeGenerator.title": {
-    "message": "QR Code Generator"
-  },
-  "data.resources.site.qrCodeGenerator.description": {
-    "message": "支持自定义样式与导出的二维码生成工具"
-  },
-  "data.resources.site.forensically.title": {
-    "message": "Forensically"
-  },
-  "data.resources.site.forensically.description": {
-    "message": "用于数字图像取证的浏览器工具集"
-  },
-  "data.resources.site.passportIndex.title": {
-    "message": "Passport Index"
-  },
-  "data.resources.site.passportIndex.description": {
-    "message": "交互式护照排名与签证通行信息平台"
-  },
-  "data.resources.site.noteMs.title": {
-    "message": "Note.ms"
-  },
-  "data.resources.site.noteMs.description": {
-    "message": "通过自定义网址快速共享的浏览器记事本"
-  },
-  "data.resources.site.normalSpeech.title": {
-    "message": "能不能好好说话？"
-  },
-  "data.resources.site.normalSpeech.description": {
-    "message": "中文拼音首字母缩写释义工具"
-  },
-  "data.resources.site.dazidazi.title": {
-    "message": "dazidazi"
-  },
-  "data.resources.site.dazidazi.description": {
-    "message": "支持中文、英文与代码内容的在线打字练习"
-  },
-  "data.resources.site.wildAi.title": {
-    "message": "WildAI"
-  },
-  "data.resources.site.wildAi.description": {
-    "message": "面向海外 AI 账号的第三方订阅服务"
-  },
-  "data.resources.site.lubanSms.title": {
-    "message": "Luban SMS"
-  },
-  "data.resources.site.lubanSms.description": {
-    "message": "提供虚拟号码与短信收发的服务平台"
-  },
-  "data.resources.site.lailaiTools.title": {
-    "message": "lailai's Tools"
-  },
-  "data.resources.site.lailaiTools.description": {
-    "message": "在浏览器本地运行的隐私友好型开发者工具集"
-  },
-  "data.resources.site.lailaiAcademy.title": {
-    "message": "lailai's Academy"
-  },
-  "data.resources.site.lailaiAcademy.description": {
-    "message": "面向高中生的个性化自学平台"
-  },
-  "data.resources.site.lailaiCloud.title": {
-    "message": "lailai's Cloud"
-  },
-  "data.resources.site.lailaiCloud.description": {
-    "message": "个人文件存储与资源托管服务"
-  },
-  "data.resources.category.searchKnowledge.title": {
-    "message": "搜索与知识"
-  },
-  "data.resources.category.aiAssistants.title": {
-    "message": "AI 助手"
-  },
-  "data.resources.category.aiEcosystem.title": {
-    "message": "AI 平台与生态"
-  },
-  "data.resources.category.cloudNetwork.title": {
-    "message": "云与网络"
-  },
-  "data.resources.category.developerTools.title": {
-    "message": "开发工具"
-  },
-  "data.resources.category.webPublishing.title": {
-    "message": "Web 开发与发布"
-  },
-  "data.resources.category.researchPublishing.title": {
-    "message": "学术研究与出版"
-  },
-  "data.resources.category.learningCourses.title": {
-    "message": "学习与课程"
-  },
-  "data.resources.category.competitiveProgramming.title": {
-    "message": "算法竞赛"
-  },
-  "data.resources.category.mathComputing.title": {
-    "message": "数学与计算"
-  },
-  "data.resources.category.designCreation.title": {
-    "message": "设计与创作"
-  },
-  "data.resources.category.testingBenchmarks.title": {
-    "message": "测试与基准"
-  },
-  "data.resources.category.mediaCommunities.title": {
-    "message": "媒体与社区"
-  },
-  "data.resources.category.browserGames.title": {
-    "message": "网页游戏"
-  },
-  "data.resources.category.softwareDevices.title": {
-    "message": "软件与设备"
-  },
-  "data.resources.category.onlineServices.title": {
-    "message": "在线服务与工具"
-  },
-  "data.resources.category.personalProjects.title": {
-    "message": "个人项目"
-  },
-  "data.travel.trip201109.title": {
-    "message": "🇨🇳 海南"
-  },
-  "data.travel.trip201109.description": {
-    "message": "三亚"
-  },
-  "data.travel.trip201111.title": {
-    "message": "🇨🇳 安徽"
-  },
-  "data.travel.trip201111.description": {
-    "message": "黄山（宏村、西递）"
-  },
-  "data.travel.trip201204.title": {
-    "message": "🇨🇳 江苏"
-  },
-  "data.travel.trip201204.description": {
-    "message": "泰州、扬州"
-  },
-  "data.travel.trip201206.title": {
-    "message": "🇨🇳 上海"
-  },
-  "data.travel.trip201206.description": {
-    "message": "上海"
-  },
-  "data.travel.trip201302.title": {
-    "message": "🇨🇳 广东"
-  },
-  "data.travel.trip201302.description": {
-    "message": "广州、中山"
-  },
-  "data.travel.trip201305.title": {
-    "message": "🇨🇳 广东 & 🇭🇰 香港"
-  },
-  "data.travel.trip201305.description": {
-    "message": "深圳、香港"
-  },
-  "data.travel.trip201309.title": {
-    "message": "🇨🇳 吉林、辽宁"
-  },
-  "data.travel.trip201309.description": {
-    "message": "白山（长白山）、通化、沈阳"
-  },
-  "data.travel.trip201402Jiangsu.title": {
-    "message": "🇨🇳 江苏"
-  },
-  "data.travel.trip201402Jiangsu.description": {
-    "message": "南京"
-  },
-  "data.travel.trip201402Tianjin.title": {
-    "message": "🇨🇳 天津"
-  },
-  "data.travel.trip201402Tianjin.description": {
-    "message": "天津"
-  },
-  "data.travel.trip201501.title": {
-    "message": "🇻🇳 越南"
-  },
-  "data.travel.trip201501.description": {
-    "message": "岘港"
-  },
-  "data.travel.trip201502.title": {
-    "message": "🇨🇳 江苏、上海"
-  },
-  "data.travel.trip201502.description": {
-    "message": "南通、上海（崇明岛）"
-  },
-  "data.travel.trip201505.title": {
-    "message": "🇯🇵 日本"
-  },
-  "data.travel.trip201505.description": {
-    "message": "大阪、京都、名古屋、箱根、东京、成田"
-  },
-  "data.travel.trip201510.title": {
-    "message": "🇨🇳 福建"
-  },
-  "data.travel.trip201510.description": {
-    "message": "厦门、漳州（土楼）"
-  },
-  "data.travel.trip201601.title": {
-    "message": "🇨🇳 福建"
-  },
-  "data.travel.trip201601.description": {
-    "message": "福州"
-  },
-  "data.travel.trip201602.title": {
-    "message": "🇨🇳 山东、北京"
-  },
-  "data.travel.trip201602.description": {
-    "message": "济宁（曲阜）、泰安（泰山）、北京"
-  },
-  "data.travel.trip201607.title": {
-    "message": "🇦🇹 奥地利 & 🇸🇰 斯洛伐克 & 🇭🇺 匈牙利 & 🇸🇮 斯洛文尼亚 & 🇨🇿 捷克 & 🇩🇪 德国"
-  },
-  "data.travel.trip201607.description": {
-    "message": "维也纳、布拉迪斯拉发、布达佩斯、马里博尔、哈尔施塔特、萨尔茨堡、林茨、克鲁姆洛夫、布拉格、卡罗维瓦里、魏玛、德累斯顿、波茨坦、柏林"
-  },
-  "data.travel.trip201609.title": {
-    "message": "🇨🇳 贵州"
-  },
-  "data.travel.trip201609.description": {
-    "message": "贵阳、安顺（黄果树瀑布）、黔东南（西江千户苗寨）、黔南（荔波）"
-  },
-  "data.travel.trip201610.title": {
-    "message": "🇨🇳 江苏"
-  },
-  "data.travel.trip201610.description": {
-    "message": "泰州、镇江"
-  },
-  "data.travel.trip201701.title": {
-    "message": "🇯🇵 日本"
-  },
-  "data.travel.trip201701.description": {
-    "message": "上海 ⇌ 熊本（海洋量子号）"
-  },
-  "data.travel.trip201702.title": {
-    "message": "🇹🇷 土耳其"
-  },
-  "data.travel.trip201702.description": {
-    "message": "伊斯坦布尔、伊兹密尔（以弗所）、代尼兹利（棉花堡）、卡帕多奇亚"
-  },
-  "data.travel.trip201705.title": {
-    "message": "🇸🇬 新加坡"
-  },
-  "data.travel.trip201705.description": {
-    "message": "新加坡"
-  },
-  "data.travel.trip201707.title": {
-    "message": "🇨🇳 安徽"
-  },
-  "data.travel.trip201707.description": {
-    "message": "合肥"
-  },
-  "data.travel.trip201708.title": {
-    "message": "🇦🇺 澳大利亚"
-  },
-  "data.travel.trip201708.description": {
-    "message": "布里斯班、黄金海岸、凯恩斯（绿岛大堡礁、红树林）、悉尼（蓝山国家公园）、墨尔本（大洋路）"
-  },
-  "data.travel.trip201710.title": {
-    "message": "🇨🇳 黑龙江、吉林"
-  },
-  "data.travel.trip201710.description": {
-    "message": "哈尔滨、长春"
-  },
-  "data.travel.trip201802.title": {
-    "message": "🇨🇳 云南"
-  },
-  "data.travel.trip201802.description": {
-    "message": "西双版纳"
-  },
-  "data.travel.trip201806.title": {
-    "message": "🇨🇳 内蒙古"
-  },
-  "data.travel.trip201806.description": {
-    "message": "呼和浩特、鄂尔多斯"
-  },
-  "data.travel.trip201808.title": {
-    "message": "🇯🇵 日本"
-  },
-  "data.travel.trip201808.description": {
-    "message": "函馆、登别、洞爷湖、富良野（富田农场）、小樽、札幌"
-  },
-  "data.travel.trip201810.title": {
-    "message": "🇨🇳 湖南"
-  },
-  "data.travel.trip201810.description": {
-    "message": "湘潭、长沙"
-  },
-  "data.travel.trip201901.title": {
-    "message": "🇨🇳 广西"
-  },
-  "data.travel.trip201901.description": {
-    "message": "南宁、崇左（德天瀑布）、北海"
-  },
-  "data.travel.trip201902.title": {
-    "message": "🇨🇳 北京"
-  },
-  "data.travel.trip201902.description": {
-    "message": "北京"
-  },
-  "data.travel.trip201907.title": {
-    "message": "🇮🇹 意大利 & 🇻🇦 梵蒂冈 & 🇨🇭 瑞士 & 🇫🇷 法国"
-  },
-  "data.travel.trip201907.description": {
-    "message": "罗马、梵蒂冈、白露里治奥、托斯卡纳、佛罗伦萨、威尼斯、维罗纳、圣莫里茨、达沃斯、卢塞恩、因特拉肯、蒙特勒、安纳西、巴黎"
-  },
-  "data.travel.trip202007.title": {
-    "message": "🇨🇳 海南"
-  },
-  "data.travel.trip202007.description": {
-    "message": "三亚、文昌、海口"
-  },
-  "data.travel.trip202105.title": {
-    "message": "🇨🇳 江西、湖北"
-  },
-  "data.travel.trip202105.description": {
-    "message": "九江（庐山）、武汉"
-  },
-  "data.travel.trip202107.title": {
-    "message": "🇨🇳 山东"
-  },
-  "data.travel.trip202107.description": {
-    "message": "烟台"
-  },
-  "data.travel.trip202301.title": {
-    "message": "🇨🇳 福建"
-  },
-  "data.travel.trip202301.description": {
-    "message": "泉州、莆田（湄洲岛）"
-  },
-  "data.travel.trip202307.title": {
-    "message": "🇲🇻 马尔代夫"
-  },
-  "data.travel.trip202307.description": {
-    "message": "马累、伊露岛（诺鲁环礁）"
-  },
-  "data.travel.trip202402.title": {
-    "message": "🇨🇳 福建、广东"
-  },
-  "data.travel.trip202402.description": {
-    "message": "南平（武夷山）、汕头（南澳岛）、潮州、揭阳"
-  },
-  "data.travel.trip202408.title": {
-    "message": "🇰🇷 韩国"
-  },
-  "data.travel.trip202408.description": {
-    "message": "仁川、首尔、釜山"
-  },
-  "data.travel.trip202501.title": {
-    "message": "🇲🇾 马来西亚"
-  },
-  "data.travel.trip202501.description": {
-    "message": "吉隆坡、怡保（霹雳州）、乔治市（槟城州）"
-  },
-  "data.travel.trip202507.title": {
-    "message": "🇭🇰 香港 & 🇨🇳 广东"
-  },
-  "data.travel.trip202507.description": {
-    "message": "香港、深圳、广州"
-  },
-  "data.travel.trip202602.title": {
-    "message": "🇹🇭 泰国 & 🇱🇦 老挝"
-  },
-  "data.travel.trip202602.description": {
-    "message": "清迈、清莱、金三角"
-  },
-  "data.travel.trip202608.title": {
-    "message": "🇨🇳 北京"
-  },
-  "data.travel.trip202608.description": {
-    "message": "北京"
-  },
-  "pages.home.nav.contest": {
-    "message": "竞赛"
-  },
-  "pages.home.nav.note": {
-    "message": "笔记"
-  },
-  "pages.home.nav.project": {
+  "pages.home.topic.projects": {
     "message": "项目"
+  },
+  "pages.home.topic.everyday": {
+    "message": "旅行与日常"
   },
   "pages.home.nav.blog": {
     "message": "博客"
   },
-  "pages.home.tag.china": {
-    "message": "中国"
+  "pages.home.nav.note": {
+    "message": "笔记"
   },
-  "pages.home.tag.school": {
-    "message": "杭州第二中学"
+  "pages.home.nav.moments": {
+    "message": "动态"
   },
-  "pages.home.tag.languages": {
-    "message": "中文 & 英文"
+  "pages.home.nav.about": {
+    "message": "关于"
   },
-  "pages.home.tag.pronouns": {
-    "message": "他"
+  "pages.home.tag.oi": {
+    "message": "OI"
   },
-  "pages.home.tag.mbti": {
-    "message": "INTJ"
+  "pages.home.tag.algorithms": {
+    "message": "算法"
   },
-  "pages.home.identity.student": {
-    "message": "学生"
+  "pages.home.tag.notes": {
+    "message": "笔记"
   },
-  "pages.home.identity.developer": {
-    "message": "开发者"
+  "pages.home.tag.travel": {
+    "message": "旅行"
   },
-  "pages.home.identity.researcher": {
-    "message": "研究者"
+  "pages.home.tag.life": {
+    "message": "生活"
   },
-  "pages.home.identity.designer": {
-    "message": "设计师"
-  },
-  "pages.home.identity.oier": {
-    "message": "OIer"
-  },
-  "pages.home.rolePrefix": {
-    "message": "我是一名 "
+  "pages.home.topicPrefix": {
+    "message": "记录"
   },
   "pages.home.connect": {
     "message": "联系"
@@ -1763,6 +101,45 @@
   "components.laikitProvider.other": {
     "message": "其他"
   },
+  "pages.search.title": {
+    "message": "搜索"
+  },
+  "pages.search.description": {
+    "message": "搜索博客文章和知识文档。"
+  },
+  "pages.search.input.label": {
+    "message": "站内搜索"
+  },
+  "pages.search.input.placeholder": {
+    "message": "搜索博客和文档"
+  },
+  "pages.search.input.clear": {
+    "message": "清除搜索"
+  },
+  "pages.search.loading": {
+    "message": "正在搜索……"
+  },
+  "pages.search.empty": {
+    "message": "请输入搜索内容。"
+  },
+  "pages.search.noResults": {
+    "message": "没有找到相关内容。"
+  },
+  "pages.search.indexError": {
+    "message": "本地搜索索引不可用。运行 `npm run build` 生成索引。"
+  },
+  "pages.search.open": {
+    "message": "打开搜索"
+  },
+  "pages.search.close": {
+    "message": "关闭搜索"
+  },
+  "pages.search.fullPage": {
+    "message": "查看全部结果"
+  },
+  "pages.search.resultCount": {
+    "message": "条结果"
+  },
   "components.problem.collapse": {
     "message": "收起"
   },
@@ -1778,275 +155,35 @@
   "components.problem.error": {
     "message": "无法加载题目「{id}」。"
   },
-  "pages.about.skills.ariaLabel": {
-    "message": "技术栈图标"
+  "pages.about.title": {
+    "message": "关于"
   },
-  "pages.about.greeting": {
-    "message": "Hello, I'm lailai"
+  "pages.about.description": {
+    "message": "关于本站内容与作者。"
   },
-  "pages.about.countdown.final": {
-    "message": "生日快乐！"
+  "pages.about.introduction": {
+    "message": "{name} 在这里发布 OI 题解、算法文章、知识笔记、项目文档和个人随笔。"
   },
-  "pages.about.countdown.unit.days": {
-    "message": "天"
+  "pages.about.source": {
+    "message": "本站使用 Docusaurus 构建，并发布在 GitHub Pages。"
   },
-  "pages.about.countdown.unit.hours": {
-    "message": "时"
+  "pages.about.repository": {
+    "message": "查看源代码"
   },
-  "pages.about.countdown.unit.minutes": {
-    "message": "分"
+  "pages.about.contest": {
+    "message": "竞赛"
   },
-  "pages.about.countdown.unit.seconds": {
-    "message": "秒"
+  "pages.about.notes": {
+    "message": "笔记"
   },
-  "pages.about.countdown.description": {
-    "message": "距离 {birthday} 还有"
+  "pages.about.projects": {
+    "message": "项目"
   },
-  "pages.about.countdown.birthday": {
-    "message": "我的生日"
+  "pages.about.blog": {
+    "message": "博客"
   },
-  "pages.about.countdown.sentenceEnd": {
-    "message": "。"
-  },
-  "pages.changelog.empty": {
-    "message": "暂无更新日志"
-  },
-  "pages.changelog.title": {
-    "message": "更新日志"
-  },
-  "pages.changelog.description": {
-    "message": "lailai's Home 的更新日志"
-  },
-  "pages.friends.feed.title": {
-    "message": "朋友动态"
-  },
-  "pages.friends.feed.empty": {
-    "message": "暂无文章"
-  },
-  "pages.friends.feed.loading": {
-    "message": "正在加载朋友动态"
-  },
-  "pages.friends.feed.error": {
-    "message": "朋友动态加载失败。"
-  },
-  "pages.friends.feed.retry": {
-    "message": "重试"
-  },
-  "pages.friends.feed.updated": {
-    "message": "最后更新于 {date}"
-  },
-  "pages.friends.title": {
-    "message": "友链"
-  },
-  "pages.friends.description": {
-    "message": "真正的友谊是世上最稀有的东西"
-  },
-  "pages.friends.modification": {
-    "message": "我的<b>友链</b>"
-  },
-  "pages.friends.requestLink": {
-    "message": "申请友链"
-  },
-  "pages.friends.requestSubject": {
-    "message": "友链申请"
-  },
-  "pages.insights.title": {
-    "message": "洞察"
-  },
-  "pages.insights.description": {
-    "message": "本站实时数据，自动刷新"
-  },
-  "pages.insights.modification": {
-    "message": "实时<b>洞察</b>"
-  },
-  "pages.insights.traffic.title": {
-    "message": "流量"
-  },
-  "pages.insights.link.analytics": {
-    "message": "查看统计面板"
-  },
-  "pages.insights.serviceHealth.title": {
-    "message": "服务状态"
-  },
-  "pages.insights.link.status": {
-    "message": "查看状态页"
-  },
-  "pages.insights.metricList.empty": {
-    "message": "暂无数据"
-  },
-  "pages.insights.analytics.error": {
-    "message": "无法加载统计数据"
-  },
-  "pages.insights.env.other": {
-    "message": "其他"
-  },
-  "pages.insights.env.device.desktop": {
-    "message": "桌面端"
-  },
-  "pages.insights.env.device.laptop": {
-    "message": "笔记本"
-  },
-  "pages.insights.env.device.mobile": {
-    "message": "移动端"
-  },
-  "pages.insights.env.device.tablet": {
-    "message": "平板"
-  },
-  "pages.insights.metric.visitors": {
-    "message": "访客量"
-  },
-  "pages.insights.metric.visits": {
-    "message": "访问次数"
-  },
-  "pages.insights.metric.pageviews": {
-    "message": "浏览量"
-  },
-  "pages.insights.metric.bounceRate": {
-    "message": "跳出率"
-  },
-  "pages.insights.metric.avgVisit": {
-    "message": "访问时长"
-  },
-  "pages.insights.range.day": {
-    "message": "近 24 小时"
-  },
-  "pages.insights.range.week": {
-    "message": "近 7 天"
-  },
-  "pages.insights.range.month": {
-    "message": "近 30 天"
-  },
-  "pages.insights.range.year": {
-    "message": "近 1 年"
-  },
-  "pages.insights.range.ariaLabel": {
-    "message": "时间范围"
-  },
-  "pages.insights.unit.pageviews": {
-    "message": "{count} 次浏览"
-  },
-  "pages.insights.chart.title": {
-    "message": "浏览量趋势"
-  },
-  "pages.insights.metricList.pages": {
-    "message": "热门页面"
-  },
-  "pages.insights.metricList.referrers.title": {
-    "message": "来源站点"
-  },
-  "pages.insights.metricList.referrers.direct": {
-    "message": "直接访问"
-  },
-  "pages.insights.metricList.countries": {
-    "message": "访客地区"
-  },
-  "pages.insights.env.browsers": {
-    "message": "浏览器"
-  },
-  "pages.insights.env.os": {
-    "message": "操作系统"
-  },
-  "pages.insights.env.devices": {
-    "message": "设备"
-  },
-  "pages.insights.link.ariaLabel": {
-    "message": "{label}（在新标签页打开）"
-  },
-  "pages.insights.audience.title": {
-    "message": "访客分析"
-  },
-  "pages.privacy.title": {
-    "message": "隐私政策"
-  },
-  "pages.privacy.description": {
-    "message": "lailai's Home 如何处理您的信息"
-  },
-  "pages.privacy.modification": {
-    "message": "隐私<b>政策</b>"
-  },
-  "pages.privacy.lastUpdated": {
-    "message": "最后更新"
-  },
-  "pages.privacy.summary.account.title": {
-    "message": "无需账户"
-  },
-  "pages.privacy.summary.account.description": {
-    "message": "无需注册或登录即可浏览本站。"
-  },
-  "pages.privacy.summary.advertising.title": {
-    "message": "不做定向广告"
-  },
-  "pages.privacy.summary.advertising.description": {
-    "message": "本站不会出售数据，也不会用它建立广告画像。"
-  },
-  "pages.privacy.summary.control.title": {
-    "message": "浏览器控制"
-  },
-  "pages.privacy.summary.control.description": {
-    "message": "您可以随时清除偏好设置或屏蔽可选请求。"
-  },
-  "pages.privacy.summary.title": {
-    "message": "隐私概览"
-  },
-  "pages.privacy.contact.label": {
-    "message": "隐私相关联系"
-  },
-  "pages.privacy.contact.subject": {
-    "message": "隐私请求 — lailai's Home"
-  },
-  "pages.privacy.contact.template": {
-    "message": "请求类型：\n相关页面或服务：\n具体说明："
-  },
-  "pages.resources.title": {
-    "message": "资源"
-  },
-  "pages.resources.description": {
-    "message": "精心筛选的优质工具与平台"
-  },
-  "pages.resources.modification": {
-    "message": "精选<b>资源</b>"
-  },
-  "pages.resources.search.clear": {
-    "message": "清空搜索"
-  },
-  "pages.resources.search.placeholder": {
-    "message": "搜索资源"
-  },
-  "pages.resources.category.ariaLabel": {
-    "message": "资源分类"
-  },
-  "pages.resources.category.clear": {
-    "message": "清除分类"
-  },
-  "pages.resources.category.count": {
-    "message": "{count} 项"
-  },
-  "pages.resources.datacard.items": {
-    "message": "资源总数"
-  },
-  "pages.resources.search.empty": {
-    "message": "没有找到与“{query}”匹配的资源"
-  },
-  "pages.travel.title": {
-    "message": "旅行"
-  },
-  "pages.travel.description": {
-    "message": "每一次旅行都能带来新的视野和感悟"
-  },
-  "pages.travel.modification": {
-    "message": "旅行<b>记录</b>"
-  },
-  "pages.travel.quote.content": {
-    "message": "纸上得来终觉浅，绝知此事要躬行。"
-  },
-  "pages.travel.quote.author": {
-    "message": "陆游"
-  },
-  "pages.travel.quote.source": {
-    "message": "《冬夜读书示子聿》"
-  },
-  "pages.travel.datacard.countries": {
-    "message": "到访国家"
+  "pages.about.moments": {
+    "message": "动态"
   },
   "pages.settings.title": {
     "message": "设置"
@@ -2150,6 +287,12 @@
   "pages.settings.loading": {
     "message": "正在加载设置…"
   },
+  "pages.privacy.title": {
+    "message": "隐私政策"
+  },
+  "pages.privacy.description": {
+    "message": "Hardy's Blog 如何处理您的信息"
+  },
   "components.admonition.example.title": {
     "message": "示例"
   },
@@ -2225,52 +368,17 @@
   "components.footer.feeds.subscribe": {
     "message": "通过 {format} 订阅"
   },
-  "theme.SearchPage.documentsFound.plurals": {
-    "message": "找到 {count} 份文件",
-    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
-  },
-  "theme.SearchPage.existingResultsTitle": {
-    "message": "「{query}」的搜索结果",
-    "description": "The search page title for non-empty query"
-  },
-  "theme.SearchPage.emptyResultsTitle": {
-    "message": "在文档中搜索",
-    "description": "The search page title for empty query"
-  },
-  "theme.SearchPage.inputPlaceholder": {
-    "message": "在此输入搜索字词",
-    "description": "The placeholder for search page input"
-  },
-  "theme.SearchPage.inputLabel": {
-    "message": "搜索",
-    "description": "The ARIA label for search page input"
-  },
-  "theme.SearchPage.algoliaLabel": {
-    "message": "通过 Algolia 搜索",
-    "description": "The description label for Algolia mention"
-  },
-  "components.searchPage.breadcrumbs.ariaLabel": {
-    "message": "导航路径"
-  },
-  "theme.SearchPage.noResultsText": {
-    "message": "未找到任何结果",
-    "description": "The paragraph for empty search result"
-  },
-  "components.searchPage.error": {
-    "message": "搜索暂时不可用，请重试。"
-  },
-  "components.searchPage.retry": {
-    "message": "重试"
-  },
-  "theme.SearchPage.fetchingNewResults": {
-    "message": "正在获取新的搜索结果...",
-    "description": "The paragraph for fetching new search results"
-  },
   "components.article.editPage": {
     "message": "编辑此页面"
   },
   "components.article.print": {
     "message": "打印此页面"
+  },
+  "components.article.lastUpdated": {
+    "message": "最后更新于 {date}"
+  },
+  "components.article.summaryLabel": {
+    "message": "概述"
   },
   "components.article.copyMarkdown": {
     "message": "复制 Markdown"
@@ -2280,24 +388,6 @@
   },
   "components.article.copyMarkdownError": {
     "message": "复制失败"
-  },
-  "components.article.lastUpdated": {
-    "message": "最后更新于 {date}"
-  },
-  "components.article.summaryLabel": {
-    "message": "概述"
-  },
-  "components.tableOfContents.title": {
-    "message": "目录"
-  },
-  "components.tableOfContents.progress": {
-    "message": "阅读进度：{percent}%"
-  },
-  "components.article.viewCount": {
-    "message": "{viewCount} 浏览"
-  },
-  "components.navbar.language.ariaLabel": {
-    "message": "当前语言：{currentLanguage}，切换至 {nextLanguage}"
   },
   "components.playground.fourierTransform.reset": {
     "message": "重置"
@@ -2311,6 +401,15 @@
   "components.playground.fourierTransform.play": {
     "message": "继续"
   },
+  "components.navbar.language.ariaLabel": {
+    "message": "当前语言：{currentLanguage}，切换至 {nextLanguage}"
+  },
+  "components.tableOfContents.title": {
+    "message": "目录"
+  },
+  "components.tableOfContents.progress": {
+    "message": "阅读进度：{percent}%"
+  },
   "components.playground.lorenz.reset": {
     "message": "重置"
   },
@@ -2319,6 +418,12 @@
   },
   "components.playground.lorenz.play": {
     "message": "继续"
+  },
+  "pages.home.avatar.ariaLabel": {
+    "message": "拖动头像，松手回弹；或按回车键弹跳"
+  },
+  "pages.home.avatar.description": {
+    "message": "点击头像或按 Shift+Enter 显示或隐藏吉祥物。"
   },
   "components.playground.neuralNetwork.reset": {
     "message": "重置"
@@ -2334,12 +439,6 @@
   },
   "components.playground.neuralNetwork.neuron.ariaLabel": {
     "message": "第 {layer} 层，第 {neuron} 个神经元"
-  },
-  "pages.home.avatar.ariaLabel": {
-    "message": "拖动 lailai 的头像，松手回弹；或按回车键弹跳"
-  },
-  "pages.home.avatar.description": {
-    "message": "点击头像或按 Shift+Enter 显示或隐藏吉祥物。"
   },
   "pages.moments.title": {
     "message": "动态"
@@ -2365,36 +464,6 @@
   "pages.moments.loadMore": {
     "message": "加载更多"
   },
-  "pages.moments.postPublished": {
-    "message": "发布了新文章"
-  },
-  "pages.overview.title": {
-    "message": "概览"
-  },
-  "pages.overview.description": {
-    "message": "用数据看看我在这里写过些什么"
-  },
-  "pages.overview.chart.title": {
-    "message": "每月发文"
-  },
-  "pages.overview.chart.empty": {
-    "message": "暂无文章"
-  },
-  "pages.overview.unit.posts": {
-    "message": "{count} 篇文章"
-  },
-  "pages.overview.metric.posts": {
-    "message": "文章"
-  },
-  "pages.overview.metric.words": {
-    "message": "词数"
-  },
-  "pages.overview.metric.tags": {
-    "message": "标签"
-  },
-  "pages.overview.metric.moments": {
-    "message": "动态"
-  },
   "blog.pages.archive.title": {
     "message": "归档"
   },
@@ -2416,14 +485,14 @@
   "blog.archive.search.empty": {
     "message": "没有找到与“{query}”匹配的文章"
   },
-  "blog.archive.redirect.link": {
-    "message": "浏览归档"
-  },
   "blog.post.empty": {
     "message": "暂无文章"
   },
   "blog.archive.postCount": {
     "message": "{count} 篇"
+  },
+  "blog.archive.redirect.link": {
+    "message": "浏览归档"
   },
   "blog.sidebar.calendar.today": {
     "message": "本月"
@@ -2445,6 +514,18 @@
   },
   "blog.post.paginator.ariaLabel": {
     "message": "博客文章导航"
+  },
+  "blog.menu.sectionsAriaLabel": {
+    "message": "博客分区"
+  },
+  "blog.menu.blog": {
+    "message": "博客"
+  },
+  "blog.menu.moments": {
+    "message": "动态"
+  },
+  "blog.menu.archive": {
+    "message": "归档"
   },
   "blog.postcard.readMore": {
     "message": "阅读更多"
@@ -2470,39 +551,6 @@
   "blog.postcard.readingTime": {
     "message": "{readingTime} 分钟"
   },
-  "blog.postcard.viewCount": {
-    "message": "{viewCount} 浏览"
-  },
-  "blog.menu.sectionsAriaLabel": {
-    "message": "博客分区"
-  },
-  "blog.menu.blog": {
-    "message": "博客"
-  },
-  "blog.menu.moments": {
-    "message": "动态"
-  },
-  "blog.menu.archive": {
-    "message": "归档"
-  },
-  "blog.menu.overview": {
-    "message": "概览"
-  },
-  "blog.sidebarPrototype.profileLabel": {
-    "message": "资料卡"
-  },
-  "blog.sidebarPrototype.featureLabel": {
-    "message": "功能卡"
-  },
-  "blog.sidebarPrototype.previous": {
-    "message": "上一款"
-  },
-  "blog.sidebarPrototype.next": {
-    "message": "下一款"
-  },
-  "components.navbar.mobileNavigation": {
-    "message": "导航"
-  },
   "theme.NotFound.title": {
     "message": "找不到页面",
     "description": "The title of the 404 page"
@@ -2514,158 +562,8 @@
   "components.notFound.backToHome": {
     "message": "返回首页"
   },
-  "pages.insights.heartbeat.ariaLabel": {
-    "message": "近期监测状态"
-  },
-  "pages.insights.heartbeat.up": {
-    "message": "正常"
-  },
-  "pages.insights.heartbeat.down": {
-    "message": "故障"
-  },
-  "pages.insights.heartbeat.pending": {
-    "message": "待定"
-  },
-  "pages.insights.heartbeat.maintenance": {
-    "message": "维护中"
-  },
-  "pages.insights.heartbeat.unknown": {
-    "message": "暂无数据"
-  },
-  "pages.insights.heartbeat.noData": {
-    "message": "暂无数据"
-  },
-  "pages.insights.heartbeat.checks": {
-    "message": "{count} 次检测"
-  },
-  "pages.insights.refreshError": {
-    "message": "更新失败，正在显示上次的数据。"
-  },
-  "pages.insights.retry": {
-    "message": "重试"
-  },
-  "pages.insights.retrying": {
-    "message": "正在重试…"
-  },
-  "pages.insights.systemStatus.cores": {
-    "message": "核心"
-  },
-  "pages.insights.systemStatus.localTime": {
-    "message": "本地时间"
-  },
-  "pages.insights.systemStatus.lastDeploy": {
-    "message": "最近部署"
-  },
-  "pages.insights.systemStatus.stale": {
-    "message": "更新暂不可用 · 当前显示上次服务器快照"
-  },
-  "pages.insights.systemStatus.error": {
-    "message": "服务器数据暂不可用 · 正在自动重试"
-  },
-  "pages.insights.systemStatus.resources": {
-    "message": "服务器资源"
-  },
-  "pages.insights.systemStatus.cpu": {
-    "message": "CPU"
-  },
-  "pages.insights.systemStatus.memory": {
-    "message": "内存"
-  },
-  "pages.insights.systemStatus.disk": {
-    "message": "磁盘"
-  },
-  "pages.insights.systemStatus.network": {
-    "message": "网络速率"
-  },
-  "pages.insights.systemStatus.networkSend": {
-    "message": "发送速率"
-  },
-  "pages.insights.systemStatus.networkReceive": {
-    "message": "接收速率"
-  },
-  "pages.insights.systemStatus.title": {
-    "message": "运行时快照"
-  },
-  "pages.insights.systemStatus.server": {
-    "message": "服务器状态"
-  },
-  "pages.insights.systemStatus.load": {
-    "message": "负载"
-  },
-  "pages.insights.systemStatus.swap": {
-    "message": "交换空间"
-  },
-  "pages.insights.systemStatus.uptime": {
-    "message": "持续运行"
-  },
-  "pages.insights.systemStatus.tls": {
-    "message": "证书有效期"
-  },
-  "pages.insights.systemStatus.buildTime": {
-    "message": "构建时间"
-  },
-  "pages.insights.systemStatus.client": {
-    "message": "页面与访问环境"
-  },
-  "pages.insights.systemStatus.latency": {
-    "message": "请求延迟"
-  },
-  "pages.insights.systemStatus.ip": {
-    "message": "你的 IP"
-  },
-  "pages.insights.systemStatus.browser": {
-    "message": "浏览器"
-  },
-  "pages.insights.systemStatus.host": {
-    "message": "当前域名"
-  },
-  "pages.insights.systemStatus.debugId": {
-    "message": "构建标识"
-  },
-  "pages.insights.uptime.avgPing": {
-    "message": "平均 {ping}ms"
-  },
-  "pages.insights.status.error": {
-    "message": "无法连接监控服务"
-  },
-  "pages.insights.uptime.empty": {
-    "message": "暂无监控项"
-  },
-  "pages.travel.map.motherland": {
-    "message": "祖国"
-  },
-  "pages.travel.map.legend.visited": {
-    "message": "已到访"
-  },
-  "pages.travel.map.legend.unvisited": {
-    "message": "未到访"
-  },
-  "pages.travel.map.location": {
-    "message": "lailai · 中国杭州"
-  },
-  "pages.travel.map.reset": {
-    "message": "重置视角"
-  },
-  "pages.travel.map.play": {
-    "message": "继续旋转"
-  },
-  "pages.travel.map.pause": {
-    "message": "暂停旋转"
-  },
-  "pages.travel.map.loading": {
-    "message": "正在加载地图…"
-  },
-  "pages.travel.map.error": {
-    "message": "地图暂时无法加载。"
-  },
-  "pages.travel.map.retry": {
-    "message": "重试"
-  },
-  "pages.travel.map.ariaLabel": {
-    "message": "旅行地图"
-  },
-  "pages.travel.map.ariaDescription": {
-    "message": "可交互的地球仪，展示到访过的国家。旅行页面也提供相同信息的文字时间线。"
+  "components.navbar.mobileNavigation": {
+    "message": "导航"
   },
   "blog.pages.authors.title": {
     "message": "作者"
@@ -2686,243 +584,6 @@
     "message": "切换自动换行",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
-  "blog.sidebarPrototype.feature.bookends.first": {
-    "message": "第一篇"
-  },
-  "blog.sidebarPrototype.feature.bookends.latest": {
-    "message": "最新一篇"
-  },
-  "blog.sidebarPrototype.feature.discovery.next": {
-    "message": "换一组标签"
-  },
-  "blog.sidebarPrototype.feature.timeMachine.next": {
-    "message": "换一年"
-  },
-  "blog.sidebarPrototype.feature.subscribe.description": {
-    "message": "用你喜欢的阅读器订阅新文章。"
-  },
-  "blog.sidebarPrototype.feature.subscribe.rss": {
-    "message": "RSS"
-  },
-  "blog.sidebarPrototype.feature.subscribe.atom": {
-    "message": "Atom"
-  },
-  "blog.sidebarPrototype.feature.subscribe.json": {
-    "message": "JSON"
-  },
-  "blog.sidebarPrototype.feature.readingList.save": {
-    "message": "稍后阅读"
-  },
-  "blog.sidebarPrototype.feature.readingList.saved": {
-    "message": "已保存"
-  },
-  "blog.sidebarPrototype.feature.readingList.remove": {
-    "message": "移除"
-  },
-  "blog.sidebarPrototype.feature.readingList.next": {
-    "message": "换一篇"
-  },
-  "blog.sidebarPrototype.feature.readingList.empty": {
-    "message": "还没有保存文章"
-  },
-  "blog.sidebarPrototype.feature.random.title": {
-    "message": "随机文章"
-  },
-  "blog.sidebarPrototype.feature.years.title": {
-    "message": "按年份浏览"
-  },
-  "blog.sidebarPrototype.feature.tags.title": {
-    "message": "查找标签"
-  },
-  "blog.sidebarPrototype.feature.time.title": {
-    "message": "阅读时长"
-  },
-  "blog.sidebarPrototype.feature.months.title": {
-    "message": "按月份浏览"
-  },
-  "blog.sidebarPrototype.feature.topics.title": {
-    "message": "按主题浏览"
-  },
-  "blog.sidebarPrototype.feature.path.title": {
-    "message": "从这里开始"
-  },
-  "blog.sidebarPrototype.feature.list.title": {
-    "message": "最近文章"
-  },
-  "blog.sidebarPrototype.feature.pairs.title": {
-    "message": "相关文章"
-  },
-  "blog.sidebarPrototype.feature.search.title": {
-    "message": "搜索文章"
-  },
-  "blog.sidebarPrototype.feature.bookends.title": {
-    "message": "首篇与最新"
-  },
-  "blog.sidebarPrototype.feature.combinations.title": {
-    "message": "标签交集"
-  },
-  "blog.sidebarPrototype.feature.timeline.title": {
-    "message": "发布年表"
-  },
-  "blog.sidebarPrototype.feature.discovery.title": {
-    "message": "发现标签"
-  },
-  "blog.sidebarPrototype.feature.budget.title": {
-    "message": "阅读预算"
-  },
-  "blog.sidebarPrototype.feature.timeMachine.title": {
-    "message": "旧文漫游"
-  },
-  "blog.sidebarPrototype.feature.calendarMonth.title": {
-    "message": "跨年月份"
-  },
-  "blog.sidebarPrototype.feature.atlas.title": {
-    "message": "标签分布"
-  },
-  "blog.sidebarPrototype.feature.subscribe.title": {
-    "message": "订阅博客"
-  },
-  "blog.sidebarPrototype.feature.readingList.title": {
-    "message": "稍后阅读"
-  },
-  "blog.sidebarPrototype.feature.posts": {
-    "message": "篇文章"
-  },
-  "blog.sidebarPrototype.feature.empty": {
-    "message": "没有匹配的文章"
-  },
-  "blog.sidebarPrototype.feature.refresh": {
-    "message": "换一篇"
-  },
-  "blog.sidebarPrototype.feature.archive": {
-    "message": "查看归档"
-  },
-  "blog.sidebarPrototype.feature.minutes": {
-    "message": "分钟"
-  },
-  "blog.sidebarPrototype.feature.tags.placeholder": {
-    "message": "搜索标签"
-  },
-  "blog.sidebarPrototype.feature.search.placeholder": {
-    "message": "搜索文章"
-  },
-  "blog.sidebarPrototype.feature.pairs.next": {
-    "message": "换个主题"
-  },
-  "blog.sidebarPrototype.feature.list.all": {
-    "message": "所有文章"
-  },
-  "blog.sidebarPrototype.profile.posts": {
-    "message": "篇文章"
-  },
-  "blog.sidebarPrototype.profile.tags": {
-    "message": "个标签"
-  },
-  "blog.sidebarPrototype.profile.allPosts": {
-    "message": "所有文章"
-  },
-  "blog.sidebarPrototype.profile.since": {
-    "message": "写作始于"
-  },
-  "blog.sidebarPrototype.profile.archive": {
-    "message": "归档"
-  },
-  "blog.sidebarPrototype.profile.exploreProjects": {
-    "message": "浏览项目"
-  },
-  "blog.sidebarPrototype.profile.intro.description": {
-    "message": "来自中国杭州的高中生"
-  },
-  "blog.sidebarPrototype.profile.readMore": {
-    "message": "了解更多"
-  },
-  "blog.sidebarPrototype.profile.email": {
-    "message": "电子邮件"
-  },
-  "blog.sidebarPrototype.profile.site": {
-    "message": "个人网站"
-  },
-  "blog.sidebarPrototype.profile.centered.title": {
-    "message": "居中"
-  },
-  "blog.sidebarPrototype.profile.horizontal.title": {
-    "message": "横向"
-  },
-  "blog.sidebarPrototype.profile.byline.title": {
-    "message": "作者栏"
-  },
-  "blog.sidebarPrototype.profile.header.title": {
-    "message": "标题栏"
-  },
-  "blog.sidebarPrototype.profile.navigation.title": {
-    "message": "导航"
-  },
-  "blog.sidebarPrototype.profile.compact.title": {
-    "message": "紧凑"
-  },
-  "blog.sidebarPrototype.profile.links.title": {
-    "message": "快捷入口"
-  },
-  "blog.sidebarPrototype.profile.split.title": {
-    "message": "左右布局"
-  },
-  "blog.sidebarPrototype.profile.minimal.title": {
-    "message": "极简"
-  },
-  "blog.sidebarPrototype.profile.latest.title": {
-    "message": "最新文章"
-  },
-  "blog.sidebarPrototype.profile.column.title": {
-    "message": "作者速览"
-  },
-  "blog.sidebarPrototype.profile.timeline.title": {
-    "message": "写作历程"
-  },
-  "blog.sidebarPrototype.profile.numbers.title": {
-    "message": "博客数字"
-  },
-  "blog.sidebarPrototype.profile.featured.title": {
-    "message": "最新作品"
-  },
-  "blog.sidebarPrototype.profile.work.title": {
-    "message": "项目入口"
-  },
-  "blog.sidebarPrototype.profile.subjects.title": {
-    "message": "常写主题"
-  },
-  "blog.sidebarPrototype.profile.directory.title": {
-    "message": "站点目录"
-  },
-  "blog.sidebarPrototype.profile.intro.title": {
-    "message": "自我介绍"
-  },
-  "blog.sidebarPrototype.profile.contact.title": {
-    "message": "联系我"
-  },
-  "blog.sidebarPrototype.profile.cover.title": {
-    "message": "封面"
-  },
-  "blog.sidebarPrototype.profile.role": {
-    "message": "学生 & 开发者"
-  },
-  "blog.sidebarPrototype.profile.about": {
-    "message": "关于我"
-  },
-  "blog.sidebarPrototype.profile.projects": {
-    "message": "项目"
-  },
-  "blog.sidebarPrototype.profile.writing": {
-    "message": "博客"
-  },
-  "blog.sidebarPrototype.profile.github": {
-    "message": "GitHub"
-  },
-  "blog.sidebarPrototype.profile.label": {
-    "message": "个人资料"
-  },
-  "blog.sidebarPrototype.profile.latestLabel": {
-    "message": "最新文章"
-  },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
     "message": "关闭导航栏",
     "description": "The ARIA label for close button of mobile sidebar"
@@ -2930,21 +591,6 @@
   "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
     "message": "切换导航栏",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
-  },
-  "pages.overview.popular.title": {
-    "message": "热门文章"
-  },
-  "pages.overview.popular.empty": {
-    "message": "暂无阅读数据。"
-  },
-  "pages.overview.popular.error": {
-    "message": "热门文章加载失败。"
-  },
-  "pages.overview.popular.retry": {
-    "message": "重试"
-  },
-  "pages.overview.popular.views": {
-    "message": "{count} 次阅读"
   },
   "theme.ErrorPageContent.title": {
     "message": "页面已崩溃。",
@@ -2974,6 +620,10 @@
     "message": "较旧的文章",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
+  "theme.tags.tagsPageLink": {
+    "message": "查看所有标签",
+    "description": "The label of the link targeting the tag list page"
+  },
   "theme.blog.post.paginator.navAriaLabel": {
     "message": "文章分页导航",
     "description": "The ARIA label for the blog posts pagination"
@@ -2986,10 +636,6 @@
     "message": "较旧一篇",
     "description": "The blog post button label to navigate to the older/next post"
   },
-  "theme.tags.tagsPageLink": {
-    "message": "查看所有标签",
-    "description": "The label of the link targeting the tag list page"
-  },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
     "message": "{count} 篇文档带有标签",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
@@ -2997,6 +643,9 @@
   "theme.docs.tagDocListPageTitle": {
     "message": "{nDocsTagged}「{tagName}」",
     "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "版本：{versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
     "message": "此为 {siteTitle} {versionLabel} 版尚未发行的文档。",
@@ -3014,16 +663,13 @@
     "message": "最新版本",
     "description": "The label used for the latest version suggestion link label"
   },
-  "theme.docs.versionBadge.label": {
-    "message": "版本：{versionLabel}"
+  "theme.common.headingLinkTitle": {
+    "message": "{heading}的直接链接",
+    "description": "Title for link to heading"
   },
   "theme.common.editThisPage": {
     "message": "编辑此页",
     "description": "The link label to edit the current page"
-  },
-  "theme.common.headingLinkTitle": {
-    "message": "{heading}的直接链接",
-    "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
     "message": "于 {date} ",
@@ -3044,10 +690,6 @@
   "theme.tags.tagsListLabel": {
     "message": "标签：",
     "description": "The label alongside a tag list"
-  },
-  "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "关闭",
-    "description": "The ARIA label for close button of announcement bar"
   },
   "theme.admonition.caution": {
     "message": "警告",
@@ -3073,6 +715,10 @@
     "message": "注意",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "关闭",
+    "description": "The ARIA label for close button of announcement bar"
+  },
   "theme.blog.sidebar.navAriaLabel": {
     "message": "最近文章导航",
     "description": "The ARIA label for recent posts in the blog sidebar"
@@ -3089,21 +735,25 @@
     "message": "(在新标签页中打开)",
     "description": "The ARIA label for the external link icon"
   },
-  "theme.NavBar.navAriaLabel": {
-    "message": "主导航",
-    "description": "The ARIA label for the main navigation"
+  "theme.NotFound.p2": {
+    "message": "请联系原始链接来源网站的所有者，并告知他们链接已损坏。",
+    "description": "The 2nd paragraph of the 404 page"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "选择语言",
     "description": "The label for the mobile language switcher dropdown"
   },
-  "theme.NotFound.p2": {
-    "message": "请联系原始链接来源网站的所有者，并告知他们链接已损坏。",
-    "description": "The 2nd paragraph of the 404 page"
+  "theme.NavBar.navAriaLabel": {
+    "message": "主导航",
+    "description": "The ARIA label for the main navigation"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "本页总览",
     "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "阅读需 {readingTime} 分钟",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.post.readMore": {
     "message": "阅读更多",
@@ -3112,10 +762,6 @@
   "theme.blog.post.readMoreLabel": {
     "message": "阅读 {title} 的全文",
     "description": "The ARIA label for the link to full blog posts from excerpts"
-  },
-  "theme.blog.post.readingTime.plurals": {
-    "message": "阅读需 {readingTime} 分钟",
-    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.sidebar.collapseButtonTitle": {
     "message": "收起侧边栏",
@@ -3129,10 +775,6 @@
     "message": "文档侧边栏",
     "description": "The ARIA label for the sidebar navigation"
   },
-  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
-    "message": "← 回到主菜单",
-    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
-  },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
     "message": "展开下拉菜单",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
@@ -3141,6 +783,10 @@
     "message": "折叠下拉菜单",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← 回到主菜单",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
   "theme.docs.sidebar.expandButtonTitle": {
     "message": "展开侧边栏",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
@@ -3148,205 +794,6 @@
   "theme.docs.sidebar.expandButtonAriaLabel": {
     "message": "展开侧边栏",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
-  },
-  "theme.SearchBar.seeAll": {
-    "message": "查看全部 {count} 个结果"
-  },
-  "theme.SearchBar.label": {
-    "message": "搜索",
-    "description": "The ARIA label and placeholder for search button"
-  },
-  "theme.SearchModal.searchBox.resetButtonTitle": {
-    "message": "清除查询",
-    "description": "The label and ARIA label for search box reset button"
-  },
-  "theme.SearchModal.searchBox.cancelButtonText": {
-    "message": "取消",
-    "description": "The label and ARIA label for search box cancel button"
-  },
-  "theme.SearchModal.searchBox.placeholderText": {
-    "message": "搜索文档",
-    "description": "The placeholder text for the main search input field"
-  },
-  "theme.SearchModal.searchBox.placeholderTextAskAi": {
-    "message": "再问一个问题...",
-    "description": "The placeholder text when in AI question mode"
-  },
-  "theme.SearchModal.searchBox.placeholderTextAskAiStreaming": {
-    "message": "回答中...",
-    "description": "The placeholder text for search box when AI is streaming an answer"
-  },
-  "theme.SearchModal.searchBox.enterKeyHint": {
-    "message": "搜索",
-    "description": "The hint for the search box enter key text"
-  },
-  "theme.SearchModal.searchBox.enterKeyHintAskAi": {
-    "message": "输入",
-    "description": "The hint for the Ask AI search box enter key text"
-  },
-  "theme.SearchModal.searchBox.searchInputLabel": {
-    "message": "搜索",
-    "description": "The ARIA label for search input"
-  },
-  "theme.SearchModal.searchBox.backToKeywordSearchButtonText": {
-    "message": "返回关键词搜索",
-    "description": "The text for back to keyword search button"
-  },
-  "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": {
-    "message": "返回关键词搜索",
-    "description": "The ARIA label for back to keyword search button"
-  },
-  "theme.SearchModal.startScreen.recentSearchesTitle": {
-    "message": "最近搜索",
-    "description": "The title for recent searches"
-  },
-  "theme.SearchModal.startScreen.noRecentSearchesText": {
-    "message": "没有最近搜索",
-    "description": "The text when there are no recent searches"
-  },
-  "theme.SearchModal.startScreen.saveRecentSearchButtonTitle": {
-    "message": "保存这个搜索",
-    "description": "The title for save recent search button"
-  },
-  "theme.SearchModal.startScreen.removeRecentSearchButtonTitle": {
-    "message": "从历史记录中删除这个搜索",
-    "description": "The title for remove recent search button"
-  },
-  "theme.SearchModal.startScreen.favoriteSearchesTitle": {
-    "message": "收藏",
-    "description": "The title for favorite searches"
-  },
-  "theme.SearchModal.startScreen.removeFavoriteSearchButtonTitle": {
-    "message": "从收藏列表中删除这个搜索",
-    "description": "The title for remove favorite search button"
-  },
-  "theme.SearchModal.startScreen.recentConversationsTitle": {
-    "message": "最近的对话",
-    "description": "The title for recent conversations"
-  },
-  "theme.SearchModal.startScreen.removeRecentConversationButtonTitle": {
-    "message": "从历史记录中删除此对话",
-    "description": "The title for remove recent conversation button"
-  },
-  "theme.SearchModal.errorScreen.titleText": {
-    "message": "无法获取结果",
-    "description": "The title for error screen"
-  },
-  "theme.SearchModal.errorScreen.helpText": {
-    "message": "您可能需要检查网络连接。",
-    "description": "The help text for error screen"
-  },
-  "theme.SearchModal.resultsScreen.askAiPlaceholder": {
-    "message": "问 AI: ",
-    "description": "The placeholder text for Ask AI input"
-  },
-  "theme.SearchModal.askAiScreen.disclaimerText": {
-    "message": "答案是由 AI 生成的，可能会出错。请验证回复。",
-    "description": "The disclaimer text for AI answers"
-  },
-  "theme.SearchModal.askAiScreen.relatedSourcesText": {
-    "message": "相关来源",
-    "description": "The text for related sources"
-  },
-  "theme.SearchModal.askAiScreen.thinkingText": {
-    "message": "思考中...",
-    "description": "The text when AI is thinking"
-  },
-  "theme.SearchModal.askAiScreen.copyButtonText": {
-    "message": "复制",
-    "description": "The text for copy button"
-  },
-  "theme.SearchModal.askAiScreen.copyButtonCopiedText": {
-    "message": "已复制！",
-    "description": "The text for copy button when copied"
-  },
-  "theme.SearchModal.askAiScreen.copyButtonTitle": {
-    "message": "复制",
-    "description": "The title for copy button"
-  },
-  "theme.SearchModal.askAiScreen.likeButtonTitle": {
-    "message": "喜欢",
-    "description": "The title for like button"
-  },
-  "theme.SearchModal.askAiScreen.dislikeButtonTitle": {
-    "message": "不喜欢",
-    "description": "The title for dislike button"
-  },
-  "theme.SearchModal.askAiScreen.thanksForFeedbackText": {
-    "message": "感谢您的反馈！",
-    "description": "The text for thanks for feedback"
-  },
-  "theme.SearchModal.askAiScreen.preToolCallText": {
-    "message": "搜索中...",
-    "description": "The text before tool call"
-  },
-  "theme.SearchModal.askAiScreen.duringToolCallText": {
-    "message": "搜索中...",
-    "description": "The text during tool call"
-  },
-  "theme.SearchModal.askAiScreen.afterToolCallText": {
-    "message": "搜索结果",
-    "description": "The text after tool call"
-  },
-  "theme.SearchModal.footer.selectText": {
-    "message": "选中",
-    "description": "The select text for footer"
-  },
-  "theme.SearchModal.footer.submitQuestionText": {
-    "message": "提交问题",
-    "description": "The submit question text for footer"
-  },
-  "theme.SearchModal.footer.selectKeyAriaLabel": {
-    "message": "Enter 键",
-    "description": "The ARIA label for select key in footer"
-  },
-  "theme.SearchModal.footer.navigateText": {
-    "message": "导航",
-    "description": "The navigate text for footer"
-  },
-  "theme.SearchModal.footer.navigateUpKeyAriaLabel": {
-    "message": "向上键",
-    "description": "The ARIA label for navigate up key in footer"
-  },
-  "theme.SearchModal.footer.navigateDownKeyAriaLabel": {
-    "message": "向下键",
-    "description": "The ARIA label for navigate down key in footer"
-  },
-  "theme.SearchModal.footer.closeText": {
-    "message": "关闭",
-    "description": "The close text for footer"
-  },
-  "theme.SearchModal.footer.closeKeyAriaLabel": {
-    "message": "Esc 键",
-    "description": "The ARIA label for close key in footer"
-  },
-  "theme.SearchModal.footer.searchByText": {
-    "message": "搜索提供",
-    "description": "The 'Powered by' text for footer"
-  },
-  "theme.SearchModal.footer.backToSearchText": {
-    "message": "返回搜索",
-    "description": "The back to search text for footer"
-  },
-  "theme.SearchModal.noResultsScreen.noResultsText": {
-    "message": "没有结果：",
-    "description": "The text when there are no results"
-  },
-  "theme.SearchModal.noResultsScreen.suggestedQueryText": {
-    "message": "试试搜索",
-    "description": "The text for suggested query"
-  },
-  "theme.SearchModal.noResultsScreen.reportMissingResultsText": {
-    "message": "认为这个查询应该有结果？",
-    "description": "The text for reporting missing results"
-  },
-  "theme.SearchModal.noResultsScreen.reportMissingResultsLinkText": {
-    "message": "请告知我们。",
-    "description": "The link text for reporting missing results"
-  },
-  "theme.SearchModal.placeholder": {
-    "message": "搜索文档",
-    "description": "The placeholder of the input of the DocSearch pop-up modal"
   },
   "theme.Playground.liveEditor": {
     "message": "实时编辑器",

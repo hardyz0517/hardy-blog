@@ -8,16 +8,11 @@ import { usePluralForm } from '@docusaurus/theme-common';
 import Icon from '@lailai0916/ui/Icon';
 import BlogScaffold from '@site/src/theme/BlogShared/Scaffold';
 import { MetaBar, type MetaBarItem } from '@site/src/theme/BlogShared/BlogUI';
-import ShareCard from '@lailai0916/ui/ShareCard';
-import {
-  getMomentList,
-  type MomentImage as MomentImageData,
-  type MomentPost,
-} from '@site/src/data/moments';
+import { getMomentList, type MomentImage as MomentImageData } from '@site/src/data/moments';
 import { useImageStatus } from '@lailai0916/ui';
 import { useVisitorTimeZone } from '@site/src/hooks/useVisitorTimeZone';
-import { formatLocalDate, formatLocalTime } from '@site/src/utils/dateTime';
-import { trackEvent } from '@site/src/utils/analytics';
+import { formatCalendarDate, formatLocalDate, formatLocalTime } from '@site/src/utils/dateTime';
+import { siteProfile } from '@site/src/data/profile';
 import styles from './styles.module.css';
 
 const PAGE_SIZE = 15;
@@ -55,32 +50,15 @@ const LOAD_MORE_LABEL = translate({
   message: 'Load more',
 });
 
-const POST_PUBLISHED_LABEL = translate({
-  id: 'pages.moments.postPublished',
-  message: 'Published a new post',
-});
-
-function MomentPostPreview({ post }: { post: MomentPost }) {
-  return (
-    <div className={styles.postPreview}>
-      <p className={styles.postPublished}>{POST_PUBLISHED_LABEL}</p>
-      <h2 className={styles.postTitle}>
-        <Link to={post.permalink} className={styles.postLink}>
-          {post.title}
-        </Link>
-      </h2>
-    </div>
-  );
-}
-
-function MomentImage({ src, width, height }: MomentImageData) {
-  const { imgRef, status, onLoad, onError } = useImageStatus(src);
+function MomentImage({ src, width, height, alt = '' }: MomentImageData) {
+  const imageUrl = useBaseUrl(src);
+  const { imgRef, status, onLoad, onError } = useImageStatus(imageUrl);
 
   return (
     <button
       type="button"
       className={styles.momentImageButton}
-      style={{ '--image-ratio': width / height } as CSSProperties}
+      style={width && height ? ({ '--image-ratio': width / height } as CSSProperties) : undefined}
       aria-label={OPEN_IMAGE_LABEL}
       disabled={status !== 'loaded'}
     >
@@ -91,10 +69,10 @@ function MomentImage({ src, width, height }: MomentImageData) {
       ) : (
         <img
           ref={imgRef}
-          src={src}
+          src={imageUrl}
           width={width}
           height={height}
-          alt=""
+          alt={alt}
           className={styles.momentImage}
           loading="lazy"
           decoding="async"
@@ -168,11 +146,6 @@ function MomentGallery({ images }: { images: MomentImageData[] }) {
         ? edge
         : target.offsetLeft + target.offsetWidth / 2 - viewport.clientWidth / 2;
 
-    trackEvent('feature_use', {
-      surface: 'moments',
-      feature: 'image_gallery',
-      action: direction === 1 ? 'next' : 'previous',
-    });
     viewport.scrollTo({
       left,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -222,15 +195,14 @@ function MomentGallery({ images }: { images: MomentImageData[] }) {
 
 export default function Moments() {
   const {
-    i18n: { currentLocale, defaultLocale },
+    i18n: { currentLocale },
   } = useDocusaurusContext();
   const { selectMessage } = usePluralForm();
-  const avatarUrl = useBaseUrl('/img/logo.svg');
+  const avatarUrl = useBaseUrl(siteProfile.avatar);
   const timeZone = useVisitorTimeZone();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement>(null);
-  const localeKey = currentLocale === defaultLocale ? undefined : currentLocale;
-  const moments = useMemo(() => getMomentList(localeKey), [localeKey]);
+  const moments = useMemo(() => getMomentList(), []);
   const totalCount = moments.length;
   const visibleMoments = moments.slice(0, visibleCount);
   const hasMore = visibleCount < totalCount;
@@ -269,12 +241,6 @@ export default function Moments() {
         <section className={styles.feed} aria-label={TITLE} data-analytics-surface="moments">
           {visibleMoments.map((moment, i) => {
             const metaItems: MetaBarItem[] = [];
-            if (moment.event) {
-              metaItems.push({
-                icon: 'lucide:flag',
-                label: moment.event,
-              });
-            }
             if (moment.location) {
               metaItems.push({
                 icon: 'lucide:map-pin',
@@ -291,28 +257,39 @@ export default function Moments() {
                 <img src={avatarUrl} alt="" width={40} height={40} className={styles.avatar} />
                 <div className={styles.momentBody}>
                   <header className={styles.momentHeader}>
-                    <span className={styles.author}>lailai</span>
+                    <span className={styles.author}>{siteProfile.displayName}</span>
                     <time id={timeId} className={styles.date} dateTime={moment.date}>
-                      {formatLocalDate(moment.date, currentLocale, timeZone)}
-                      <span aria-hidden="true"> · </span>
-                      {formatLocalTime(moment.date, currentLocale, timeZone)}
+                      {moment.calendarDate
+                        ? formatCalendarDate(moment.date, currentLocale)
+                        : formatLocalDate(moment.date, currentLocale, timeZone)}
+                      {!moment.calendarDate && (
+                        <>
+                          <span aria-hidden="true"> · </span>
+                          {formatLocalTime(moment.date, currentLocale, timeZone)}
+                        </>
+                      )}
                     </time>
                   </header>
                   <div className={styles.momentMain}>
-                    {moment.post && <MomentPostPreview post={moment.post} />}
-                    {moment.content && (
-                      <div
-                        className={styles.momentContent}
-                        dangerouslySetInnerHTML={{ __html: moment.content }}
-                      />
-                    )}
-                    {moment.share && (
-                      <div className={styles.attachment}>
-                        <ShareCard {...moment.share} />
-                      </div>
-                    )}
+                    {moment.title && <h2 className={styles.postTitle}>{moment.title}</h2>}
+                    <div className={styles.momentContent}>
+                      <moment.Content />
+                    </div>
                     {moment.images && moment.images.length > 0 && (
                       <MomentGallery images={moment.images} />
+                    )}
+                    {moment.links.length > 0 && (
+                      <ul className={styles.momentLinks}>
+                        {moment.links.map(({ label, url }) => (
+                          <li key={url}>
+                            {/^https?:\/\//.test(url) ? (
+                              <a href={url}>{label}</a>
+                            ) : (
+                              <Link to={url}>{label}</Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                   {metaItems.length > 0 && (
@@ -331,14 +308,7 @@ export default function Moments() {
             <button
               type="button"
               className={styles.loadMoreLink}
-              onClick={() => {
-                trackEvent('feature_use', {
-                  surface: 'moments',
-                  feature: 'moments_feed',
-                  action: 'load_more',
-                });
-                setVisibleCount((c) => Math.min(c + PAGE_SIZE, totalCount));
-              }}
+              onClick={() => setVisibleCount((c) => Math.min(c + PAGE_SIZE, totalCount))}
             >
               {LOAD_MORE_LABEL}
             </button>
