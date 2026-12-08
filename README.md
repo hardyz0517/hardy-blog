@@ -44,9 +44,9 @@ npm ci
 npm start
 ```
 
-Use Node.js 24. The development server opens the Simplified Chinese site. Run npm run start:en for English or npm run build to build both locales.
+Use Node.js 24. The development server opens the Simplified Chinese site. Run `npm run start:en` for English or `npm run build` to build both locales and generate Pagefind indexes. Serve the production build with `npm run serve` to test search locally.
 
-Write posts and notes as Markdown files. [CONTRIBUTING.md](CONTRIBUTING.md) covers file templates, local images, previews, and publishing.
+Run `npm run new:post`, `npm run new:note`, or `npm run new:moment` to create a file interactively. You can also create Markdown files by hand. Push to `main` to publish via GitHub Actions. [The maintenance guide](CONTRIBUTING.md) covers writing, images, profile updates, custom domains, and selective upstream updates.
 
 ## Project Structure
 
@@ -58,6 +58,7 @@ hardy-blog/
 ├── blog/                           # Long-form posts
 ├── docs/                           # Contest, note, and project documents
 ├── moments/                        # One Markdown file per update
+├── scripts/                        # Authoring commands and profile sync
 ├── src/                            # Docusaurus pages, components, and themes
 ├── static/                         # Local images and static files
 ├── templates/                      # Writing templates
@@ -66,6 +67,10 @@ hardy-blog/
 ├── package.json                    # Scripts and dependencies
 └── sidebars.ts                     # Docs navigation
 ```
+
+Edit `src/data/profile.ts` to update the site identity, then run `npm run sync:profile` to regenerate the Docusaurus author tables.
+
+See the [dependency audit](DEPENDENCY-AUDIT.md) for applied fixes and remaining compatibility constraints.
 
 ## License
 

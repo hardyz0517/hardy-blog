@@ -24,6 +24,10 @@ The root `postinstall` script applies a guarded React 18.3.1 UTF-8 streaming fix
 npm ci                       # Install the locked dependencies
 npm start                    # Start the Simplified Chinese site
 npm run start:en             # Start the English site
+npm run new:post             # Create a blog post interactively
+npm run new:note             # Create a knowledge note interactively
+npm run new:moment           # Create a dated Moment interactively
+npm run sync:profile         # Generate the localized author files from the profile
 npm run build                # Build both locales and generate Pagefind indexes
 npm run serve                # Serve a production build locally
 npm run clear                # Clear the Docusaurus cache
@@ -49,8 +53,9 @@ There is no general test runner. `npm run check:ci` is the local and CI quality 
 | `docs/contest/`                  | Contest records, problem organization, and the reusable `Problem` example                    |
 | `docs/note/`                     | Algorithm notes                                                                              |
 | `docs/project/`                  | Personal project documentation                                                               |
-| `moments/`                       | One Markdown file per calendar date; `_template.md` is not published as a Moment             |
-| `src/data/profile.ts`            | Central display name, avatar, GitHub profile, and repository links                           |
+| `moments/`                       | One Markdown file per update; `_template.md` is excluded                                     |
+| `scripts/`                       | Interactive content creation and Docusaurus author-file generation                           |
+| `src/data/profile.ts`            | Site title, display name, avatar, GitHub links, and localized author descriptions            |
 | `src/data/giscus.ts`             | Disabled-by-default Giscus configuration                                                     |
 | `src/data/moments.tsx`           | Build-time loader for Markdown Moment files, not a content array                             |
 | `src/components/PagefindSearch/` | Search dialog and search page backed by local Pagefind indexes                               |
@@ -69,13 +74,13 @@ There is no general test runner. `npm run check:ci` is the local and CI quality 
 
 ## Authoring Rules
 
-- **Blog:** Copy `templates/blog-post.mdx` into a topic directory under `blog/`. Add each tag to `blog/tags.yml` before using it. Keep author metadata in `blog/authors.yml`.
-- **Docs:** Place each note in `contest/`, `note/`, or `project/`. Sidebars are generated from category files through `sidebars.ts`; do not create empty placeholder pages.
-- **Moments:** Use filenames matching `YYYY-MM-DD.md`. The required `date` field accepts a calendar date or a timestamp with an explicit timezone. Optional front matter supports `title`, `location`, `images`, and `links`. The loader sorts Moments newest first.
+- **Blog:** Run `npm run new:post` or copy `templates/blog-post.mdx` into a topic directory under `blog/`. Add each tag to `blog/tags.yml` before using it.
+- **Docs:** Run `npm run new:note` or create a Markdown file under `docs/contest/`, `docs/note/`, or `docs/project/`. `sidebars.ts` generates the sidebars from the content tree.
+- **Moments:** Run `npm run new:moment` or use `YYYY-MM-DD.md` and `YYYY-MM-DD-N.md` for multiple updates that day. The required `date` accepts a calendar date or a timestamp with an explicit timezone. Optional front matter supports `title`, `location`, `images`, and `links`. The loader sorts newest first with the filename as a tiebreaker.
 - **Images:** Store images under `static/img/`. Blog and Docs Markdown use paths such as `/img/blog/example.png`. Moment image entries must use `/img/moments/` paths. The Docusaurus base URL is applied at build time.
 - **Problem:** Keep the `Problem` widget, its remark plugin, the `docs/contest/_problems/<id>/` partial catalog, and `problemChunks` splitting in sync. Problem partials are rendered through the widget and do not create routes.
 - **Localization:** User-facing code strings use `translate()` with unique IDs under the existing `pages`, `components`, `blog`, or `data` prefixes. Add Chinese translations in `i18n/zh-Hans/code.json` and run `npm run i18n`. English UI messages live in source; use `i18n/en/` only for framework or content overrides that need translation.
-- **Personal profile:** Keep verified identity and links in `src/data/profile.ts`. Do not add unprovided contact details, school, personal history, or social accounts.
+- **Personal profile:** Update `src/data/profile.ts` and run `npm run sync:profile`. Commit the generated default and English `authors.yml` together with the profile. Keep identity and links limited to verified owner-provided information.
 - **Comments:** Giscus stays disabled until Hardy supplies a Discussions repository and category configuration. Never retain another repository's identifiers.
 - **Images and links:** Use local static images by default. Internal links use absolute Docusaurus routes such as `/blog` and `/docs/note`; Docusaurus applies the configured project base URL.
 
@@ -104,6 +109,8 @@ Read the rules whose glob matches a file before editing it. Do not duplicate the
 
 ## Repository Conventions
 
+- Daily writing lives in `blog/`, `docs/`, `moments/`, and `static/img/`. UI and build work lives in `src/`, `scripts/`, `.github/`, and the root Docusaurus configuration.
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md) for previews, publishing to `main`, custom-domain configuration, and selective upstream updates.
 - Keep Markdown, UI strings, and examples in Simplified Chinese by default; provide English UI where the locale data supports it.
 - Preserve the original Bento homepage, Blog / Docs visual system, animation components, theme settings, math, code highlighting, Mermaid, and Problem components unless a task explicitly changes them.
 - Keep the Git history and MIT license. Use small, focused commits with Conventional Commit subjects.

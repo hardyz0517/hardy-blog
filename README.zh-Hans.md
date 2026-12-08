@@ -44,9 +44,9 @@ npm ci
 npm start
 ```
 
-使用 Node.js 24。开发服务器默认打开简体中文页面。运行 npm run start:en 可预览英文，运行 npm run build 可构建两种语言。
+使用 Node.js 24。开发服务器默认打开简体中文页面。运行 `npm run start:en` 可预览英文。运行 `npm run build` 构建双语站点并生成 Pagefind 索引，再用 `npm run serve` 在本地测试搜索。
 
-文章和笔记都以 Markdown 文件编写。[CONTRIBUTING.md](CONTRIBUTING.md) 介绍模板、本地图片、预览和发布方法。
+运行 `npm run new:post`、`npm run new:note` 或 `npm run new:moment` 按提示建文件，也可手动创建 Markdown 文件。推送 `main` 后由 GitHub Actions 自动发布。[维护指南](CONTRIBUTING.md) 涵盖写作、配图、个人资料、自定义域名和选择性更新上游。
 
 ## 项目结构
 
@@ -58,6 +58,7 @@ hardy-blog/
 ├── blog/                           # 长文章
 ├── docs/                           # 比赛、笔记和项目文档
 ├── moments/                        # 每条动态使用一个文件
+├── scripts/                        # 写作命令与作者同步
 ├── src/                            # Docusaurus 页面、组件和主题
 ├── static/                         # 本地图片和静态文件
 ├── templates/                      # 写作模板
@@ -66,6 +67,10 @@ hardy-blog/
 ├── package.json                    # 命令和依赖
 └── sidebars.ts                     # 文档导航
 ```
+
+修改 `src/data/profile.ts` 更新个人资料，再运行 `npm run sync:profile` 生成 Docusaurus 作者表。
+
+[依赖安全审计](DEPENDENCY-AUDIT.md)记录了已修复项、剩余风险和升级条件。
 
 ## 许可协议
 

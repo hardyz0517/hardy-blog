@@ -13,14 +13,14 @@ This site stores posts and notes as Markdown or MDX. Keep content in Simplified 
 ## Front matter
 
 - Blog posts use title, description, date, authors, and tags. Use authors: author and tags defined in blog/tags.yml. The optional summary appears on the post page.
-- Dates representing an instant use a full timestamp with an explicit timezone, such as 2026-12-07T12:00:00+08:00.
+- Use an unquoted ISO timestamp with an explicit timezone for Blog dates, such as `date: 2026-12-07T12:00:00+08:00`. The Blog plugin expects a YAML timestamp when the date includes an offset.
 - Doc pages use a title and short description. Add a summary when it helps a reader decide whether to open a substantial note.
 - Files under docs/contest/\_problems/ are Problem partials. They do not create routes or need front matter.
 
 ## Content and links
 
-- Copy templates/blog-post.mdx for a new post. Put the MDX truncate marker after the opening paragraph to control the listing excerpt.
-- Put notes under docs/contest/, docs/note/, or docs/project/. Add directories when content needs grouping.
+- Use `npm run new:post` or copy `templates/blog-post.mdx` for a new post. Put the MDX truncate marker after the opening paragraph to control the listing excerpt.
+- Use `npm run new:note` or create a file under `docs/contest/`, `docs/note/`, or `docs/project/`. Add directories when content needs grouping.
 - Use dollar delimiters for inline and display math. Use cpp for C++ code fences. Keep heading levels in order and start body sections at H2.
 - Use site routes such as /blog/welcome and /docs/note for internal links. Docusaurus applies the project base URL.
 - Put images under static/img/, normally in blog/, moments/, site/, or gallery/. Reference them with paths such as /img/blog/diagram.png and give meaningful images useful alt text.
