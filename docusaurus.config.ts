@@ -13,6 +13,7 @@ import { siteProfile } from './src/data/profile';
 const defaultLocale = 'zh-Hans';
 const siteUrl = 'https://hardyz0517.github.io';
 const baseUrl = '/hardy-blog/';
+const siteTitle = "Hardy's Blog";
 const storageNamespace = simpleHash(`${siteUrl}/hardy-blog/`, 3);
 
 function safeGit(cmd: string, fallback = ''): string {
@@ -31,7 +32,7 @@ const GIT_COUNT = safeGit('git rev-list --count HEAD', '0');
 const DEBUG_ID = `${GIT_SHA}-${GIT_COUNT}`;
 
 const config: Config = {
-  title: "Hardy's Blog",
+  title: siteTitle,
   tagline: '发布 OI 题解、算法文章、项目文档与生活随笔。',
   favicon: 'img/logo.svg',
   headTags: [
@@ -96,7 +97,7 @@ const config: Config = {
         blog: {
           showReadingTime: true,
           blogTitle: 'Blog',
-          blogDescription: "Hardy's Blog",
+          blogDescription: siteTitle,
           postsPerPage: 'ALL',
           blogSidebarCount: 0,
           // Logical pinning: frontmatter `pinned: true` floats the post to the
@@ -107,6 +108,8 @@ const config: Config = {
             return [...pinned, ...rest];
           },
           feedOptions: {
+            title: siteTitle,
+            description: siteTitle,
             type: 'all',
             xslt: true,
           },

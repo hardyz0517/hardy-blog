@@ -79,7 +79,7 @@ export default function BlogScaffold({ title, description, children, toc }: Prop
   return (
     <Layout title={title} description={description}>
       <div className={styles.container}>
-        <main className={styles.main}>
+        <main className={styles.main} data-pagefind-meta={title ? `title:${title}` : undefined}>
           <BlogSectionNav />
           {hasToc && (
             <div className={styles.postTocInline}>
