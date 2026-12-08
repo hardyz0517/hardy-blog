@@ -1,6 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
+# Docusaurus regenerates these files with LF on every platform.
+i18n/zh-Hans/**/*.json text eol=lf
+
 *.cpp linguist-documentation=false
 *.mdx linguist-documentation=false
 *.md linguist-documentation=false
