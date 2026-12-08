@@ -34,7 +34,7 @@ export const siteProfile: SiteProfile = {
   // 网站标题，用于页面标题和订阅源。
   siteTitle: "Hardy's Blog",
   // 头像放在 `static/img/site/`，此处填写以 `/img/` 开头的路径。
-  avatar: '/img/logo.svg',
+  avatar: '/img/site/avatar.jpg',
   // About 页顶部的简短介绍。`{name}` 会替换为上面的昵称，可省略。
   bio: {
     'zh-Hans': '{name} 在这里发布 OI 题解、算法文章、知识笔记、项目文档和个人随笔。',
