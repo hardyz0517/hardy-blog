@@ -33,7 +33,7 @@ const DEBUG_ID = `${GIT_SHA}-${GIT_COUNT}`;
 
 const config: Config = {
   title: siteTitle,
-  tagline: '发布 OI 题解、算法文章、项目文档与生活随笔。',
+  tagline: siteProfile.tagline,
   favicon: 'img/logo.svg',
   headTags: [
     {

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -7,25 +7,20 @@ import { translate } from '@docusaurus/Translate';
 import clsx from 'clsx';
 import Icon from '@lailai0916/ui/Icon';
 import Card from '@lailai0916/ui/Card';
-import { siteProfile } from '@site/src/data/profile';
+import { homeContent } from '@site/src/data/home';
+import { localizeText, siteProfile } from '@site/src/data/profile';
 import SpringAvatar from './_components/SpringAvatar';
 import ProfileTags from './_components/ProfileTags';
 import styles from './styles.module.css';
-
-const topics = [
-  translate({ id: 'pages.home.topic.oi', message: 'OI Solutions' }),
-  translate({ id: 'pages.home.topic.algorithms', message: 'Algorithms' }),
-  translate({ id: 'pages.home.topic.projects', message: 'Projects' }),
-  translate({ id: 'pages.home.topic.everyday', message: 'Travel and everyday life' }),
-];
 
 function useTypewriter(words: string[]) {
   const [index, setIndex] = useState(0);
   const [text, setText] = useState('');
   const [deleting, setDeleting] = useState(false);
-  const currentWord = words[index % words.length];
+  const currentWord = words.length ? words[index % words.length] : undefined;
 
   useEffect(() => {
+    if (!currentWord) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (text !== currentWord) setText(currentWord);
       return;
@@ -127,12 +122,17 @@ function useMascotMotion(visible: boolean) {
 }
 
 export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+  const { siteConfig, i18n } = useDocusaurusContext();
+  const locale = i18n.currentLocale;
   const avatarUrl = useBaseUrl(siteProfile.avatar);
   const [mascotVisible, setMascotVisible] = useState(false);
   const mascotButtonRef = useMascotMotion(mascotVisible);
   const mascotTriggerRef = useRef<HTMLElement | null>(null);
   const mascotGreetingId = useId();
+  const topics = useMemo(
+    () => homeContent.topics.map((word) => localizeText(word, locale)),
+    [locale]
+  );
   const { text: topic } = useTypewriter(topics);
 
   function toggleMascot() {
@@ -148,56 +148,10 @@ export default function Home(): ReactNode {
     return () => window.removeEventListener('pageshow', reset);
   }, []);
 
-  const navItems = [
-    {
-      title: translate({ id: 'pages.home.nav.blog', message: 'Blog' }),
-      href: '/blog',
-      icon: 'lucide:pen-line',
-    },
-    {
-      title: translate({ id: 'pages.home.nav.note', message: 'Notes' }),
-      href: '/docs/note',
-      icon: 'lucide:book-open',
-    },
-    {
-      title: translate({ id: 'pages.home.nav.moments', message: 'Moments' }),
-      href: '/blog/moments',
-      icon: 'lucide:messages-square',
-    },
-    {
-      title: translate({ id: 'pages.home.nav.about', message: 'About' }),
-      href: '/about',
-      icon: 'lucide:user-round',
-    },
-  ];
-
-  const profileTags = [
-    { label: translate({ id: 'pages.home.tag.oi', message: 'OI' }), icon: 'lucide:trophy' },
-    {
-      label: translate({ id: 'pages.home.tag.algorithms', message: 'Algorithms' }),
-      icon: 'lucide:binary',
-    },
-    {
-      label: translate({ id: 'pages.home.tag.notes', message: 'Notes' }),
-      icon: 'lucide:notebook-pen',
-    },
-    { label: translate({ id: 'pages.home.tag.travel', message: 'Travel' }), icon: 'lucide:map' },
-    { label: translate({ id: 'pages.home.tag.life', message: 'Life' }), icon: 'lucide:coffee' },
-  ];
-
-  const infoItems = [
-    {
-      key: 'formats',
-      value: 'Markdown · MDX',
-      icon: 'lucide:file-text',
-    },
-    {
-      key: 'hosting',
-      value: 'GitHub Pages',
-      icon: 'simple-icons:githubpages',
-      href: 'https://pages.github.com',
-    },
-  ];
+  const interestTags = homeContent.interestTags.map(({ label, icon }) => ({
+    label: localizeText(label, locale),
+    icon,
+  }));
 
   return (
     <Layout
@@ -213,17 +167,19 @@ export default function Home(): ReactNode {
               <SpringAvatar onToggleMascot={toggleMascot} />
               <div className={styles.intro}>
                 <h1 className={styles.name}>{siteProfile.displayName}</h1>
-                <p className={styles.role}>
-                  {translate({ id: 'pages.home.topicPrefix', message: 'Writing about ' })}
-                  <span className={styles.roleTyping}>{topic}</span>
-                  <span className={styles.roleCursor} aria-hidden="true" />
-                </p>
+                {topics.length > 0 && (
+                  <p className={styles.role}>
+                    {localizeText(homeContent.topicPrefix, locale)}
+                    <span className={styles.roleTyping}>{topic}</span>
+                    <span className={styles.roleCursor} aria-hidden="true" />
+                  </p>
+                )}
               </div>
             </div>
-            <ProfileTags tags={profileTags} />
+            <ProfileTags tags={interestTags} />
           </Card>
 
-          {navItems.map((item, index) => (
+          {homeContent.navigationCards.map((item, index) => (
             <Card
               key={item.href}
               to={item.href}
@@ -231,7 +187,7 @@ export default function Home(): ReactNode {
               padding="1.25rem"
             >
               <Icon icon={item.icon} className={styles.cardNavIcon} />
-              <span className={styles.cardNavTitle}>{item.title}</span>
+              <span className={styles.cardNavTitle}>{localizeText(item.title, locale)}</span>
               <Icon icon="lucide:arrow-up-right" className={styles.cardNavArrow} />
             </Card>
           ))}
@@ -239,37 +195,44 @@ export default function Home(): ReactNode {
           <div className={styles.details}>
             <Card>
               <ul className={styles.infoList}>
-                {infoItems.map((item) => (
-                  <li key={item.key} className={styles.infoRow}>
+                {homeContent.infoRows.map((item, index) => (
+                  <li key={index} className={styles.infoRow}>
                     <Icon icon={item.icon} className={styles.infoRowIcon} />
                     {item.href ? (
                       <Link href={item.href} className={styles.infoRowValue}>
-                        {item.value}
+                        {localizeText(item.value, locale)}
                       </Link>
                     ) : (
-                      <span className={styles.infoRowValue}>{item.value}</span>
+                      <span className={styles.infoRowValue}>
+                        {localizeText(item.value, locale)}
+                      </span>
                     )}
                   </li>
                 ))}
               </ul>
             </Card>
 
-            <Card className={styles.cardSocial}>
-              <span className={styles.cardSocialLabel}>
-                {translate({ id: 'pages.home.connect', message: 'Connect' })}
-              </span>
-              <div className={styles.socialLinks}>
-                <Link
-                  href={siteProfile.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.socialLink}
-                  aria-label="GitHub"
-                >
-                  <Icon icon="simple-icons:github" width={20} height={20} />
-                </Link>
-              </div>
-            </Card>
+            {siteProfile.socialLinks.length > 0 && (
+              <Card className={styles.cardSocial}>
+                <span className={styles.cardSocialLabel}>
+                  {translate({ id: 'pages.home.connect', message: 'Connect' })}
+                </span>
+                <div className={styles.socialLinks}>
+                  {siteProfile.socialLinks.map(({ href, label, icon }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.socialLink}
+                      aria-label={localizeText(label, locale)}
+                    >
+                      <Icon icon={icon} width={20} height={20} />
+                    </Link>
+                  ))}
+                </div>
+              </Card>
+            )}
           </div>
         </div>
 
@@ -297,7 +260,7 @@ export default function Home(): ReactNode {
             </button>
           </div>
           <div id={mascotGreetingId} className={styles.mascotGreeting}>
-            {translate({ id: 'pages.home.mascot.greeting', message: 'Hello.' })}
+            {localizeText(homeContent.mascotGreeting, locale)}
           </div>
         </div>
       </section>

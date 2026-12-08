@@ -11,4 +11,5 @@ The general comment ruleset (comment the _why_ not the _what_; few; concise; Eng
 
 ## Site-specific note
 
+- Use Chinese field comments in `src/data/profile.ts` and `src/data/home.ts` to explain how to edit owner-facing settings.
 - **One allowed commented-out exception:** a clearly-labeled config toggle kept as in-place documentation of an available option — e.g. the disabled `announcementBar` / `showLastUpdateAuthor` blocks in `docusaurus.config.ts`. Everything else: delete it, git remembers.

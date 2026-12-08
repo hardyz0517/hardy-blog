@@ -12,13 +12,8 @@ import {
 import FooterLinkItem from '@theme/Footer/LinkItem';
 import Hint from '@lailai0916/ui/Hint';
 import Icon from '@lailai0916/ui/Icon';
-import { siteProfile } from '@site/src/data/profile';
+import { localizeText, siteProfile } from '@site/src/data/profile';
 import styles from './styles.module.css';
-
-const FOOTER_DESCRIPTION = translate({
-  id: 'components.footer.description',
-  message: 'OI solutions, algorithm notes, project documentation, and everyday writing.',
-});
 
 const SITE_INFORMATION_LABEL = translate({
   id: 'components.footer.siteInformation',
@@ -66,7 +61,7 @@ const LICENSE_LABEL = translate({
 });
 
 export default function Footer(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+  const { siteConfig, i18n } = useDocusaurusContext();
   const { footer } = useThemeConfig();
   const titleAccentStart = siteConfig.title.lastIndexOf(' ') + 1;
   const titleBase = siteConfig.title.slice(0, titleAccentStart);
@@ -104,7 +99,9 @@ export default function Footer(): ReactNode {
               {titleBase}
               <span className={styles.titleAccent}>{titleAccent}</span>
             </h2>
-            <p className={styles.description}>{FOOTER_DESCRIPTION}</p>
+            <p className={styles.description}>
+              {localizeText(siteProfile.footerDescription, i18n.currentLocale)}
+            </p>
             <nav className={styles.feeds} aria-label={FEED_NAVIGATION_LABEL}>
               <ul className={styles.feedList}>
                 <li className={styles.feedItem}>

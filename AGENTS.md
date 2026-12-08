@@ -55,13 +55,15 @@ There is no general test runner. `npm run check:ci` is the local and CI quality 
 | `docs/project/`                  | Personal project documentation                                                               |
 | `moments/`                       | One Markdown file per update; `_template.md` is excluded                                     |
 | `scripts/`                       | Interactive content creation and Docusaurus author-file generation                           |
-| `src/data/profile.ts`            | Site title, display name, avatar, GitHub links, and localized author descriptions            |
+| `src/data/profile.ts`            | Shared identity, bio, social links, site copy, and author metadata                           |
+| `src/data/home.ts`               | Homepage typing topics, interest tags, information rows, and navigation cards                |
 | `src/data/giscus.ts`             | Disabled-by-default Giscus configuration                                                     |
 | `src/data/moments.tsx`           | Build-time loader for Markdown Moment files, not a content array                             |
 | `src/components/PagefindSearch/` | Search dialog and search page backed by local Pagefind indexes                               |
 | `src/components/GiscusComments/` | Optional comments widget                                                                     |
 | `src/components/ImageZoom/`      | Keyboard-accessible image preview, mounted by the theme root                                 |
 | `src/pages/`                     | Homepage and custom pages such as About, Moments, Search, Privacy, and Settings              |
+| `src/pages/about/_content*.mdx`  | About bodies by language, with personal data supplied by `src/data/profile.ts`               |
 | `src/theme/`                     | Docusaurus theme overrides and shared Blog / Docs chrome                                     |
 | `src/plugins/`                   | Build-time Blog catalog, privacy metadata, Mermaid and Problem chunks, and Pagefind indexing |
 | `static/img/site/`               | Site identity images                                                                         |
@@ -79,7 +81,7 @@ There is no general test runner. `npm run check:ci` is the local and CI quality 
 - **Moments:** Run `npm run new:moment` or use `YYYY-MM-DD.md` and `YYYY-MM-DD-N.md` for multiple updates that day. The required `date` accepts a calendar date or a timestamp with an explicit timezone. Optional front matter supports `title`, `location`, `images`, and `links`. The loader sorts newest first with the filename as a tiebreaker.
 - **Images:** Store images under `static/img/`. Blog and Docs Markdown use paths such as `/img/blog/example.png`. Moment image entries must use `/img/moments/` paths. The Docusaurus base URL is applied at build time.
 - **Problem:** Keep the `Problem` widget, its remark plugin, the `docs/contest/_problems/<id>/` partial catalog, and `problemChunks` splitting in sync. Problem partials are rendered through the widget and do not create routes.
-- **Localization:** User-facing code strings use `translate()` with unique IDs under the existing `pages`, `components`, `blog`, or `data` prefixes. Add Chinese translations in `i18n/zh-Hans/code.json` and run `npm run i18n`. English UI messages live in source; use `i18n/en/` only for framework or content overrides that need translation.
+- **Localization:** Interface strings use `translate()` and Chinese `code.json` entries. Owner-editable profile and homepage copy keep translations in their configuration fields. The About body uses localized MDX files. Run `npm run i18n` when changing interface strings.
 - **Personal profile:** Update `src/data/profile.ts` and run `npm run sync:profile`. Commit the generated default and English `authors.yml` together with the profile. Keep identity and links limited to verified owner-provided information.
 - **Comments:** Giscus stays disabled until Hardy supplies a Discussions repository and category configuration. Never retain another repository's identifiers.
 - **Images and links:** Use local static images by default. Internal links use absolute Docusaurus routes such as `/blog` and `/docs/note`; Docusaurus applies the configured project base URL.

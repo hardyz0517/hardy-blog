@@ -88,7 +88,21 @@ npm start
 
 ## 修改个人资料
 
-在 [个人资料配置](src/data/profile.ts) 中修改显示名称、站点标题、头像路径、GitHub 主页、仓库链接和双语作者说明。头像可放入 `static/img/site/`，并把 `avatar` 改为 `/img/site/头像文件名`。运行 `npm run sync:profile` 生成中英文作者表，将 `blog/authors.yml` 和 `i18n/en/docusaurus-plugin-content-blog/authors.yml` 随配置一起提交。文章继续使用 `authors: author`。
+| 要修改的内容                                     | 位置                                                                                      |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| 昵称、站点标题                                   | [profile.ts](src/data/profile.ts) 中的 `displayName`、`siteTitle`                         |
+| 头像                                             | 图片放到 `static/img/site/`，在 `profile.ts` 的 `avatar` 填 `/img/site/文件名`            |
+| About 开头的自我介绍                             | `profile.ts` 中的 `bio`。可用 `{name}` 引用昵称                                           |
+| 首页社交按钮和源码链接                           | `profile.ts` 中的 `socialLinks`、`repositoryUrl`                                          |
+| 首页搜索摘要、页脚简介、文章作者说明             | `profile.ts` 中的 `tagline`、`footerDescription`、`author`                                |
+| 打字机、兴趣标签、信息卡片、导航卡片、头像问候语 | [home.ts](src/data/home.ts)                                                               |
+| About 的其他段落、列表、链接和图片               | [中文版 MDX](src/pages/about/_content.mdx)、[英文版 MDX](src/pages/about/_content.en.mdx) |
+
+配置字段带有中文注释。中英文共用的文案可以直接填字符串。需要翻译时，在同一个字段填写 `{ 'zh-Hans': '中文', en: 'English' }`。省略 `en` 时会显示中文。这适用于简介、作者说明和首页可翻译条目。昵称、图片路径和链接由两种语言共用。
+
+About 正文使用 Markdown 语法，可直接添加段落、二级标题、列表和图片。两个版本中的 `{props.bio}` 都读取 `profile.ts` 的简介，`props.repositoryUrl` 都读取同一条源码链接。修改简介或链接时只需改配置。About 其余正文按语言分别编辑。
+
+修改昵称、头像或作者说明后，运行 `npm run sync:profile`。将生成的 `blog/authors.yml` 和 `i18n/en/docusaurus-plugin-content-blog/authors.yml` 随配置一起提交。文章继续使用 `authors: author`。
 
 欢迎文章、README 和 `static/img/social-card.svg` 是独立内容。改名时可按需同步。仓库迁移还需更新 `docusaurus.config.ts` 中的 GitHub Pages 配置。
 

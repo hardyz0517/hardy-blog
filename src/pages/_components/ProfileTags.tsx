@@ -5,6 +5,9 @@ import styles from '../styles.module.css';
 type ProfileTag = { label: string; icon: string };
 
 function packTags(widths: number[], capacity: number, gap: number) {
+  // Keep the exhaustive layout search bounded for custom tag lists.
+  if (widths.length > 7) return widths.map((_, index) => index);
+
   let bestOrder: number[] = [];
   let bestRows = Infinity;
   let bestInversions = Infinity;
@@ -77,7 +80,7 @@ export default function ProfileTags({ tags }: { tags: ProfileTag[] }) {
     <div ref={ref} className={styles.profileTags}>
       <span ref={gapRef} className={styles.profileTagGap} aria-hidden="true" />
       {indices.map((index) => (
-        <Badge key={tags[index].icon} data-tag-index={index} icon={tags[index].icon}>
+        <Badge key={index} data-tag-index={index} icon={tags[index].icon}>
           {tags[index].label}
         </Badge>
       ))}
