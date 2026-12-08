@@ -77,7 +77,7 @@ const config: Config = {
 
   presets: [
     [
-      'classic',
+      './src/presets/profileAuthors.ts',
       {
         docs: {
           sidebarPath: './sidebars.ts',

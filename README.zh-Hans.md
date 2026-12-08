@@ -68,7 +68,7 @@ hardy-blog/
 └── sidebars.ts                     # 文档导航
 ```
 
-修改 `src/data/profile.ts` 更新个人资料，再运行 `npm run sync:profile` 生成 Docusaurus 作者表。
+修改 `src/data/profile.ts` 更新个人资料。Docusaurus 在启动预览和构建网站时自动生成当前语言的作者表。
 
 [依赖安全审计](DEPENDENCY-AUDIT.md)记录了已修复项、剩余风险和升级条件。
 

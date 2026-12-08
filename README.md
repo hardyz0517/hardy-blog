@@ -68,7 +68,7 @@ hardy-blog/
 └── sidebars.ts                     # Docs navigation
 ```
 
-Edit `src/data/profile.ts` to update the site identity, then run `npm run sync:profile` to regenerate the Docusaurus author tables.
+Edit `src/data/profile.ts` to update the site identity. Docusaurus generates the localized author tables when starting a preview or building the site.
 
 See the [dependency audit](DEPENDENCY-AUDIT.md) for applied fixes and remaining compatibility constraints.
 

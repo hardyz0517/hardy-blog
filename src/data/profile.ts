@@ -53,7 +53,7 @@ export const siteProfile: SiteProfile = {
   ],
   // 站点源码仓库，用于 About、页脚和文章编辑链接。
   repositoryUrl: 'https://github.com/hardyz0517/hardy-blog',
-  // 博客作者表的附加资料。编辑后运行 `npm run sync:profile`。
+  // 文章作者的附加资料。启动预览和构建网站时会自动读取。
   author: {
     // 作者卡片上的身份说明。
     title: { 'zh-Hans': '博客作者', en: 'Blog Author' },

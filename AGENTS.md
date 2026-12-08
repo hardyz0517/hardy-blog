@@ -27,7 +27,6 @@ npm run start:en             # Start the English site
 npm run new:post             # Create a blog post interactively
 npm run new:note             # Create a knowledge note interactively
 npm run new:moment           # Create a dated Moment interactively
-npm run sync:profile         # Generate the localized author files from the profile
 npm run build                # Build both locales and generate Pagefind indexes
 npm run serve                # Serve a production build locally
 npm run clear                # Clear the Docusaurus cache
@@ -49,12 +48,12 @@ There is no general test runner. `npm run check:ci` is the local and CI quality 
 
 | Path                             | Purpose                                                                                      |
 | -------------------------------- | -------------------------------------------------------------------------------------------- |
-| `blog/`                          | Docusaurus posts, `authors.yml`, and the controlled tags in `tags.yml`                       |
+| `blog/`                          | Docusaurus posts and the controlled tags in `tags.yml`                                       |
 | `docs/contest/`                  | Contest records, problem organization, and the reusable `Problem` example                    |
 | `docs/note/`                     | Algorithm notes                                                                              |
 | `docs/project/`                  | Personal project documentation                                                               |
 | `moments/`                       | One Markdown file per update; `_template.md` is excluded                                     |
-| `scripts/`                       | Interactive content creation and Docusaurus author-file generation                           |
+| `scripts/`                       | Interactive content creation                                                                 |
 | `src/data/profile.ts`            | Shared identity, bio, social links, site copy, and author metadata                           |
 | `src/data/home.ts`               | Homepage typing topics, interest tags, information rows, and navigation cards                |
 | `src/data/giscus.ts`             | Disabled-by-default Giscus configuration                                                     |
@@ -82,7 +81,7 @@ There is no general test runner. `npm run check:ci` is the local and CI quality 
 - **Images:** Store images under `static/img/`. Blog and Docs Markdown use paths such as `/img/blog/example.png`. Moment image entries must use `/img/moments/` paths. The Docusaurus base URL is applied at build time.
 - **Problem:** Keep the `Problem` widget, its remark plugin, the `docs/contest/_problems/<id>/` partial catalog, and `problemChunks` splitting in sync. Problem partials are rendered through the widget and do not create routes.
 - **Localization:** Interface strings use `translate()` and Chinese `code.json` entries. Owner-editable profile and homepage copy keep translations in their configuration fields. The About body uses localized MDX files. Run `npm run i18n` when changing interface strings.
-- **Personal profile:** Update `src/data/profile.ts` and run `npm run sync:profile`. Commit the generated default and English `authors.yml` together with the profile. Keep identity and links limited to verified owner-provided information.
+- **Personal profile:** Update `src/data/profile.ts`. `src/presets/profileAuthors.ts` generates the localized author table in `.docusaurus/` before Blog initializes. Posts still use `authors: author`.
 - **Comments:** Giscus stays disabled until Hardy supplies a Discussions repository and category configuration. Never retain another repository's identifiers.
 - **Images and links:** Use local static images by default. Internal links use absolute Docusaurus routes such as `/blog` and `/docs/note`; Docusaurus applies the configured project base URL.
 

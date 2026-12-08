@@ -12,7 +12,6 @@
     "new:post": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/new-content.mjs post",
     "new:note": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/new-content.mjs note",
     "new:moment": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/new-content.mjs moment",
-    "sync:profile": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-profile.mjs",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -27,7 +26,7 @@
     "lint": "eslint src",
     "typecheck": "tsc",
     "check": "npm run i18n && npm run format:check && npm run lint && npm run typecheck",
-    "check:ci": "npm run check && npm run sync:profile -- --check && node .github/scripts/check-clean.mjs"
+    "check:ci": "npm run check && node .github/scripts/check-clean.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

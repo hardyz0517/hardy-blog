@@ -102,7 +102,7 @@ npm start
 
 About 正文使用 Markdown 语法，可直接添加段落、二级标题、列表和图片。两个版本中的 `{props.bio}` 都读取 `profile.ts` 的简介，`props.repositoryUrl` 都读取同一条源码链接。修改简介或链接时只需改配置。About 其余正文按语言分别编辑。
 
-修改昵称、头像或作者说明后，运行 `npm run sync:profile`。将生成的 `blog/authors.yml` 和 `i18n/en/docusaurus-plugin-content-blog/authors.yml` 随配置一起提交。文章继续使用 `authors: author`。
+修改昵称、头像或作者说明时，只需提交 `profile.ts` 及新增的头像图片。启动本地预览和生产构建时，Docusaurus 会根据 `profile.ts` 为当前语言生成作者表。文章继续使用 `authors: author`。预览正在运行时，修改资料后重启预览即可查看更新后的文章作者卡片。
 
 欢迎文章、README 和 `static/img/social-card.svg` 是独立内容。改名时可按需同步。仓库迁移还需更新 `docusaurus.config.ts` 中的 GitHub Pages 配置。
 
