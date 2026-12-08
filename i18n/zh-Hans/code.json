@@ -862,5 +862,8 @@
   "theme.tags.tagsPageTitle": {
     "message": "标签",
     "description": "The title of the tag list page"
+  },
+  "components.footer.copyright": {
+    "message": "版权所有 © {year} {author}。使用 {tool} 构建。"
   }
 }

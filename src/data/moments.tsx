@@ -14,6 +14,7 @@ export interface MomentLink {
 }
 
 export interface MomentItem {
+  id: string;
   date: string;
   calendarDate: boolean;
   title?: string;
@@ -45,7 +46,7 @@ declare const require: {
 
 const momentFiles = require.context('@site/moments', false, /\.md$/);
 const calendarDatePattern = /^\d{4}-\d{2}-\d{2}$/;
-const momentFilePattern = /^\.\/\d{4}-\d{2}-\d{2}\.md$/;
+const momentFilePattern = /^\.\/\d{4}-\d{2}-\d{2}(?:-\d+)?\.md$/;
 
 function normalizeMomentDate(value: string | Date | undefined): {
   date: string;
@@ -78,7 +79,9 @@ function normalizeImages(images: MomentModule['frontMatter']['images'] = []): Mo
 function compareMomentDates(a: MomentItem, b: MomentItem): number {
   const aDate = a.calendarDate ? `${a.date}T00:00:00+08:00` : a.date;
   const bDate = b.calendarDate ? `${b.date}T00:00:00+08:00` : b.date;
-  return compareInstantsDescending(aDate, bDate);
+  return (
+    compareInstantsDescending(aDate, bDate) || b.id.localeCompare(a.id, 'en', { numeric: true })
+  );
 }
 
 export function getMomentList(): MomentItem[] {
@@ -90,6 +93,7 @@ export function getMomentList(): MomentItem[] {
       const { date, calendarDate } = normalizeMomentDate(frontMatter.date);
 
       return {
+        id: key.slice(2, -3),
         date,
         calendarDate,
         title: frontMatter.title,

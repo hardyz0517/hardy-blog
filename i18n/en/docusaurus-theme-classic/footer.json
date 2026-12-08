@@ -38,9 +38,5 @@
   "link.item.label.隐私说明": {
     "message": "Privacy Notice",
     "description": "The label of footer link with label=隐私说明 linking to /privacy"
-  },
-  "copyright": {
-    "message": "Copyright © 2026 <a href=\"https://github.com/hardyz0517/hardy-blog\">Hardy</a>. Built with&nbsp;<a href=\"https://docusaurus.io/\" target=\"_blank\">Docusaurus</a>.",
-    "description": "The footer copyright"
   }
 }

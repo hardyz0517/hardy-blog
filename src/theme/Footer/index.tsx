@@ -3,16 +3,16 @@ import clsx from 'clsx';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Link from '@docusaurus/Link';
-import { translate } from '@docusaurus/Translate';
+import Translate, { translate } from '@docusaurus/Translate';
 import {
   isMultiColumnFooterLinks,
   ThemeClassNames,
   useThemeConfig,
 } from '@docusaurus/theme-common';
-import FooterCopyright from '@theme/Footer/Copyright';
 import FooterLinkItem from '@theme/Footer/LinkItem';
 import Hint from '@lailai0916/ui/Hint';
 import Icon from '@lailai0916/ui/Icon';
+import { siteProfile } from '@site/src/data/profile';
 import styles from './styles.module.css';
 
 const FOOTER_DESCRIPTION = translate({
@@ -110,7 +110,7 @@ export default function Footer(): ReactNode {
                 <li className={styles.feedItem}>
                   <Hint label={REPOSITORY_LABEL}>
                     <Link
-                      href="https://github.com/hardyz0517/hardy-blog"
+                      href={siteProfile.repositoryUrl}
                       aria-label={REPOSITORY_LABEL}
                       data-lk-icon-button="xs"
                     >
@@ -166,11 +166,20 @@ export default function Footer(): ReactNode {
         </div>
 
         <div className={styles.bottom}>
-          {footer.copyright && (
-            <div className={styles.copyright}>
-              <FooterCopyright copyright={footer.copyright} />
+          <div className={styles.copyright}>
+            <div className="footer__copyright">
+              <Translate
+                id="components.footer.copyright"
+                values={{
+                  year: String(siteConfig.customFields?.buildTime).slice(0, 4),
+                  author: <Link href={siteProfile.repositoryUrl}>{siteProfile.displayName}</Link>,
+                  tool: <Link href="https://docusaurus.io/">Docusaurus</Link>,
+                }}
+              >
+                {'Copyright © {year} {author}. Built with {tool}.'}
+              </Translate>
             </div>
-          )}
+          </div>
 
           <p className={styles.license}>
             {LICENSE_NOTICE}{' '}

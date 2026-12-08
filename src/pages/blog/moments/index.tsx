@@ -239,7 +239,7 @@ export default function Moments() {
         </header>
 
         <section className={styles.feed} aria-label={TITLE} data-analytics-surface="moments">
-          {visibleMoments.map((moment, i) => {
+          {visibleMoments.map((moment) => {
             const metaItems: MetaBarItem[] = [];
             if (moment.location) {
               metaItems.push({
@@ -247,13 +247,9 @@ export default function Moments() {
                 label: moment.location,
               });
             }
-            const timeId = `moment-time-${i}`;
+            const timeId = `moment-time-${moment.id}`;
             return (
-              <article
-                key={`${moment.date}-${i}`}
-                className={styles.moment}
-                aria-labelledby={timeId}
-              >
+              <article key={moment.id} className={styles.moment} aria-labelledby={timeId}>
                 <img src={avatarUrl} alt="" width={40} height={40} className={styles.avatar} />
                 <div className={styles.momentBody}>
                   <header className={styles.momentHeader}>

@@ -13,8 +13,8 @@ import { siteProfile } from './src/data/profile';
 const defaultLocale = 'zh-Hans';
 const siteUrl = 'https://hardyz0517.github.io';
 const baseUrl = '/hardy-blog/';
-const siteTitle = "Hardy's Blog";
-const storageNamespace = simpleHash(`${siteUrl}/hardy-blog/`, 3);
+const siteTitle = siteProfile.siteTitle;
+const storageNamespace = simpleHash(`${siteUrl}${baseUrl}`, 3);
 
 function safeGit(cmd: string, fallback = ''): string {
   try {
@@ -70,8 +70,8 @@ const config: Config = {
     defaultLocale,
     locales: [defaultLocale, 'en'],
     localeConfigs: {
-      'zh-Hans': { baseUrl: '/hardy-blog/' },
-      en: { baseUrl: '/hardy-blog/en/' },
+      'zh-Hans': { baseUrl },
+      en: { baseUrl: `${baseUrl}en/` },
     },
   },
 
@@ -84,7 +84,7 @@ const config: Config = {
 
           // showLastUpdateAuthor: true,
           showLastUpdateTime: true,
-          editUrl: 'https://github.com/hardyz0517/hardy-blog/edit/main/',
+          editUrl: `${siteProfile.repositoryUrl}/edit/main/`,
 
           remarkPlugins: [
             remarkMath,
@@ -116,7 +116,7 @@ const config: Config = {
 
           // showLastUpdateAuthor: true,
           showLastUpdateTime: true,
-          editUrl: 'https://github.com/hardyz0517/hardy-blog/edit/main/',
+          editUrl: `${siteProfile.repositoryUrl}/edit/main/`,
 
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -193,7 +193,6 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} <a href="${siteProfile.repositoryUrl}">${siteProfile.displayName}</a>. Built with&nbsp;<a href="https://docusaurus.io/" target="_blank">Docusaurus</a>.`,
     },
     prism: {
       theme: prismThemes.vsLight,
