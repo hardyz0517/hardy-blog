@@ -11,8 +11,8 @@ import { toShanghaiDateTimeString } from './src/utils/dateTime';
 import { siteProfile } from './src/data/profile';
 
 const defaultLocale = 'zh-Hans';
-const siteUrl = 'https://hardyz0517.github.io';
-const baseUrl = '/hardy-blog/';
+const siteUrl = 'https://hardyzheng.com';
+const baseUrl = '/';
 const siteTitle = siteProfile.siteTitle;
 const storageNamespace = simpleHash(`${siteUrl}${baseUrl}`, 3);
 

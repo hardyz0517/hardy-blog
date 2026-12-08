@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://hardyz0517.github.io/hardy-blog/sitemap.xml
+Sitemap: https://hardyzheng.com/sitemap.xml
+Sitemap: https://hardyzheng.com/en/sitemap.xml

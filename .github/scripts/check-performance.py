@@ -40,7 +40,7 @@ def route_path(key):
 
 def measure(args):
     build = Path(args.build_dir).resolve()
-    prefix = "/hardy-blog/" if args.locale == "zh-Hans" else "/hardy-blog/en/"
+    prefix = "/" if args.locale == "zh-Hans" else "/en/"
     locale_build = build
     generated = Path(args.generated_dir)
     manifest = json.loads((generated / "client-manifest.json").read_text(encoding="utf-8"))

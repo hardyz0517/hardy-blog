@@ -13,7 +13,7 @@
 
 ## Website Introduction
 
-Hardy's Blog is a Simplified-Chinese-first personal site for OI solutions, algorithm notes, project documentation, travel, and everyday writing. The published site is [Hardy's Blog on GitHub Pages](https://hardyz0517.github.io/hardy-blog/).
+Hardy's Blog is a Simplified-Chinese-first personal site for OI solutions, algorithm notes, project documentation, travel, and everyday writing. The published site is [hardyzheng.com](https://hardyzheng.com/).
 
 This project continues [lailai0916's Docusaurus site](https://github.com/lailai0916/lailai0916.github.io), with its MIT license and source history preserved.
 

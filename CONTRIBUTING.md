@@ -67,7 +67,7 @@ images:
 ![图片说明](/img/blog/2026-12-07-diagram.png)
 ```
 
-动态图片使用 Front Matter 中的 `images` 字段。源码统一写 `/img/`，构建后会使用 `/hardy-blog/img/` 或 `/hardy-blog/en/img/`。笔记配图也可放在 `static/img/blog/`。
+动态图片使用 Front Matter 中的 `images` 字段。源码统一写 `/img/`，Docusaurus 会为英文动态生成 `/en/img/` 路径。文章和笔记的图片由构建流程打包。笔记配图也可放在 `static/img/blog/`。
 
 ## 本地预览
 
@@ -84,7 +84,7 @@ npm start
 
 在 GitHub Desktop 中打开仓库并切换到 `main`。写好文件后，在 Changes 中检查修改，填写提交说明并点击 Commit to main，再点击 Push origin。仓库的 `Deploy to GitHub Pages` 工作流会构建两种语言、生成搜索索引、检查产物并发布。可以在 GitHub 的 Actions 页面查看结果，也可以在那里手动触发。
 
-网站地址为 [Hardy's Blog](https://hardyz0517.github.io/hardy-blog/)，英文入口位于 `/en/`。
+网站地址为 [hardyzheng.com](https://hardyzheng.com/)，英文入口位于 `/en/`。
 
 ## 修改个人资料
 
@@ -96,10 +96,10 @@ npm start
 
 ## 绑定自定义域名
 
-1. 在 GitHub 账户的 **Settings → Pages** 验证你拥有的域名。在仓库的 **Settings → Pages → Custom domain** 填写要绑定的域名，保留 **GitHub Actions** 作为发布来源。
-2. 按 GitHub 的说明添加 DNS 记录。子域名通常添加 `CNAME` 指向 `hardyz0517.github.io`，根域名使用 GitHub Pages 指定的记录。等待 DNS 检查成功后启用 **Enforce HTTPS**。Actions 部署无需在仓库中添加 `CNAME` 文件。[GitHub Pages 域名指南](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
-3. 若域名直接提供本站，将 `docusaurus.config.ts` 的 `siteUrl` 改为新域名的 HTTPS 地址，`baseUrl` 改为 `/`。同步 `static/robots.txt` 的 sitemap URL、`.github/scripts/validate-build.py` 的 `SITE_HOST` 与 `SITE_BASE`（根路径使用空字符串），以及 `.github/scripts/check-performance.py` 的双语路径。更新隐私说明、README 和社交卡片中的旧网址。
-4. 构建并检查首页、`/en/`、图片、Pagefind、sitemap、订阅源和 canonical 地址，再推送 `main`。若域名继承自账号网站且依然使用项目子路径，保留实际的 `/hardy-blog/` 前缀。
+1. 在 GitHub 账户的 **Settings → Pages** 添加 `hardyzheng.com`。按提示为 `_github-pages-challenge-hardyz0517` 添加 TXT 记录，使用 GitHub 生成的值。完成验证后保留 TXT 记录。
+2. 在仓库的 **Settings → Pages → Custom domain** 保存 `hardyzheng.com`，发布来源使用 **GitHub Actions**。在 DNS 服务商处为根域名 `@` 添加四条 A 记录 `185.199.108.153`、`185.199.109.153`、`185.199.110.153` 和 `185.199.111.153`。将 `www` 的 CNAME 指向 `hardyz0517.github.io`。DNS 检查成功且证书可用后启用 **Enforce HTTPS**。[GitHub Pages 域名指南](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+3. 更换域名时，同步 `docusaurus.config.ts`、`static/robots.txt`、`.github/scripts/validate-build.py`、隐私说明、README 和社交卡片。如果同时更换部署子路径，也要同步 `.github/scripts/check-performance.py` 的双语路径。
+4. 构建并检查首页、`/en/`、图片、Pagefind、sitemap、订阅源和 canonical 地址，再推送 `main`。发布后检查旧网址跳转和 HTTPS。
 
 ## 选择性更新上游
 

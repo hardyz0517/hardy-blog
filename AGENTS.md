@@ -12,7 +12,7 @@ Repository rules below own Docusaurus behavior, content structure, localization,
 
 Hardy's Blog is a static personal website for OI solutions, algorithm writing, knowledge notes, projects, travel, and everyday posts. It uses Docusaurus 3, React 18, TypeScript, and npm. The repository is `hardyz0517/hardy-blog`; Node.js 24 is used for builds.
 
-Simplified Chinese is the default locale at `/hardy-blog/`. English is available at `/hardy-blog/en/`. GitHub Pages serves the project at [hardyz0517.github.io/hardy-blog](https://hardyz0517.github.io/hardy-blog/). The site has no application server or database.
+Simplified Chinese is the default locale at `/`. English is available at `/en/`. GitHub Pages serves the project at [hardyzheng.com](https://hardyzheng.com/). The site has no application server or database.
 
 Production builds generate RSS, Atom, and JSON Feed files through Docusaurus. The Pagefind plugin indexes each locale's built static HTML in its `postBuild` lifecycle. The GitHub Actions workflow builds each locale in an isolated job, checks performance budgets, combines the artifacts, validates the final site, and deploys it with the official GitHub Pages Actions.
 
@@ -99,12 +99,12 @@ Read the rules whose glob matches a file before editing it. Do not duplicate the
 
 ## Architecture Notes
 
-- `docusaurus.config.ts` owns the GitHub Pages URL, `/hardy-blog/` base URL, locale paths, feed generation, math, Mermaid, and the shared Markdown pipeline. Keep the `safeGit` fallback so builds still work outside a Git checkout.
+- `docusaurus.config.ts` owns the custom domain, `/` base URL, locale paths, feed generation, math, Mermaid, and the shared Markdown pipeline. Keep the `safeGit` fallback so builds still work outside a Git checkout.
 - `src/plugins/blogCatalog` exports locale-specific Blog metadata. `src/plugins/problemChunks` keeps the contest catalog out of routes that do not render `Problem`.
 - `src/components/LaikitProvider` adapts the published `@lailai0916/ui` design system to Docusaurus routing, translations, and headings. Reuse its primitives and retain source attribution.
 - The swizzled Blog and Docs chrome share post metadata, tables of contents, pagination, and image zoom. Use Docusaurus swizzling commands when adding a new theme override.
 - Theme and accent preferences use browser storage only. There is no Umami, uptime monitor, Friends feed collector, server API, or cloud image host.
-- The RSS, Atom, JSON Feed, sitemap, robots file, static assets, and canonical URLs must include the GitHub Pages project path.
+- RSS, Atom, JSON Feed, sitemap and canonical URLs use the custom HTTPS origin and their locale paths. `static/robots.txt` lists both sitemaps. Keep the expected domain and paths in build validation in sync with the site configuration.
 - The public Git history includes the original project history. Preserve legal notices and attribution; do not rewrite history to remove earlier content.
 
 ## Repository Conventions

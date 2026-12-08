@@ -5,8 +5,8 @@ import json
 import xml.etree.ElementTree as ET
 
 
-SITE_HOST = "hardyz0517.github.io"
-SITE_BASE = "/hardy-blog"
+SITE_HOST = "hardyzheng.com"
+EN_PREFIX = "/en"
 HEADING_LINK_CLASSES = {
     "hash-link",
     "table-of-contents__link",
@@ -81,6 +81,17 @@ def route_from_path(path, prefix):
     return unquote(path[len(prefix) :]).strip("/")
 
 
+def locale_prefix(path):
+    return EN_PREFIX if path == EN_PREFIX or path.startswith(f"{EN_PREFIX}/") else ""
+
+
+def published_route(value, prefix):
+    url = urlsplit(value)
+    assert url.scheme == "https" and url.netloc == SITE_HOST, f"Unexpected public URL: {value}"
+    assert locale_prefix(url.path) == prefix, f"Unexpected locale in public URL: {value}"
+    return route_from_path(url.path, prefix)
+
+
 def existing_target(root, route):
     route = unquote(route).strip("/")
     target = root / route
@@ -101,7 +112,7 @@ def archive_years(file, prefix):
     return years
 
 
-def validate_internal_links(file, root, site_root, prefix, route, page):
+def validate_internal_links(file, root, site_root, route, page):
     for href in page.links:
         url = urlsplit(href)
         if url.scheme not in {"", "http", "https"} or url.netloc not in {"", SITE_HOST}:
@@ -109,14 +120,9 @@ def validate_internal_links(file, root, site_root, prefix, route, page):
         target_root = root
         target_route = route
         if url.path:
-            if url.path.startswith(prefix + "/") or url.path in {prefix, prefix + "/"}:
-                target_route = route_from_path(url.path, prefix)
-            else:
-                alternate_prefix = SITE_BASE if prefix != SITE_BASE else f"{SITE_BASE}/en"
-                if not (url.path.startswith(alternate_prefix + "/") or url.path == alternate_prefix):
-                    raise AssertionError(f"Internal link is outside the site base path in {file}: {href}")
-                target_root = site_root if alternate_prefix == SITE_BASE else site_root / "en"
-                target_route = route_from_path(url.path, alternate_prefix)
+            prefix = locale_prefix(url.path)
+            target_root = site_root / prefix.lstrip("/")
+            target_route = route_from_path(url.path, prefix)
         target = existing_target(target_root, target_route)
         assert target, f"Missing internal link in {file}: {href}"
         if url.fragment and target.suffix == ".html":
@@ -131,18 +137,40 @@ def validate_assets(file, root, prefix, page):
         url = urlsplit(asset)
         if url.scheme or url.netloc:
             continue
-        assert url.path.startswith(prefix + "/"), f"Asset is outside the site base path in {file}: {asset}"
+        assert url.path.startswith(prefix + "/") and locale_prefix(url.path) == prefix, (
+            f"Asset is outside the locale path in {file}: {asset}"
+        )
         target = root / unquote(url.path[len(prefix) + 1 :])
         assert target.is_file(), f"Missing local asset in {file}: {asset}"
+
+
+def validate_feeds(root, prefix):
+    blog = root / "blog"
+    rss = ET.parse(blog / "rss.xml")
+    atom = ET.parse(blog / "atom.xml")
+    feed = json.loads((blog / "feed.json").read_text(encoding="utf-8"))
+    for homepage, posts in (
+        (rss.findtext("channel/link"), [item.text for item in rss.findall("channel/item/link")]),
+        (atom.findtext("{*}id"), [item.get("href") for item in atom.findall("{*}entry/{*}link")]),
+        (feed["home_page_url"], [item["url"] for item in feed["items"]]),
+    ):
+        assert published_route(homepage, prefix) == "blog", f"Invalid feed homepage: {homepage}"
+        assert posts, f"Empty feed in {blog}"
+        for url in posts:
+            route = published_route(url, prefix)
+            assert route.startswith("blog/") and existing_target(root, route), (
+                f"Missing feed article: {url}"
+            )
 
 
 def main():
     build = Path("build")
     assert (build / ".nojekyll").is_file(), "Missing .nojekyll"
-    locales = [
-        ("zh-Hans", build, SITE_BASE),
-        ("en", build / "en", f"{SITE_BASE}/en"),
-    ]
+    locales = [("zh-Hans", build, ""), ("en", build / "en", EN_PREFIX)]
+    robots = (build / "robots.txt").read_text(encoding="utf-8").splitlines()
+    assert {line for line in robots if line.startswith("Sitemap:")} == {
+        f"Sitemap: https://{SITE_HOST}{prefix}/sitemap.xml" for _, _, prefix in locales
+    }, "robots.txt must list the two published sitemaps"
 
     archive_year_sets = []
     for locale, root, prefix in locales:
@@ -151,18 +179,14 @@ def main():
         assert locations, f"Empty {locale} sitemap"
         sitemap_routes = set()
         for location in locations:
-            url = urlsplit(location.text)
-            assert url.scheme == "https" and url.netloc == SITE_HOST, (
-                f"Unexpected sitemap URL: {location.text}"
-            )
-            route = route_from_path(url.path, prefix)
+            route = published_route(location.text, prefix)
             sitemap_routes.add(route)
             file = page_file(root, route)
             assert file.is_file(), f"Missing sitemap page: {file}"
             page = PageLinks()
             page.feed(file.read_text(encoding="utf-8"))
             assert not page.heading_errors, f"Corrupted heading in {file}: {page.heading_errors}"
-            validate_internal_links(file, root, build, prefix, route, page)
+            validate_internal_links(file, root, build, route, page)
             validate_assets(file, root, prefix, page)
             for href in page.heading_links:
                 fragment = unquote(urlsplit(href).fragment)
@@ -199,18 +223,16 @@ def main():
         assert not_found.is_file(), f"Missing {locale} 404 page"
         not_found_page = PageLinks()
         not_found_page.feed(not_found.read_text(encoding="utf-8"))
-        validate_internal_links(not_found, root, build, prefix, "404", not_found_page)
+        validate_internal_links(not_found, root, build, "404", not_found_page)
 
-        for feed in ["rss.xml", "atom.xml", "feed.json"]:
-            feed_file = root / "blog" / feed
-            assert feed_file.is_file(), f"Missing {locale} feed: {feed_file}"
-        feed_data = json.loads((root / "blog/feed.json").read_text(encoding="utf-8"))
-        assert feed_data.get("items"), f"Empty {locale} JSON Feed"
+        validate_feeds(root, prefix)
 
-        pagefind = root / "pagefind/pagefind.js"
-        assert pagefind.is_file(), f"Missing {locale} Pagefind index"
-        robots = build / "robots.txt"
-        assert robots.is_file(), "Missing robots.txt"
+        pagefind = root / "pagefind"
+        assert (pagefind / "pagefind.js").is_file(), f"Missing {locale} Pagefind module"
+        index = json.loads((pagefind / "pagefind-entry.json").read_text(encoding="utf-8"))
+        assert index["languages"][locale.lower()]["page_count"] > 0, (
+            f"Empty {locale} Pagefind index"
+        )
 
         years = archive_years(page_file(root, "blog/archive"), prefix)
         assert years, f"Empty {locale} blog archive years"

@@ -13,7 +13,7 @@
 
 ## 网站简介
 
-Hardy's Blog 是一个以简体中文为默认语言的个人网站，用于发布 OI 题解、算法笔记、项目文档、旅行记录和日常随笔。网站地址为 [Hardy's Blog on GitHub Pages](https://hardyz0517.github.io/hardy-blog/)。
+Hardy's Blog 是一个以简体中文为默认语言的个人网站，用于发布 OI 题解、算法笔记、项目文档、旅行记录和日常随笔。网站地址为 [hardyzheng.com](https://hardyzheng.com/)。
 
 本站基于 [lailai0916 的 Docusaurus 网站](https://github.com/lailai0916/lailai0916.github.io) 继续开发，保留了其 MIT 许可协议和源代码历史。
 
