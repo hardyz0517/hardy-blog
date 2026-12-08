@@ -3,7 +3,7 @@ import type { Module } from 'webpack';
 
 // Context module identifiers use a pipe after the catalog directory.
 const problemModules =
-  /[\\/](?:src[\\/]components[\\/]Problem|docs[\\/]contest[\\/]_problems|blog[\\/]solution)(?:[\\/]|\|)/;
+  /[\\/](?:src[\\/]components[\\/]Problem|docs[\\/]contest[\\/]_problems|blog[\\/]solutions)(?:[\\/]|\|)/;
 
 export default function problemChunksPlugin(): Plugin {
   return {

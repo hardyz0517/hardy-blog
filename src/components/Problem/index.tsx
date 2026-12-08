@@ -125,7 +125,7 @@ export default function Problem({ id }: { id: string }) {
     ];
 
     try {
-      const sol = require(`@site/blog/solution/${id}.mdx`) as {
+      const sol = require(`@site/blog/solutions/${id}.mdx`) as {
         default: ComponentType;
       };
       list.push({
