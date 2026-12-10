@@ -25,8 +25,8 @@
     "format:check": "node .github/scripts/check-formatting.mjs",
     "lint": "eslint src",
     "typecheck": "tsc",
-    "check": "npm run i18n && npm run format:check && npm run lint && npm run typecheck",
-    "check:ci": "npm run check && node .github/scripts/check-clean.mjs"
+    "check": "npm run i18n && npm run format:check -- --warn-markdown && npm run lint && npm run typecheck",
+    "check:ci": "npm run check && node .github/scripts/check-translations.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

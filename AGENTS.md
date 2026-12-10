@@ -31,16 +31,16 @@ npm run build                # Build both locales and generate Pagefind indexes
 npm run serve                # Serve a production build locally
 npm run clear                # Clear the Docusaurus cache
 npm run i18n                 # Regenerate Simplified Chinese translation files
-npm run format:check         # Check formatting without changing files
+npm run format:check         # Check formatting strictly without changing files
 npm run format               # Format supported files across the repository
 npm run lint                 # Run ESLint over src/
 npm run typecheck            # Run TypeScript without emitting files
 npm run check                # Regenerate i18n, check formatting, lint, and typecheck
-npm run check:ci             # Run check and reject generated or formatting changes
+npm run check:ci             # Run check and verify that Chinese translations match HEAD
 node .github/scripts/check-problem-imports.mjs  # Verify automatic Problem imports
 ```
 
-`npm run format` writes formatting changes throughout the repository. Prefer `npm run format:check` for validation.
+`npm run format` writes formatting changes throughout the repository. Use `npm run format:check` for strict formatting validation. During `npm run check` and deployment, Markdown and MDX formatting differences produce warnings. The deployment checks files changed across the full push. It checks the latest commit on manual runs or when the previous push SHA is unavailable.
 
 There is no general test runner. `npm run check:ci` is the local and CI quality gate. Locale builds in CI use `npm run build -- --locale <locale> --out-dir build`; Simplified Chinese writes to `build/` and English to `build/en/`. Run locale builds sequentially in one local workspace.
 

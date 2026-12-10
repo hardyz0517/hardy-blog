@@ -84,6 +84,8 @@ npm start
 
 在 GitHub Desktop 中打开仓库并切换到 `main`。写好文件后，在 Changes 中检查修改，填写提交说明并点击 Commit to main，再点击 Push origin。仓库的 `Deploy to GitHub Pages` 工作流会构建两种语言、生成搜索索引、检查产物并发布。可以在 GitHub 的 Actions 页面查看结果，也可以在那里手动触发。
 
+发布时，Markdown 和 MDX 的 Prettier 格式差异仅产生警告。若要在本地严格检查排版，可运行 `npm run format:check`。
+
 网站地址为 [hardyzheng.com](https://hardyzheng.com/)，英文入口位于 `/en/`。
 
 ## 修改个人资料

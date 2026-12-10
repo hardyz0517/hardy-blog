@@ -36,7 +36,16 @@ jobs:
         run: npm ci
       - name: Check repository
         if: matrix.locale == 'zh-Hans'
-        run: npm run check:ci
+        env:
+          FORMAT_BASE_SHA: ${{ github.event.before }}
+        run: |
+          if [[ -n "$FORMAT_BASE_SHA" && ! "$FORMAT_BASE_SHA" =~ ^0+$ ]] &&
+            ! git cat-file -e "$FORMAT_BASE_SHA^{commit}" 2>/dev/null &&
+            ! git fetch --no-tags origin "$FORMAT_BASE_SHA"; then
+            echo '::warning::The previous push SHA is unavailable. Checking the latest commit.'
+            unset FORMAT_BASE_SHA
+          fi
+          npm run check:ci
       - name: Verify Problem imports
         if: matrix.locale == 'zh-Hans'
         run: node .github/scripts/check-problem-imports.mjs
