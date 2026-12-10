@@ -7,9 +7,6 @@ solution:
 algorithm:
   label: 算法
 
-travel:
-  label: 旅行
-
 life:
   label: 生活
 
