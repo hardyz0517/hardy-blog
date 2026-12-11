@@ -1,3 +1,22 @@
+.listHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lk-space-2) var(--lk-space-4);
+}
+
+.listHeader h1 {
+  margin: 0;
+}
+
+.listHeader a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lk-space-2);
+  font-size: var(--lk-font-size-meta);
+}
+
 .postCard {
   display: block;
 }

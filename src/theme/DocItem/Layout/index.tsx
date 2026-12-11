@@ -11,6 +11,7 @@ import ContentVisibility from '@theme/ContentVisibility';
 import type { Props } from '@theme/DocItem/Layout';
 import Actions from '@site/src/components/Article/Actions';
 import TableOfContents from '@site/src/components/Article/TableOfContents';
+import articleStyles from '@site/src/components/Article/styles.module.css';
 import DocTopRow from '@site/src/theme/DocShared';
 import sharedStyles from '@site/src/theme/DocShared/styles.module.css';
 import styles from './styles.module.css';
@@ -32,7 +33,7 @@ function useDocTOC() {
   const canRender = !hidden && filteredToc.length > 0;
   const mobile =
     canRender && (windowSize === 'mobile' || windowSize === 'ssr') ? (
-      <div className={styles.docTocMobile}>
+      <div className={articleStyles.tocMobile}>
         <TableOfContents toc={filteredToc} withCard={false} collapsible />
       </div>
     ) : undefined;
@@ -68,7 +69,7 @@ export default function DocItemLayout({ children }: Props): ReactNode {
         </div>
       </div>
       {docTOC.desktop && (
-        <div className={clsx('col col--3', styles.docTocDesktop)}>{docTOC.desktop}</div>
+        <div className={clsx('col col--3', articleStyles.tocDesktop)}>{docTOC.desktop}</div>
       )}
     </div>
   );

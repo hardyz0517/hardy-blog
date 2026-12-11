@@ -1,3 +1,68 @@
+.topRow {
+  --article-top-row-min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: var(--article-top-row-min-height);
+  margin-bottom: var(--article-top-row-margin-bottom, 1rem);
+  padding-bottom: 0.5rem;
+  border-bottom: var(--lk-divider-width) solid var(--lk-divider-color);
+}
+
+.topRow > nav {
+  display: flex;
+  align-items: center;
+  /* Keep the single-row height when the action buttons wrap below the path. */
+  min-height: max(28px, calc(var(--article-top-row-min-height) - 0.5rem - 1px));
+  margin-left: 0;
+}
+
+.topRow > :not(nav) {
+  flex: none;
+  margin-left: auto;
+}
+
+.tocMobile > nav {
+  margin-top: 0;
+}
+
+.tocMobile details {
+  border-top: 0;
+}
+
+@media (max-width: 600px) {
+  .topRow {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    margin-bottom: var(--article-top-row-margin-bottom, 0.75rem);
+  }
+}
+
+@media (max-width: 996px) {
+  .topRow:has(~ .tocMobile) {
+    --article-top-row-margin-bottom: 0;
+  }
+
+  .tocDesktop {
+    display: none;
+  }
+}
+
+@media (min-width: 997px) {
+  .tocMobile {
+    display: none;
+  }
+}
+
+@media print {
+  .topRow,
+  .tocMobile,
+  .tocDesktop {
+    display: none;
+  }
+}
+
 .metaItem {
   display: inline-flex;
   align-items: center;

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import DocBreadcrumbs from '@theme/DocBreadcrumbs';
-import styles from './styles.module.css';
+import styles from '@site/src/components/Article/styles.module.css';
 
 export default function DocTopRow({ children }: { children?: ReactNode }): ReactNode {
   return (

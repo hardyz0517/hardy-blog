@@ -156,15 +156,12 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
-        { label: '博客', to: '/blog', position: 'left' },
+        { label: '笔记', to: '/docs/note', activeBasePath: '/docs/', position: 'left' },
         {
-          label: '笔记',
+          label: '博客',
+          to: '/blog',
+          activeBaseRegex: '^/(?:en/)?blog(?:$|/(?!moments(?:/|$)))',
           position: 'left',
-          items: [
-            { label: '竞赛', to: '/docs/contest' },
-            { label: '算法笔记', to: '/docs/note' },
-            { label: '项目文档', to: '/docs/project' },
-          ],
         },
         { label: '动态', to: '/blog/moments', position: 'left' },
         { label: '关于', to: '/about', position: 'left' },

@@ -299,10 +299,11 @@ export function SearchBar(): ReactNode {
 
 export default function PagefindSearchPage(): ReactNode {
   const location = useLocation();
-  const [query, setQuery] = useState(() => new URLSearchParams(location.search).get('q') ?? '');
+  const [query, setQuery] = useState('');
   const [composing, setComposing] = useState(false);
   const indexUrl = useBaseUrl('/pagefind/pagefind.js');
 
+  // Query parameters are unavailable when Docusaurus renders the static HTML.
   useEffect(() => {
     setQuery(new URLSearchParams(location.search).get('q') ?? '');
   }, [location.search]);

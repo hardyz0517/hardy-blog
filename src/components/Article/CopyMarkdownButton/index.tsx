@@ -14,15 +14,19 @@ declare const require: any;
 // webpack, hence one context per content root.
 const blogMdxCtx = require.context('!!raw-loader!@site/blog', true, /\.mdx?$/, 'lazy');
 const docsMdxCtx = require.context('!!raw-loader!@site/docs', true, /\.mdx?$/, 'lazy');
+const translatedMdxCtx = require.context(
+  '!!raw-loader!@site/i18n',
+  true,
+  /^\.\/[^/]+\/docusaurus-plugin-content-(?:blog|docs)\/.+\.mdx?$/,
+  'lazy'
+);
+const markdownContexts = { blog: blogMdxCtx, docs: docsMdxCtx, i18n: translatedMdxCtx };
 
-// metadata.source examples:
-//   @site/blog/record/zk.mdx   @site/blog/welcome.mdx
-//   @site/docs/project/index.mdx
-// Strip the @site/<root>/ prefix to match the require.context base.
+// Docusaurus points translated articles at their locale file under @site/i18n.
 function resolveSource(source: string): { ctx: any; key: string } | null {
-  const m = source.match(/^@site\/(blog|docs)\/(.+\.mdx?)$/);
-  if (!m) return null;
-  return { ctx: m[1] === 'blog' ? blogMdxCtx : docsMdxCtx, key: './' + m[2] };
+  const match = source.match(/^@site\/(blog|docs|i18n)\/(.+\.mdx?)$/);
+  if (!match) return null;
+  return { ctx: markdownContexts[match[1] as keyof typeof markdownContexts], key: './' + match[2] };
 }
 
 const COPY_LABEL = translate({

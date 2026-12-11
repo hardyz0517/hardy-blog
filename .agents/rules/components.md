@@ -19,7 +19,7 @@ The site uses the published `@lailai0916/ui` package for shared controls, surfac
 ## Site Components
 
 - Keep the homepage's Bento Grid, avatar motion, and existing compact card layout. Card hover may adjust a small icon or link, but it must not lift the whole card.
-- Blog and Docs use shared chrome under `src/theme/BlogShared` and `src/components/Article`. Keep metadata, contents navigation, and pagination consistent between those routes.
+- Blog and Docs article pages use the Docusaurus reading grid and reuse breadcrumbs, article actions, metadata, and the responsive table of contents under `src/components/Article` and `src/theme/BlogShared`. Keep Blog list cards and article reading surfaces separate.
 - `src/components/PagefindSearch` owns the local-index search dialog and full search page. Preserve composition handling for Chinese input, the `Ctrl/Cmd+K` shortcut, result excerpts, and base-URL-aware result links.
 - `src/components/ImageZoom` is mounted by the theme root. Markdown images and images marked `data-zoomable` use the accessible preview dialog. Keep keyboard opening, Escape dismissal, focus restoration, and reduced-motion support.
 - `src/components/GiscusComments` is optional. `src/data/giscus.ts` remains empty and disabled until the site owner supplies the repository and Discussions identifiers.

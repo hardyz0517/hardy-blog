@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
@@ -11,6 +11,7 @@ import { usePostMetaItems } from '../PostMeta';
 
 import { translate } from '@docusaurus/Translate';
 import Icon from '@lailai0916/ui/Icon';
+import Heading from '@theme/Heading';
 import MDXContent from '@theme/MDXContent';
 import styles from './styles.module.css';
 
@@ -18,6 +19,7 @@ const READ_MORE_LABEL = translate({
   id: 'blog.postcard.readMore',
   message: 'Read more',
 });
+const ARCHIVE_LINK_LABEL = translate({ id: 'blog.list.archiveLink', message: 'Archive' });
 
 const PAGE_SIZE = 10;
 const PAGE_PARAM = 'page';
@@ -189,13 +191,11 @@ export default function PostsListLayout({
   description,
   items,
   meta: _meta,
-  topSlot,
 }: {
   title: string;
   description?: string;
   items: readonly PostListItem[];
   meta: BlogPaginatedMetadata;
-  topSlot?: ReactNode;
 }) {
   const { pathname, search } = useLocation();
   const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
@@ -213,7 +213,13 @@ export default function PostsListLayout({
 
   return (
     <BlogScaffold title={title} description={description}>
-      {topSlot}
+      <header className={styles.listHeader}>
+        <Heading as="h1">{title}</Heading>
+        <Link to="/blog/archive" data-pagefind-ignore>
+          {ARCHIVE_LINK_LABEL}
+          <Icon icon="lucide:arrow-right" width={14} height={14} aria-hidden />
+        </Link>
+      </header>
       {visibleItems.map((item) => (
         <PostCard key={item.content.metadata.permalink} item={item} />
       ))}

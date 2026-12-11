@@ -104,6 +104,7 @@ Read the rules whose glob matches a file before editing it. Do not duplicate the
 - `src/plugins/blogCatalog` exports locale-specific Blog metadata. `src/plugins/problemChunks` keeps the contest catalog out of routes that do not render `Problem`.
 - `src/components/LaikitProvider` adapts the published `@lailai0916/ui` design system to Docusaurus routing, translations, and headings. Reuse its primitives and retain source attribution.
 - The swizzled Blog and Docs chrome share post metadata, tables of contents, pagination, and image zoom. Use Docusaurus swizzling commands when adding a new theme override.
+- The navbar links directly to `/docs/note`, `/blog`, `/blog/moments`, and `/about`. The Blog list header links to `/blog/archive`.
 - Theme and accent preferences use browser storage only. There is no Umami, uptime monitor, Friends feed collector, server API, or cloud image host.
 - RSS, Atom, JSON Feed, sitemap and canonical URLs use the custom HTTPS origin and their locale paths. `static/robots.txt` lists both sitemaps. Keep the expected domain and paths in build validation in sync with the site configuration.
 - The public Git history includes the original project history. Preserve legal notices and attribution; do not rewrite history to remove earlier content.

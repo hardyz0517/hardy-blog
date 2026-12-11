@@ -7,13 +7,13 @@
     "message": "Hardy",
     "description": "The alt text of navbar logo"
   },
-  "item.label.博客": {
-    "message": "博客",
-    "description": "Navbar item with label 博客"
-  },
   "item.label.笔记": {
     "message": "笔记",
     "description": "Navbar item with label 笔记"
+  },
+  "item.label.博客": {
+    "message": "博客",
+    "description": "Navbar item with label 博客"
   },
   "item.label.动态": {
     "message": "动态",
@@ -26,17 +26,5 @@
   "item.label.设置": {
     "message": "设置",
     "description": "Navbar item with label 设置"
-  },
-  "item.label.竞赛": {
-    "message": "竞赛",
-    "description": "Navbar item with label 竞赛"
-  },
-  "item.label.算法笔记": {
-    "message": "算法笔记",
-    "description": "Navbar item with label 算法笔记"
-  },
-  "item.label.项目文档": {
-    "message": "项目文档",
-    "description": "Navbar item with label 项目文档"
   }
 }

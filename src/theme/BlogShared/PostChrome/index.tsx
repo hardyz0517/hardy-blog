@@ -2,7 +2,7 @@ import { translate } from '@docusaurus/Translate';
 
 import type { Props as BlogPostPageProps } from '@theme/BlogPostPage';
 import Paginator from '@lailai0916/ui/Paginator';
-import Actions from '@site/src/components/Article/Actions';
+import Heading from '@theme/Heading';
 import MetaFooter from '@site/src/components/Article/MetaFooter';
 import { MetaBar } from '../BlogUI';
 import { usePostMetaItems } from '../PostMeta';
@@ -43,12 +43,13 @@ export function PostHeader({ metadata, frontMatter }: PostHeaderProps) {
         </div>
       )}
 
-      <div className={styles.articleHeaderInfoRow}>
-        <MetaBar items={metaItems} />
-        <Actions source={metadata.source} editUrl={metadata.editUrl} />
-      </div>
+      <MetaBar items={metaItems} />
 
-      <h1 className={styles.articleTitle}>{metadata.title}</h1>
+      <div className="markdown">
+        <Heading as="h1" className={styles.articleTitle}>
+          {metadata.title}
+        </Heading>
+      </div>
 
       {authors.length > 0 && (
         <div className={styles.articleAuthors}>

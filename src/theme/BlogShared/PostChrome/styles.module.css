@@ -27,22 +27,9 @@
   object-fit: cover;
 }
 
-/* Row above the title: MetaBar on the left, action buttons on the right. */
-.articleHeaderInfoRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  flex-wrap: wrap;
-}
-
-.articleTitle {
-  margin: 0;
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--ifm-heading-color);
+.articleHeader .articleTitle {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
 }
 
 .articleAuthors {
