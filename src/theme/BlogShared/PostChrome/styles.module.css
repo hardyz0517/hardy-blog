@@ -27,6 +27,23 @@
   object-fit: cover;
 }
 
+.articleMetaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--lk-space-2);
+}
+
+.articleMetaRow > :first-child {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.articleActions {
+  display: flex;
+  flex: none;
+}
+
 .articleHeader .articleTitle {
   margin-bottom: 0;
   overflow-wrap: anywhere;
