@@ -56,3 +56,7 @@
   align-items: center;
   margin-top: 0.4rem;
 }
+
+.paginator {
+  margin-block-start: var(--lk-space-4);
+}

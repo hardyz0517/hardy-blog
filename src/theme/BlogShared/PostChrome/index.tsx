@@ -104,6 +104,7 @@ export function PostPaginator({ prevItem, nextItem }: PostPaginatorProps) {
 
   return (
     <Paginator
+      className={styles.paginator}
       prevItem={prevItem && { ...prevItem, label: newerLabel }}
       nextItem={nextItem && { ...nextItem, label: olderLabel }}
       ariaLabel={translate({
