@@ -248,7 +248,8 @@ article,
   .theme-announcement-bar,
   .theme-doc-sidebar-container,
   .theme-doc-version-banner,
-  .pagination-nav {
+  .pagination-nav,
+  a[href='#__docusaurus_skipToContent_fallback'] {
     display: none !important;
   }
 
