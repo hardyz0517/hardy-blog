@@ -46,7 +46,7 @@ declare const require: {
 
 const momentFiles = require.context('@site/moments', false, /\.md$/);
 const calendarDatePattern = /^\d{4}-\d{2}-\d{2}$/;
-const momentFilePattern = /^\.\/\d{4}-\d{2}-\d{2}(?:-\d+)?\.md$/;
+const momentFilePattern = /^\.\/\d{4}-\d{2}-\d{2}(?:-\d{2}-\d{2}-\d{2})?(?:-\d+)?\.md$/;
 
 function normalizeMomentDate(value: string | Date | undefined): {
   date: string;
